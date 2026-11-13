@@ -2,13 +2,14 @@
 gsd_state_version: 1.0
 milestone: v0.1.0
 milestone_name: milestone
-status: verifying
-last_updated: "2026-11-13T20:50:25.212Z"
-last_activity: 2026-11-13
+status: planning
+stopped_at: Phase 2 plans verified; ready to execute
+last_updated: "2026-11-13T21:13:50.094Z"
+last_activity: 2026-11-13 -- Phase 2 planning complete
 progress:
   total_phases: 6
   completed_phases: 0
-  total_plans: 7
+  total_plans: 17
   completed_plans: 6
   percent: 0
 ---
@@ -20,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-11-12)
 
 **Core value:** Execute reliable, time-efficient dungeon tasks through existing Noamm functionality, without duplicating it or misrepresenting unknown map information, route optimality, or verification.
-**Current focus:** v0.1.0 published at source 4a2692201cdf62be22b5f5f1ad93d3fcbb744a9d with matching independently downloaded JAR. Implementation/release delivered; authentic UI/dungeon verification is human_needed.
+**Current focus:** Phase 2 planning complete: 10 plans, 22 tasks, 9 waves; independent review passed after one revision with zero outstanding issues. Phase 1 v0.1.0 remains delivered with authentic UI/dungeon verification human_needed.
 
 ## Current Position
 
-Phase: 1 of 6 (Live Map and Safe Task Control)
-Plan: 6 of 6 complete; five execution waves planned
-Status: All six plans delivered; human_needed for unperformed authentic UI/dungeon verification
-Last activity: 2026-11-13
+Phase: 2 of 6 (Time-Optimized Room Travel)
+Plan: 0 of 10 complete; nine execution waves planned
+Status: Ready to execute
+Last activity: 2026-11-13 -- Phase 2 planning complete
 
-Progress: [██████████] 100%
+Progress: [░░░░░░░░░░] 0% of Phase 2 implementation
 
 ## Performance Metrics
 
@@ -47,6 +48,7 @@ Progress: [██████████] 100%
 - Completed features/fixes require compiled 26.2 JAR releases starting v0.1.0; setup/docs/incomplete work do not.
 - Requirements and six-phase Vertical MVP roadmap explicitly approved; Phase 1 implementation and v0.1.0 release delivered with live verification limits.
 - [Phase 01]: Map bounds seed from pinned Noamm 1.3.5 dimensions and use actual returned dimensions per extra-info mode without a duplicate measuring draw.
+- [Phase 02 planning]: All 15 requirements and D-01–D-20 covered; independent checker `/root/phase2_checker` passed revision 1. Static domain validity, segment safety, room coverage, physical verification and cached admission are distinct; safe exploration can acquire missing data before onward travel is allowed.
 
 ### Pending Todos
 
@@ -69,8 +71,8 @@ None. All approved v1 scope remains assigned.
 ## Session Continuity
 
 Last session: 2026-11-13T20:50:25.206Z
-Stopped at: Phase 2 UI-SPEC approved
-Resume file: .planning/phases/02-time-optimized-room-travel/02-UI-SPEC.md
+Stopped at: Phase 2 plans verified; ready to execute
+Resume file: .planning/phases/02-time-optimized-room-travel/02-01-PLAN.md
 
 ## Performance Metrics
 
