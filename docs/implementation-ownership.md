@@ -8,3 +8,37 @@
 | `/root` | Phase orchestration, verification and release coordination |
 
 The Phase 1 researcher was `/root/phase1_research`. Movement, secrets, loadouts, Clear/Rush and Blood Camp receive separate implementation owners during their assigned phases.
+
+## Phase 2 execution ownership
+
+Recorded before Phase 2 production edits on 2026-11-13. The following actual agents
+were dispatched by `/root`; all are distinct from `/root/phase2_research`, `/root`
+and each other. The previous coordinator/map sessions are unavailable; replacements
+inherit only the files in this repository. Historical custom projects remain prohibited.
+
+| Actual owner | Exclusive files and responsibility |
+| --- | --- |
+| `/root/impl_coordinator` (replaces `/root/impl_coordinator_sol`) | `crit/control/**`, `crit/movement/TravelContracts.kt`, `crit/diagnostics/**`, `build.gradle.kts`, `ControlTestMain.kt`, Fabric metadata and shared Mixin registration, ownership record, integration/release scripts/evidence and Phase 2 summaries/tracking |
+| `/root/impl_map` (replaces `/root/impl_map_sol`) | `features/impl/critaddons/DungeonMapScreen.kt`, `NoammMapAdapter.kt`, `MapContract*.kt`, `TravelPresentation.kt`, `TravelHud.kt` and map/presentation tests |
+| `/root/impl_movement` | `crit/movement/**` except `TravelContracts.kt`; `TravelRequestTest.kt` and movement/connectivity/cache/network/executor/timing/learning/recovery tests; movement-model/targeting/network/timing documentation; `EtherwarpHelperInvoker.java` and dedicated travel Mixin config after coordinator creates it |
+| `/root/impl_loadout` | `crit/loadout/**`, `features/impl/critaddons/TravelLoadouts.kt`, `LoadoutKeybindsInvoker.java`, loadout/item-capability tests and evidence; dedicated loadout Mixin config after coordinator creates it |
+| `/root/impl_progression` | Clear/Rush implementation owner: `crit/progression/**` and progression tests; Phase 2 scope is required key/door encounters only, later phases retain whole-room/automatic-run policies |
+| `/root` | Phase orchestration, independent verification dispatch and release coordination; no feature-domain implementation |
+
+### Plan 02-01 task handoffs
+
+1. Coordinator records this matrix and changes `ControlTestMain.kt`/Gradle harness;
+   movement owner supplies meaningful RED `TravelRequestTest.kt` exercising the
+   map owner's pure production dispatch boundary and actual `SessionCoordinator`.
+2. Map owner changes actual room hit testing and `DungeonMapScreen.kt` enqueue
+   integration; movement owner supplies `TravelTask.kt` and its request tests.
+   Coordinator supplies shared types and client lifecycle wiring only.
+3. Coordinator supplies `TravelContracts.kt`, `ClientControlAdapter.kt`, metadata
+   and initially empty required client Mixin configs. Map/movement owners consume
+   snapshots through agreed APIs and extend only their owned production/tests.
+
+Each owner stages only their own files. Shared contract changes require a
+coordinator handoff; Gradle runs and Git index/commit operations are serialized.
+No owner may absorb another feature's implementation. Unrelated edits and the
+untracked Phase 1 `01-PATTERNS.md` are preserved. Secrets and Blood Camp receive
+their separate implementation agents before their later-phase production edits.
