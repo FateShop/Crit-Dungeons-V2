@@ -23,6 +23,13 @@ See: .planning/PROJECT.md (updated 2026-11-12)
 **Core value:** Execute reliable, time-efficient dungeon tasks through existing Noamm functionality, without duplicating it or misrepresenting unknown map information, route optimality, or verification.
 **Current focus:** Phase 2 technical checkpoint: 1/10 plans complete. Plan 02-02 lacks a complete finite representative validity/timing proof and runtime targeting validation. Independent 02-03 has tested native settings/read-only capture only; authoritative applied-loadout evidence remains missing. Plans 02-04 onward are blocked. See `02-EXECUTION-CHECKPOINT.md`; no complete travel feature or Phase 2 release is claimed.
 
+**Verification failure (2026-11-14):** User's authenticated F7 Alpha test of
+observation build `e46309f24ba9` found silent room-click rejection after popup
+reopen, also after restart/fresh run. Plan 02-01 request entry is reopened for
+debugging; Plan 02-03 manual observation is BLOCKED, not passed. See
+`.planning/debug/map-room-selection.md`. Phase 2 has not advanced; previous
+automated tests do not establish live room selection success.
+
 **Debug handoff (2026-11-13):** On `codex/phase2-blockers`, source `e46309f24ba9`
 produced `build/loadout-observation/e46309f24ba9/` with uniquely versioned 26.2
 observation JAR, source archive, manifest and exact manual guide. Automated

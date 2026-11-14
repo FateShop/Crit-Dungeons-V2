@@ -1,0 +1,88 @@
+# Map room-selection blocker: targeted diagnostic retest
+
+Status: **FAILED live verification; persistent cause pending.** This candidate
+makes rejection reasons and native/screen event delivery observable. It does not
+claim to restore clicking, complete Phase 2, or pass loadout observation. All
+movement/application safety gates stay closed. Do not replace v0.1.0.
+
+## Candidate and isolated setup
+
+Use only the existing copied Prism instance **26.2-loadout-observation** with
+Minecraft 26.2, JDK25 and the exact Noamm 1.3.5 cheat dependency. Exit that client
+before replacing its test addon. Keep exactly one enabled addon with ID
+`untitled`; preserve the previous observation JAR as a disabled backup. The
+original **26.2** instance and published v0.1.0 are unchanged.
+
+Candidate bundle: `build/map-selection/<12-character-source-commit>/`.
+Read its `manifest.json` for the exact artifact/version/source/SHA256. The JAR
+name starts `Crit Addons-0.1.1-dev.map-selection+g` and ends `-26.2-cheat.jar`.
+The bundle also contains source.zip and this guide as MANUAL-TEST.md. Reproduce
+with `scripts/Build-LoadoutObservation.ps1 -Purpose map-selection` from committed
+source. The script builds/tests/packages only and does not install or launch.
+
+Noamm dependency SHA256:
+`6212888DDCE467FB0DA81BC3DF9E285C39867FC8AA9547BB4976EEC911F3F6FD`.
+Check the candidate hash against its manifest rather than the old observation
+manifest. Keep Dungeon Map Popup and Travel Loadouts enabled under Crit Addons,
+and Noamm Dungeon Map / Map Enabled / Cheater Map enabled.
+
+## First discriminating test
+
+1. Launch the copied profile. Enter a fresh F7 dungeon on alpha.hypixel.net,
+   before boss entry/run end. Wait for Noamm's actual room map.
+2. Open the popup with **M** (or your configured popup binding). Release the
+   key and let the map draw. With no Ctrl/Shift held, left-click the interior
+   of one visible known room once.
+3. Record what happens: **Queued travel**, active destination, or the exact
+   **Selection blocked** reason. A rejection should stay visibly readable in
+   the popup. No actual movement or loadout switch should occur while gates
+   are missing. Keep this first failure's evidence before doing more clicks.
+4. Close with **M**, reopen with **M**, release it, then click another visible
+   room once. Record whether a new request is accepted behind the first; no
+   active request should be replaced. Repeat once more if useful.
+5. If the click is silent, the native-vs-screen trace below is the key evidence.
+   If a reason is shown, send its exact text/code. Do not bypass the rejected
+   check or treat a diagnostic reason as proof of its underlying cause.
+
+## Collect only the relevant trace
+
+Find the actual copied instance's Minecraft directory using Prism **Folder**.
+Read that copy's `logs/latest.log`. Capture only lines containing
+`Crit map input` or `Crit map click`; do not send the full log or unrelated chat.
+For example, use the real absolute directory:
+
+```powershell
+$testMinecraft = 'C:\absolute\copied-instance\minecraft'
+Select-String -LiteralPath (Join-Path $testMinecraft 'logs\latest.log') -Pattern 'Crit map input','Crit map click' |
+    Select-Object -Last 30 -ExpandProperty Line
+```
+
+Return those lines with the exact on-screen outcome, candidate source/hash,
+GUI Scale/window size, whether the popup was newly opened/reopened, and whether
+you used M or Esc earlier in that run. The bounded native trace uses a serial
+number to correlate receipt at the raw callback with the screen decision:
+
+- Native line with no corresponding screen line: investigate event interception
+  before Screen.mouseClicked; it is not proof of a map target or server failure.
+- Screen line with a rejection code: investigate that precise failed boundary
+  and its recorded run/generation/view/frame data.
+- Accepted request: verify active/pending FIFO and repeat close/reopen before
+  considering the room-selection blocker resolved.
+
+Native logging is limited to the first 64 popup left presses per process;
+screen logging is bounded too. Keep the first few cases or restart the copied
+profile for fresh bounded evidence. No chat, inventories or credentials belong
+in this report; the log contains only selection/input diagnostics.
+
+## After ordinary selection works
+
+Retest resize/GUI Scale with a freshly rendered map and a separate fresh run.
+Check that Ctrl-left/Shift-right/right clicks do not queue fallback travel and
+that clicks outside rooms do not invent targets. Use **Esc only last**: it must
+clear tasks and prevent passive same-run rearming; fresh-run state must not
+inherit the old request. Boss entry/exit/disconnect retain termination behavior.
+
+Report actual room-selection results. Loadout observation remains blocked until
+the regression is actually resolved; its separate cases in
+`phase2-loadout-test-instructions.md` have not passed merely because this
+diagnostic candidate built. Movement completeness remains a separate blocker.

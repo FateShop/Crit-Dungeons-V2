@@ -40,9 +40,11 @@ internal object NoammMapAdapter {
     }
 
     /** Reject observations whose rooms/configuration changed after their actual rendered frame. */
-    fun current(snapshot: MapHitSnapshot?): Boolean = snapshot != null && availability() == MapAvailability.LIVE &&
-        DungeonMap.enabled && MapConfig.mapEnabled.value && MapConfig.dungeonMapCheater.value &&
-        snapshot.extraInfo == MapConfig.mapExtraInfo.value && snapshot.areas == observedAreas()
+    fun rejection(snapshot: MapHitSnapshot?): MapClickReason? = MapContract.observationRejection(snapshot,
+        availability() == MapAvailability.LIVE,
+        DungeonMap.enabled && MapConfig.mapEnabled.value && MapConfig.dungeonMapCheater.value,
+        MapConfig.mapExtraInfo.value, ::observedAreas)
+    fun current(snapshot: MapHitSnapshot?): Boolean = rejection(snapshot) == null
     fun availability(): MapAvailability {
         val active = LocationUtils.inDungeon && !LocationUtils.inBoss &&
             com.github.noamm9.untitled.crit.control.ClientControlAdapter.lifecycle.mapAllowed

@@ -57,3 +57,16 @@ GSD session: `.planning/debug/phase2-blockers.md`; branch
 
 Git index/commit and Gradle operations remain serialized through `/root`.
 Existing `.planning/config.json` and untracked Phase 1 patterns remain untouched.
+
+## Room-selection verification regression — 2026-11-14
+
+GSD session `.planning/debug/map-room-selection.md`; plan `02-01-FIX-01`.
+Read-only researchers `/root/map_debug_research` and its delegated investigator
+diagnose native/dependency behavior; distinct replacement `/root/impl_map_regression`
+owns map screen/adapter/contracts and map regression tests. `/root` retains shared
+control/build/harness/integration scripts, diagnostic developer probes, release
+evidence and tracker ownership. No loadout/movement implementation is transferred.
+Production edits follow the recorded fix plan; Git/Gradle operations stay serialized.
+After `/root/impl_map_regression` reached its usage limit mid-task,
+`/root/impl_map_regression_finish` inherited that same exclusive map ownership
+and existing edits; it remains distinct from researchers and other feature owners.

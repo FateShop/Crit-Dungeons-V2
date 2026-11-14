@@ -8,6 +8,19 @@ incomplete-plans: [02-02, 02-03, 02-04, 02-05, 02-06, 02-07, 02-08, 02-09, 02-10
 
 # Phase 2 execution checkpoint — technical evidence gates
 
+## Active verification regression — 2026-11-14
+
+**FAIL / BLOCKED (user-reported target-runtime verification).** The isolated
+26.2 observation build initially queued one room, then plain room clicks stopped
+responding after popup close/reopen; restart and fresh F7 on alpha.hypixel.net
+also fail across multiple rooms. The user verified both artifact hashes and
+enabled settings. No destination, acceptance response or error is visible.
+This reopens Plan 02-01's native click-to-request path and prevents Plan 02-03
+manual capture. It is not a passed loadout test or permission to advance Phase 2.
+Investigation/fix plan/evidence: `.planning/debug/map-room-selection.md`.
+Immutable v0.1.0 remains at `4a2692201cdf62be22b5f5f1ad93d3fcbb744a9d`;
+no replacement/force-tag/re-upload is authorized or needed.
+
 Phase 2 has **1/10 plans complete**. Plan 02-01 request/inspection behavior is
 verified; it does not establish complete travel. Plan 02-02 task 1 is blocked
 before finite-domain certification. Independent Plan 02-03 has a tested native

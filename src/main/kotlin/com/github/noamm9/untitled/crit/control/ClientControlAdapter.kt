@@ -23,6 +23,7 @@ object ClientControlAdapter {
     private val input = ManualInputState()
     private var tick = 0L
     private var travelSequence = 0L
+    private var mapInputSequence = 0L
     private val travelTasks = linkedMapOf<String, TravelTask>()
     private var loadoutObservation: Pair<BootstrapContext, String>? = null
     @Volatile private var dependencySha256: String? = null
@@ -62,7 +63,22 @@ object ClientControlAdapter {
         }
         updateManual()
     }
-    @JvmStatic fun button(code: Int, action: Int) = observe { input.button(code, action); updateManual() }
+    @JvmStatic fun button(code: Int, action: Int) = observe {
+        input.button(code, action)
+        updateManual()
+        if (code == 0 && action == 1 && Minecraft.getInstance().gui.screen() is DungeonMapScreen) {
+            mapInputSequence++
+            // Developer observation only. A missing matching screen decision identifies upstream delivery loss.
+            if (mapInputSequence <= 64) NoammAddons.logger.info(
+                "Crit map input boundary=native serial=$mapInputSequence epoch=${coordinator.state.runEpoch} " +
+                    "generation=${coordinator.state.executionGeneration} pauses=${coordinator.state.pauseReasons}")
+        }
+    }
+    /** Correlates bounded native/screen diagnostics; never grants an effect token. */
+    fun mapInputSerial(): Long {
+        check(Minecraft.getInstance().isSameThread)
+        return mapInputSequence
+    }
     @JvmStatic fun motion() = observe { input.motion(tick); updateManual() }
     @JvmStatic fun focus(active: Boolean) = observe { input.focus(active); updateManual() }
     private fun updateManual() { coordinator.state.runEpoch?.let { coordinator.pause(it, PauseReason.MANUAL, input.paused(tick)) } }

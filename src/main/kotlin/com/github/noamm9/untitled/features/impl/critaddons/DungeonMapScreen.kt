@@ -8,6 +8,7 @@ import net.minecraft.network.chat.Component
 import net.minecraft.util.FormattedCharSequence
 import com.github.noamm9.features.impl.dungeon.map.MapConfig
 import com.github.noamm9.untitled.crit.control.ClientControlAdapter
+import com.github.noamm9.NoammAddons
 
 internal class DungeonMapScreen : Screen(Component.literal("Dungeon Map")) {
     private val sizeHint = Component.literal("Increase the window size or lower GUI Scale to view the map.")
@@ -19,29 +20,63 @@ internal class DungeonMapScreen : Screen(Component.literal("Dungeon Map")) {
     private var acceptedFeedback: String? = null
     private var feedbackEpoch: Long? = null
     private var feedbackRequestId: String? = null
+    private var rejectedFeedback: String? = null
+    private var rejectedReason: MapClickReason? = null
+    private var decisionLogs = 0
     private var detailsRect: IntArray? = null
     private var detailsScroll = 0
     private var maximumScroll = 0
 
     override fun isPauseScreen() = false
     override fun mouseClicked(event: MouseButtonEvent, doubleClick: Boolean): Boolean {
-        val snapshot = rendered.takeIf { NoammMapAdapter.current(it) }
+        val nativeSerial = ClientControlAdapter.mapInputSerial()
+        val snapshot = rendered
         var clickedRoom: String? = null
-        val result = MapContract.dispatchTravel(snapshot, event.x(), event.y(), event.button(),
-            event.hasControlDown(), event.hasShiftDown(), ClientControlAdapter.coordinator.state,
-            width, height, MapConfig.mapExtraInfo.value) { room, epoch, generation ->
-                clickedRoom = room.displayName
-                ClientControlAdapter.enqueueTravel(room, epoch, generation)
-            }
+        val adapterReason = if (event.button() != 0 || event.hasControlDown() || event.hasShiftDown())
+            MapClickReason.IGNORED else NoammMapAdapter.rejection(snapshot)
+        val decision = if (adapterReason != null) MapClickDecision(adapterReason)
+            else MapContract.decideTravel(snapshot, event.x(), event.y(), event.button(),
+                event.hasControlDown(), event.hasShiftDown(), ClientControlAdapter.coordinator.state,
+                width, height, MapConfig.mapExtraInfo.value) { room, epoch, generation ->
+                    clickedRoom = room.displayName
+                    ClientControlAdapter.enqueueTravel(room, epoch, generation)
+                }
+        val result = decision.enqueueResult
         if (result?.accepted == true) {
+            rejectedFeedback = null
+            rejectedReason = null
             acceptedFeedback = "Queued travel: $clickedRoom · " +
                 if (result.pendingPosition == 0) "Active request" else "Position: ${result.pendingPosition}"
             feedbackEpoch = snapshot?.epoch
             feedbackRequestId = result.requestId
             detailsScroll = 0
+        } else if (decision.reason.message != null) {
+            rejectedReason = decision.reason
+            rejectedFeedback = "Selection blocked [${decision.reason}]: ${decision.reason.message}"
+            detailsScroll = 0
         }
+        logDecision(decision.reason, snapshot, event, nativeSerial)
         // All buttons are consumed: no gameplay click or Noamm teammate-leap fallthrough.
         return true
+    }
+
+    private fun logDecision(reason: MapClickReason, snapshot: MapHitSnapshot?, event: MouseButtonEvent,
+                            nativeSerial: Long) {
+        // Hard per-screen and process budgets. Unsupported modifiers are logged too so a
+        // delivered-but-ignored callback cannot be mistaken for upstream input loss.
+        if (decisionLogs >= 32 || processDecisionLogs >= 64) return
+        decisionLogs++
+        processDecisionLogs++
+        val state = ClientControlAdapter.coordinator.state
+        NoammAddons.logger.info("Crit map click reason=$reason callback=$processDecisionLogs screenCallback=$decisionLogs nativeSerial=$nativeSerial " +
+            "frameEpoch=${snapshot?.epoch} currentEpoch=${state.runEpoch} " +
+            "frameGeneration=${snapshot?.generation} currentGeneration=${state.executionGeneration} " +
+            "stopped=${state.stoppedRunEpoch == state.runEpoch && state.runEpoch != null} " +
+            "pauses=${state.pauseReasons} frameAreas=${snapshot?.areas?.size} " +
+            "frameView=${snapshot?.viewWidth}x${snapshot?.viewHeight} currentView=${width}x$height " +
+            "click=${event.x().toInt()},${event.y().toInt()} " +
+            "button=${event.button()} control=${event.hasControlDown()} shift=${event.hasShiftDown()} " +
+            "extraInfo=${MapConfig.mapExtraInfo.value}")
     }
 
     override fun mouseScrolled(mouseX: Double, mouseY: Double, horizontal: Double, vertical: Double): Boolean {
@@ -58,6 +93,7 @@ internal class DungeonMapScreen : Screen(Component.literal("Dungeon Map")) {
                 feedbackRequestId !in state.pendingTaskIds)) acceptedFeedback = null
         val status = ClientControlAdapter.travelStatus()
         return buildList {
+            rejectedFeedback?.let(::add)
             acceptedFeedback?.let(::add)
             add("Destination: ${status?.request?.room?.displayName ?: "None active"}")
             add("Queued: ${state.pendingTaskIds.size}")
@@ -75,16 +111,24 @@ internal class DungeonMapScreen : Screen(Component.literal("Dungeon Map")) {
 
     private fun drawDetails(ctx: GuiGraphicsExtractor, x: Int, y: Int, width: Int, height: Int) {
         detailsRect = intArrayOf(x, y, width, height)
+        val pinned = rejectedReason?.let { wrap(Component.literal("Selection blocked [$it]"), width, 12) }
+            ?: emptyList()
+        val pinnedHeight = pinned.size * 18
+        val scrollHeight = (height - pinnedHeight).coerceAtLeast(0)
         val content = diagnosticText().flatMap { wrap(Component.literal(it), width, 12) }
-        val overflow = content.size * 18 > height
-        val visible = (height / 18 - if (overflow) 1 else 0).coerceAtLeast(1)
+        val overflow = content.size * 18 > scrollHeight
+        val hintHeight = if (overflow && scrollHeight >= 36) 18 else 0
+        val visible = ((scrollHeight - hintHeight) / 18).coerceAtLeast(0)
         maximumScroll = (content.size - visible).coerceAtLeast(0)
         detailsScroll = detailsScroll.coerceIn(0, maximumScroll)
         ctx.fill(x, y, x + width, y + height, surface)
         ctx.enableScissor(x, y, x + width, y + height)
         try {
-            lines(ctx, content.drop(detailsScroll).take(visible), x, y, 12, 18, primary)
-            if (overflow && height >= 36) lines(ctx, wrap(Component.literal("Scroll for details"), width, 12),
+            // Keep the complete failure code visible while corrective text and
+            // other diagnostics scroll, using the existing label typography.
+            lines(ctx, pinned, x, y, 12, 18, primary)
+            lines(ctx, content.drop(detailsScroll).take(visible), x, y + pinnedHeight, 12, 18, primary)
+            if (hintHeight > 0) lines(ctx, wrap(Component.literal("Scroll for details"), width, 12),
                 x, y + height - 18, 12, 18, secondary)
         } finally {
             ctx.disableScissor()
@@ -140,7 +184,13 @@ internal class DungeonMapScreen : Screen(Component.literal("Dungeon Map")) {
         lines(ctx, footer, x, footerY, 12, 18, secondary)
         when (val state = NoammMapAdapter.availability()) {
             MapAvailability.LIVE -> {
-                val diagnosticHeight = minOf(72, (bodyHeight - p.gap) / 3) / 18 * 18
+                val usualDiagnosticHeight = minOf(72, (bodyHeight - p.gap) / 3) / 18 * 18
+                // A rejection needs a pinned code plus at least one scrollable line
+                // so its complete corrective message remains reachable.
+                val rejectionHeight = rejectedReason?.let {
+                    (wrap(Component.literal("Selection blocked [$it]"), p.innerWidth, 12).size + 1) * 18
+                } ?: 0
+                val diagnosticHeight = maxOf(rejectionHeight, usualDiagnosticHeight)
                 val mapHeight = bodyHeight - diagnosticHeight - p.gap
                 if (diagnosticHeight < 18 || mapHeight <= 0) {
                     sizeCorrection(ctx, x, p.contentY, p.innerWidth, bodyHeight)
@@ -169,5 +219,9 @@ internal class DungeonMapScreen : Screen(Component.literal("Dungeon Map")) {
                     bodySize, bodySize * 3 / 2, primary)
             }
         }
+    }
+
+    companion object {
+        private var processDecisionLogs = 0
     }
 }
