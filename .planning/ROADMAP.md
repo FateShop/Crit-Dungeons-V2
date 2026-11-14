@@ -91,10 +91,10 @@ Every completed feature or fix receives its own semantic tag, GitHub Release, co
 
 **Planning gates:** Define and validate hypothetical-position targeting versus live crouch/ZeroPingCamera behavior, timing calibration, server observations and packet sequencing. Empirical cache success never authorizes unlimited packet frequency or guarantees future acceptance. Loadout and required miniboss/progression combat must work here before NAV-02 can be complete; Phase 3 reuses these services for whole-room mob-clear policy. Confirm loadout application through actual observations rather than menu closure.
 
-**Plans:** 10 plans across 9 waves; independent review passed after one revision
+**Plans:** 1/10 plans executed
 **Wave 1**
 
-- [ ] 02-01-PLAN.md — FIFO travel requests, ownership and prerequisite evidence.
+- [x] 02-01-PLAN.md — FIFO travel requests, ownership and prerequisite evidence.
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
@@ -208,7 +208,7 @@ Every completed feature or fix receives its own semantic tag, GitHub Release, co
 | Phase | Plans Complete | Status | Completed |
 | --- | --- | --- | --- |
 | 1. Live Map and Safe Task Control | 6/6 | Delivered; human verification pending | Release 2026-11-13 |
-| 2. Time-Optimized Room Travel | 0/10 | Planned; ready to execute | - |
+| 2. Time-Optimized Room Travel | 1/10 | In Progress | - |
 | 3. Mob-Only Room Clearing | 0/TBD | Not started | - |
 | 4. Proven Secret Collection | 0/TBD | Not started | - |
 | 5. Floor-Aware Blood Camp | 0/TBD | Not started | - |
