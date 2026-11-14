@@ -19,6 +19,15 @@ data class TravelObservation(
     val floor: String?, val currentRoom: String?, val serverContext: String?, val artifactSha256: String?
 ) : ActualState
 
+/** Identity for manual/existing-Noamm read-only bootstrap; it grants no action lease. */
+data class BootstrapContext(val epoch: Long, val generation: Long, val requestId: String,
+                            val artifactSha256: String, val serverContext: String) {
+    init {
+        require(generation >= 0 && requestId.isNotBlank() && serverContext.isNotBlank())
+        require(artifactSha256.matches(Regex("[0-9a-fA-F]{64}")))
+    }
+}
+
 /** Every certificate/result belongs to one attributable operation, not merely a room or UI. */
 data class EvidenceContext(
     val epoch: Long, val generation: Long, val requestId: String, val operationId: String,

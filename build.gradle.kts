@@ -109,6 +109,7 @@ val controlTestSources = sourceSets.create("controlTest") {
     kotlin.setSrcDirs(listOf(rootProject.file("src/controlTest/kotlin"), rootProject.file("src/main/kotlin"), rootProject.file("src/devControl/kotlin")))
     kotlin.include("crit/**", "**/critaddons/MapContract*.kt", "**/crit/control/Session*.kt", "**/crit/control/TaskContract.kt", "**/crit/control/ResourceLeases.kt", "**/crit/control/CancellationToken.kt", "**/crit/control/ManualInputState.kt", "**/crit/control/LifecycleAdapter.kt", "**/dev/FixtureSession.kt")
     kotlin.include("**/crit/movement/TravelContracts.kt", "**/crit/movement/TravelTask.kt")
+    kotlin.include("**/crit/loadout/LoadoutObservationSession.kt")
 }
 
 dependencies {

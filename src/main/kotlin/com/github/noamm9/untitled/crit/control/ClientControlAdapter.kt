@@ -8,6 +8,12 @@ import com.github.noamm9.untitled.mixins.ActionUtilsAccessor
 import com.github.noamm9.utils.dungeons.map.utils.ScanUtils
 import com.github.noamm9.untitled.features.impl.critaddons.DungeonMapScreen
 import com.github.noamm9.untitled.crit.movement.*
+import com.github.noamm9.NoammAddons
+import java.nio.file.Files
+import java.nio.file.Path
+import java.security.MessageDigest
+import java.util.HexFormat
+import java.util.concurrent.CompletableFuture
 
 /** Raw observations are marshalled; no native input callback touches world or networking. */
 object ClientControlAdapter {
@@ -18,7 +24,32 @@ object ClientControlAdapter {
     private var tick = 0L
     private var travelSequence = 0L
     private val travelTasks = linkedMapOf<String, TravelTask>()
-    fun initialize() = Unit // Object bootstrap; authoritative state is sampled on the client thread.
+    private var loadoutObservation: Pair<BootstrapContext, String>? = null
+    @Volatile private var dependencySha256: String? = null
+    @Volatile private var dependencyHashStarted = false
+    fun initialize() {
+        if (dependencyHashStarted) return
+        dependencyHashStarted = true
+        // Only dependency file bytes are read here; all world/server/request reads remain client-thread.
+        val source = NoammAddons::class.java.protectionDomain?.codeSource?.location
+        CompletableFuture.runAsync {
+            dependencySha256 = runCatching {
+                if (source?.protocol != "file") return@runCatching null
+                val path = Path.of(source.toURI())
+                if (!Files.isRegularFile(path)) return@runCatching null
+                val digest = MessageDigest.getInstance("SHA-256")
+                Files.newInputStream(path).use { input ->
+                    val buffer = ByteArray(65536)
+                    while (true) {
+                        val size = input.read(buffer)
+                        if (size < 0) break
+                        digest.update(buffer, 0, size)
+                    }
+                }
+                HexFormat.of().formatHex(digest.digest())
+            }.getOrNull()
+        }
+    }
     private fun observe(action: () -> Unit) {
         val mc = Minecraft.getInstance()
         if (mc.isSameThread) action() else mc.execute(action)
@@ -27,7 +58,7 @@ object ClientControlAdapter {
         val pressed = input.key(code, action)
         if (code == 256 && pressed) {
             coordinator.state.runEpoch?.let(coordinator::emergencyStop)
-            travelTasks.clear()
+            clearTravelInspection()
         }
         updateManual()
     }
@@ -52,7 +83,40 @@ object ClientControlAdapter {
         val position = coordinator.state.pendingTaskIds.indexOf(request.requestId).let { if (it < 0) 0 else it + 1 }
         return TravelEnqueueResult(true, position, request.requestId)
     }
-    fun travelStatus(): TravelStatusSnapshot? = coordinator.state.activeTaskId?.let { travelTasks[it]?.snapshot }
+    fun travelStatus(): TravelStatusSnapshot? {
+        val status = coordinator.state.activeTaskId?.let { travelTasks[it]?.snapshot } ?: return null
+        val observed = loadoutObservation ?: return status
+        if (observed.first != currentBootstrapContext()) { loadoutObservation = null; return status }
+        val reason = observed.second
+        return status.copy(gates = status.gates.copy(loadoutAcknowledgement = CapabilityEvidence.unknown(reason)),
+            missingInputs = status.missingInputs.filterNot { it == status.gates.loadoutAcknowledgement.reason } + reason)
+    }
+    /** Adds an UNKNOWN diagnostic only. A manual trace cannot promote capability/application. */
+    fun publishLoadoutObservation(origin: BootstrapContext, detail: String) {
+        check(Minecraft.getInstance().isSameThread)
+        require(detail.isNotBlank() && detail.length <= 1024)
+        if (origin != bootstrapContext()) return
+        loadoutObservation = origin to detail
+    }
+    /** GUI/manual pauses allow observation only; this identity never grants selection or combat. */
+    fun bootstrapContext(): BootstrapContext? {
+        val mc = Minecraft.getInstance()
+        check(mc.isSameThread)
+        refreshFacts()
+        return currentBootstrapContext()
+    }
+    private fun currentBootstrapContext(): BootstrapContext? {
+        val mc = Minecraft.getInstance()
+        check(mc.isSameThread)
+        val state = coordinator.state
+        val epoch = state.runEpoch ?: return null
+        if (state.stoppedRunEpoch == epoch) return null
+        val task = travelTasks[state.activeTaskId] ?: return null
+        if (task.request.epoch != epoch) return null
+        val artifact = dependencySha256 ?: return null
+        val server = mc.currentServer?.ip?.takeIf { it.isNotBlank() } ?: return null
+        return BootstrapContext(epoch, state.executionGeneration, task.request.requestId, artifact, server)
+    }
     private fun inspectTravel() {
         pruneTravel()
         val observation = captureTravelObservation() ?: return
@@ -63,11 +127,13 @@ object ClientControlAdapter {
         val state = coordinator.state
         val retained = state.pendingTaskIds.toSet() + listOfNotNull(state.activeTaskId)
         travelTasks.keys.retainAll(retained)
+        if (loadoutObservation?.first?.requestId !in retained) loadoutObservation = null
     }
+    private fun clearTravelInspection() { travelTasks.clear(); loadoutObservation = null }
     fun select(selection: String?) { coordinator.select(selection); pruneTravel() }
     @JvmStatic fun worldChanging() {
         lifecycle.observe(false, false, false, false, null)
-        travelTasks.clear()
+        clearTravelInspection()
         closeMap()
     }
     private fun closeMap() {
@@ -76,14 +142,14 @@ object ClientControlAdapter {
     }
     fun fatal(reason: String, correction: String) {
         coordinator.state.runEpoch?.let(coordinator::fatalStop)
-        travelTasks.clear()
+        clearTravelInspection()
         NotificationManager.push("Crit Addons stopped", "$reason. $correction. Current work was cleared.", 5000)
     }
     private fun refreshFacts() {
         val mc = Minecraft.getInstance()
         lifecycle.observe(mc.level != null && mc.connection != null, LocationUtils.inDungeon,
             LocationUtils.inBoss, DungeonListener.dungeonEnded, DungeonListener.dungeonStartTime?.real)
-        if (lifecycle.terminated) { travelTasks.clear(); closeMap() }
+        if (lifecycle.terminated) { clearTravelInspection(); closeMap() }
         input.focus(mc.isWindowActive)
         updateManual()
         coordinator.state.runEpoch?.let {
@@ -125,7 +191,7 @@ object ClientControlAdapter {
         val actual = captureActual() ?: return null
         return TravelObservation(actual.epoch, coordinator.state.executionGeneration,
             TravelPose(actual.x, actual.y, actual.z, actual.yaw, actual.pitch), actual.dimension,
-            actual.floor, actual.room, null, null)
+            actual.floor, actual.room, Minecraft.getInstance().currentServer?.ip?.takeIf { it.isNotBlank() }, dependencySha256)
     }
 }
 
