@@ -7,8 +7,8 @@ data class LoadoutObservedItem(val slot: Int, val skyblockId: String, val uuid: 
     init { require(slot >= 0 && skyblockId.length <= 128 && uuid.length <= 128) }
 }
 
-enum class LoadoutObservationKind { MENU_OPEN, SELECTION_SENT, MENU_CONTENT, MENU_SLOT, PLAYER_SLOT, SERVER_CLOSE, CLIENT_CLOSE, SYSTEM_RESPONSE }
-enum class LoadoutCaptureEnd { RECORDING, CANCELLED, STALE_CONTEXT, CAPACITY, AMBIGUOUS_SELECTION, REPLACED }
+enum class LoadoutObservationKind { MENU_OPEN, MENU_REOPENED, SELECTION_SENT, MENU_CONTENT, MENU_SLOT, PLAYER_SLOT, SERVER_CLOSE, CLIENT_CLOSE, SYSTEM_RESPONSE }
+enum class LoadoutCaptureEnd { RECORDING, CANCELLED, STALE_CONTEXT, CAPACITY, AMBIGUOUS_SELECTION, REPLACED, MISSED_OFF_THREAD_SELECTION }
 
 data class LoadoutObservationEvent(
     val kind: LoadoutObservationKind, val observedAtMillis: Long, val containerId: Int? = null,
@@ -44,6 +44,18 @@ class LoadoutObservationSession(
     }
 
     fun observe(current: EvidenceContext?, event: LoadoutObservationEvent): Boolean {
+        fence(current)
+        if (end != LoadoutCaptureEnd.RECORDING) return false
+        if (event.kind in setOf(LoadoutObservationKind.MENU_OPEN, LoadoutObservationKind.SELECTION_SENT,
+                LoadoutObservationKind.MENU_CONTENT, LoadoutObservationKind.MENU_SLOT,
+                LoadoutObservationKind.SERVER_CLOSE, LoadoutObservationKind.CLIENT_CLOSE) && event.containerId != containerId) return false
+        if (event.kind == LoadoutObservationKind.SELECTION_SENT) {
+            if (event.selectedSlot !in 1..9) return false
+            if (selectedSlot != null) { end = LoadoutCaptureEnd.AMBIGUOUS_SELECTION; return false }
+        }
+        if (event.kind == LoadoutObservationKind.SYSTEM_RESPONSE &&
+            (selectedSlot == null || event.response?.contains("loadout", ignoreCase = true) != true)) return false
+        if (events.size >= capacity) { dropped++; end = LoadoutCaptureEnd.CAPACITY; return false }
         events.add(event.copy(items = event.items.toList()))
         if (event.kind == LoadoutObservationKind.SELECTION_SENT) selectedSlot = event.selectedSlot
         return true

@@ -17,6 +17,12 @@ fun runLoadout() {
     check(capture.snapshot().selectedSlot == 2)
     check(capture.status(EncounterLoadout.LCM, 2).application == LoadoutApplication.OBSERVING)
     check(capture.status(EncounterLoadout.LCM, 2).evidence.state != EvidenceState.VALID)
+    check(!capture.observe(context, LoadoutObservationEvent(LoadoutObservationKind.SYSTEM_RESPONSE, 1000, response = "unrelated system message")))
+    check(capture.observe(context, LoadoutObservationEvent(LoadoutObservationKind.SYSTEM_RESPONSE, 1000,
+        response = "loadout-system-response sha256=redacted; text redacted")))
+    check(capture.status(EncounterLoadout.LCM, 2).application != LoadoutApplication.APPLIED)
+    check(!session().observe(context, LoadoutObservationEvent(LoadoutObservationKind.SYSTEM_RESPONSE, 1000,
+        response = "loadout-system-response before any selection")))
 
     val stale = session()
     check(!stale.observe(context.copy(generation = 5), event(LoadoutObservationKind.MENU_OPEN))) {
@@ -47,4 +53,9 @@ fun runLoadout() {
     source.clear()
     check(copied.snapshot().events.single().items.size == 1)
     check(runCatching { session().status(EncounterLoadout.RCM, 10) }.isFailure)
+    check(runCatching { LoadoutObservationSession(context, 5, "Other Menu", emptyList()) }.isFailure)
+    val immutablePre = mutableListOf(LoadoutObservedItem(0, "HYPERION", "item-3"))
+    val retainedPre = LoadoutObservationSession(context, 5, "(1/1) Loadouts", immutablePre)
+    immutablePre.clear()
+    check(retainedPre.snapshot().preEquipment.size == 1)
 }
