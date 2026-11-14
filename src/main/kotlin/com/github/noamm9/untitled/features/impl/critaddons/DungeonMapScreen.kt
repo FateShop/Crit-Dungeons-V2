@@ -6,16 +6,90 @@ import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.network.chat.Component
 import net.minecraft.util.FormattedCharSequence
+import com.github.noamm9.features.impl.dungeon.map.MapConfig
+import com.github.noamm9.untitled.crit.control.ClientControlAdapter
 
 internal class DungeonMapScreen : Screen(Component.literal("Dungeon Map")) {
     private val sizeHint = Component.literal("Increase the window size or lower GUI Scale to view the map.")
-    private val unavailable = Component.literal("Room actions are unavailable in this version.")
+    private val unavailable = Component.literal("Room clearing and secrets are unavailable in this version.")
     private val secondary = 0xffd4d4d8.toInt()
     private val primary = 0xfffafafa.toInt()
     private val surface = 0xff27272a.toInt()
+    private var rendered: MapHitSnapshot? = null
+    private var acceptedFeedback: String? = null
+    private var feedbackEpoch: Long? = null
+    private var feedbackRequestId: String? = null
+    private var detailsRect: IntArray? = null
+    private var detailsScroll = 0
+    private var maximumScroll = 0
 
     override fun isPauseScreen() = false
-    override fun mouseClicked(event: MouseButtonEvent, doubleClick: Boolean) = true
+    override fun mouseClicked(event: MouseButtonEvent, doubleClick: Boolean): Boolean {
+        val snapshot = rendered.takeIf { NoammMapAdapter.current(it) }
+        var clickedRoom: String? = null
+        val result = MapContract.dispatchTravel(snapshot, event.x(), event.y(), event.button(),
+            event.hasControlDown(), event.hasShiftDown(), ClientControlAdapter.coordinator.state,
+            width, height, MapConfig.mapExtraInfo.value) { room, epoch, generation ->
+                clickedRoom = room.displayName
+                ClientControlAdapter.enqueueTravel(room, epoch, generation)
+            }
+        if (result?.accepted == true) {
+            acceptedFeedback = "Queued travel: $clickedRoom · " +
+                if (result.pendingPosition == 0) "Active request" else "Position: ${result.pendingPosition}"
+            feedbackEpoch = snapshot?.epoch
+            feedbackRequestId = result.requestId
+            detailsScroll = 0
+        }
+        // All buttons are consumed: no gameplay click or Noamm teammate-leap fallthrough.
+        return true
+    }
+
+    override fun mouseScrolled(mouseX: Double, mouseY: Double, horizontal: Double, vertical: Double): Boolean {
+        val r = detailsRect ?: return true
+        if (mouseX >= r[0] && mouseX < r[0] + r[2] && mouseY >= r[1] && mouseY < r[1] + r[3]) {
+            detailsScroll = (detailsScroll - (vertical * 3).toInt()).coerceIn(0, maximumScroll)
+        }
+        return true
+    }
+
+    private fun diagnosticText(): List<String> {
+        val state = ClientControlAdapter.coordinator.state
+        if (feedbackEpoch != state.runEpoch || (feedbackRequestId != state.activeTaskId &&
+                feedbackRequestId !in state.pendingTaskIds)) acceptedFeedback = null
+        val status = ClientControlAdapter.travelStatus()
+        return buildList {
+            acceptedFeedback?.let(::add)
+            add("Destination: ${status?.request?.room?.displayName ?: "None active"}")
+            add("Queued: ${state.pendingTaskIds.size}")
+            if (status == null) {
+                add("No travel queued")
+                add("Left click a known room to queue travel. Close the map with ${DungeonMapPopup.popupKey.displayName()} to allow travel to continue.")
+            } else {
+                add("Activity: ${status.activity.label}")
+                add("Geometry: ${if (status.gates.roomCoverageComplete) "complete for model ${status.modelId ?: "unavailable"}" else "incomplete — missing room geometry/connectivity evidence"}")
+                add("Physical verification: ${status.counters.confirmedTransitions} transitions confirmed; remaining untested: unknown")
+                status.missingInputs.forEach { add("Missing: $it") }
+            }
+        }
+    }
+
+    private fun drawDetails(ctx: GuiGraphicsExtractor, x: Int, y: Int, width: Int, height: Int) {
+        detailsRect = intArrayOf(x, y, width, height)
+        val content = diagnosticText().flatMap { wrap(Component.literal(it), width, 12) }
+        val overflow = content.size * 18 > height
+        val visible = (height / 18 - if (overflow) 1 else 0).coerceAtLeast(1)
+        maximumScroll = (content.size - visible).coerceAtLeast(0)
+        detailsScroll = detailsScroll.coerceIn(0, maximumScroll)
+        ctx.fill(x, y, x + width, y + height, surface)
+        ctx.enableScissor(x, y, x + width, y + height)
+        try {
+            lines(ctx, content.drop(detailsScroll).take(visible), x, y, 12, 18, primary)
+            if (overflow && height >= 36) lines(ctx, wrap(Component.literal("Scroll for details"), width, 12),
+                x, y + height - 18, 12, 18, secondary)
+        } finally {
+            ctx.disableScissor()
+        }
+    }
 
     private fun wrap(text: Component, width: Int, size: Int): List<FormattedCharSequence> =
         font.split(text, (width * font.lineHeight / size).coerceAtLeast(1))
@@ -40,13 +114,16 @@ internal class DungeonMapScreen : Screen(Component.literal("Dungeon Map")) {
     }
 
     override fun extractRenderState(ctx: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
+        rendered = null
+        detailsRect = null
         val p = MapPanel(width, height)
         val x = p.x + p.padding
         val hint = Component.empty()
             .append(Component.literal(DungeonMapPopup.popupKey.displayName()).withColor(0xa78bfa))
             .append(": Close map · ")
             .append(Component.literal("Esc: Stop automation and clear queued work").withColor(0xf87171))
-        val footer = wrap(hint, p.innerWidth, 12) + wrap(unavailable, p.innerWidth, 12)
+        val footer = wrap(Component.literal("Left click: Queue travel"), p.innerWidth, 12) +
+            wrap(hint, p.innerWidth, 12) + wrap(unavailable, p.innerWidth, 12)
         val bodyHeight = p.contentHeight(footer.size)
         ctx.fill(0, 0, width, height, 0x59000000)
         ctx.fill(p.x, p.y, p.x + p.width, p.y + p.height, 0xff18181b.toInt())
@@ -62,7 +139,16 @@ internal class DungeonMapScreen : Screen(Component.literal("Dungeon Map")) {
         ctx.fill(p.x, footerY - p.gap, p.x + p.width, p.y + p.height, surface)
         lines(ctx, footer, x, footerY, 12, 18, secondary)
         when (val state = NoammMapAdapter.availability()) {
-            MapAvailability.LIVE -> NoammMapAdapter.draw(ctx, x, p.contentY, p.innerWidth, bodyHeight)
+            MapAvailability.LIVE -> {
+                val diagnosticHeight = minOf(72, (bodyHeight - p.gap) / 3) / 18 * 18
+                val mapHeight = bodyHeight - diagnosticHeight - p.gap
+                if (diagnosticHeight < 18 || mapHeight <= 0) {
+                    sizeCorrection(ctx, x, p.contentY, p.innerWidth, bodyHeight)
+                    return
+                }
+                rendered = NoammMapAdapter.draw(ctx, x, p.contentY, p.innerWidth, mapHeight, width, height)
+                drawDetails(ctx, x, p.contentY + mapHeight + p.gap, p.innerWidth, diagnosticHeight)
+            }
             else -> {
                 val outside = state == MapAvailability.OUTSIDE
                 val heading = if (outside) "No dungeon map" else "No map information yet"

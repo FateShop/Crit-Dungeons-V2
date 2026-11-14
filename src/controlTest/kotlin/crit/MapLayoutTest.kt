@@ -3,6 +3,11 @@ package crit
 import com.github.noamm9.untitled.features.impl.critaddons.MapFit
 import com.github.noamm9.untitled.features.impl.critaddons.MapPanel
 import com.github.noamm9.untitled.features.impl.critaddons.withMapStack
+import com.github.noamm9.untitled.features.impl.critaddons.MapContract
+import com.github.noamm9.untitled.features.impl.critaddons.MapHitSnapshot
+import com.github.noamm9.untitled.crit.control.SessionState
+import com.github.noamm9.untitled.crit.movement.TravelRoom
+import com.github.noamm9.untitled.crit.movement.TravelEnqueueResult
 import kotlin.math.abs
 
 fun runMapLayout() {
@@ -36,4 +41,30 @@ fun runMapLayout() {
     check(failure.isFailure)
     check(events == listOf("resolution+", "pose+", "pose-", "resolution-"))
     check(runCatching { MapFit.inside(0, 0, 100, 100, Float.NaN to 128f) }.isFailure)
+
+    // A two-cell room's actual connector is clickable; the absent lower-right tile is not.
+    val room = TravelRoom("observed-L", "Observed L room")
+    val areas = listOf(
+        MapContract.roomArea(room, 0, 0, 16, 4, 6f, 6f),
+        MapContract.roomArea(room, 1, 0, 16, 4, 6f, 6f),
+        MapContract.roomArea(room, 2, 0, 16, 4, 6f, 6f),
+        MapContract.roomArea(room, 0, 1, 16, 4, 6f, 6f),
+        MapContract.roomArea(room, 0, 2, 16, 4, 6f, 6f))
+    val state = SessionState(runEpoch = 7, executionGeneration = 3)
+    for (bounds in listOf(128f to 128f, 128f to 140f)) {
+        for ((w, h) in listOf(960 to 540, 427 to 240)) {
+            val fit = MapFit.inside(10, 20, w / 2, h / 2, bounds)
+            val snapshot = MapHitSnapshot(7, 3, w, h, bounds.second == 140f, fit, areas)
+            fun hit(localX: Double, localY: Double) = MapContract.dispatchTravel(snapshot,
+                fit.x + localX * fit.scale, fit.y + localY * fit.scale, 0, false, false,
+                state, w, h, bounds.second == 140f) { selected, epoch, generation ->
+                    check(selected == room && epoch == 7L && generation == 3L)
+                    TravelEnqueueResult(true, 1, "observed-request")
+                }
+            check(hit(24.0, 10.0)?.accepted == true) { "Actual horizontal separator must select the same room" }
+            check(hit(10.0, 24.0)?.accepted == true)
+            check(hit(30.0, 30.0) == null) { "L-room bounding-box hole cannot enqueue guessed geometry" }
+            check(hit(5.0, 10.0) == null) { "Noamm start-corner margin is not a room" }
+        }
+    }
 }
