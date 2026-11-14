@@ -2,9 +2,10 @@
 gsd_state_version: 1.0
 milestone: v0.1.0
 milestone_name: milestone
-status: executing
-last_updated: "2026-11-14T01:48:41.399Z"
-last_activity: 2026-11-13 -- Plan 02-01 request/inspection slice verified
+status: blocked
+stopped_at: Phase 2 technical gates; 02-02 blocked, 02-03 partial read-only collector verified
+last_updated: "2026-11-14T02:04:27Z"
+last_activity: 2026-11-13 -- Partial loadout collector verified; complete movement/application gates unresolved
 progress:
   total_phases: 6
   completed_phases: 0
@@ -20,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-11-12)
 
 **Core value:** Execute reliable, time-efficient dungeon tasks through existing Noamm functionality, without duplicating it or misrepresenting unknown map information, route optimality, or verification.
-**Current focus:** Phase 2 execution: 1/10 plans complete. Real room clicks queue preserved inspection objectives; movement/loadout/network capability gates remain pending. No completed travel feature or Phase 2 release is claimed.
+**Current focus:** Phase 2 technical checkpoint: 1/10 plans complete. Plan 02-02 lacks a complete finite representative validity/timing proof and runtime targeting validation. Independent 02-03 has tested native settings/read-only capture only; authoritative applied-loadout evidence remains missing. Plans 02-04 onward are blocked. See `02-EXECUTION-CHECKPOINT.md`; no complete travel feature or Phase 2 release is claimed.
 
 ## Current Position
 
 Phase: 02 (time-optimized-room-travel) — EXECUTING
 Plan: 2 of 10
-Status: Ready to execute
-Last activity: 2026-11-13 -- Plan 02-01 request/inspection slice verified
+Status: Blocked on technical evidence; 02-02 and 02-03 remain incomplete
+Last activity: 2026-11-13 -- Partial loadout collector verified; hard gates unresolved
 
 Progress: [█░░░░░░░░░] 10% of Phase 2 plans (1/10)
 
@@ -52,10 +53,13 @@ Progress: [█░░░░░░░░░] 10% of Phase 2 plans (1/10)
 ### Pending Todos
 
 - Complete authentic UI/dungeon acceptance listed in docs/phase1-live-validation.md; no unsupported live requirement completion. Published/local/downloaded JAR SHA256: 7bbf919360b06ef7f0c72659f5ffefaaae91e189ba3e9186b94e016a778bfebe.
-- Ownership replacement recorded: /root/impl_coordinator_sol owns shared control and fixture; /root/impl_map_sol owns map implementation.
+- Phase 2 actual owners: /root/impl_coordinator replaces /root/impl_coordinator_sol; /root/impl_map replaces /root/impl_map_sol; distinct /root/impl_movement, /root/impl_loadout and /root/impl_progression retain domain ownership.
 
 ### Blockers/Concerns
 
+- Phase 2 02-02: complete finite representative reduction preserving five-method ray validity/timing is not established; center samples are insufficient. Targeting runtime comparison remains pending. Evidence: docs/phase2-movement-model.md and docs/phase2-targeting-evidence.md, commit 325aca6.
+- Phase 2 02-03: native settings/read-only existing-Noamm capture compile/test pass (c74a6a0/bff1697/944ece3/5f23c3c), but no authoritative current-operation application success/rejection traces. Both tasks incomplete; no automatic selection/application or completed requirement claim. Intermediate JAR built, not installed/released.
+- Resume from .planning/phases/02-time-optimized-room-travel/02-EXECUTION-CHECKPOINT.md; no completed SUMMARY exists for 02-02 or 02-03. Inspect known partial commits before continuing; do not duplicate/revert them blindly.
 - Phase 1 decisions D-01–D-13 resolved and covered 13/13; all 14 Phase 1 requirements covered. Independent plan review passed with no outstanding warnings.
 - Phase 4 gate: finite complete graph/model, doorway coverage, proof certificate and unknown-data treatment.
 - Phase 5 gates: GUI/deadline conflict, impossible deadlines, no-LOS secret feasibility and Noamm timing reliability.
@@ -69,9 +73,9 @@ None. All approved v1 scope remains assigned.
 
 ## Session Continuity
 
-Last session: 2026-11-14T01:48:41.392Z
-Stopped at: Completed 02-01 request/inspection; ready for technical geometry/loadout gates
-Resume file: .planning/phases/02-time-optimized-room-travel/02-02-PLAN.md
+Last session: 2026-11-14T02:04:27Z
+Stopped at: Phase 2 technical gates; 02-02 blocked, 02-03 partial read-only collector verified
+Resume file: .planning/phases/02-time-optimized-room-travel/02-EXECUTION-CHECKPOINT.md
 
 ## Performance Metrics
 

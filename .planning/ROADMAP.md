@@ -96,7 +96,7 @@ Every completed feature or fix receives its own semantic tag, GitHub Release, co
 
 - [x] 02-01-PLAN.md — FIFO travel requests, ownership and prerequisite evidence.
 
-**Wave 2** *(blocked on Wave 1 completion)*
+**Wave 2** *(02-02 technical gate blocked; independent 02-03 partial capture/settings verified; both plans incomplete — see 02-EXECUTION-CHECKPOINT.md)*
 
 - [ ] 02-02-PLAN.md — Complete room geometry and hypothetical targeting.
 - [ ] 02-03-PLAN.md — Confirmed Noamm loadouts and resource detection.
@@ -208,7 +208,7 @@ Every completed feature or fix receives its own semantic tag, GitHub Release, co
 | Phase | Plans Complete | Status | Completed |
 | --- | --- | --- | --- |
 | 1. Live Map and Safe Task Control | 6/6 | Delivered; human verification pending | Release 2026-11-13 |
-| 2. Time-Optimized Room Travel | 1/10 | In Progress | - |
+| 2. Time-Optimized Room Travel | 1/10 | Blocked on technical evidence; partial loadout capture verified | - |
 | 3. Mob-Only Room Clearing | 0/TBD | Not started | - |
 | 4. Proven Secret Collection | 0/TBD | Not started | - |
 | 5. Floor-Aware Blood Camp | 0/TBD | Not started | - |
