@@ -67,22 +67,22 @@ data class TravelGateSnapshot(
         request.epoch == observation.epoch && observation.generation >= request.generation
 
     private fun capabilities(request: TravelRequest, observation: TravelObservation, token: CancellationToken,
-                             lease: ResourceLease): Boolean {
+                             lease: ResourceLease, operationId: String): Boolean {
         val c = context ?: return false
-        return c.matches(request, observation) && c.matches(token) && lease.token == token &&
+        return c.operationId == operationId && c.matches(request, observation) && c.matches(token) && lease.token == token &&
             listOf(domainRules, hypotheticalTargeting, loadoutAcknowledgement, networkSequencing).all { it.validFor(c) }
     }
     fun admitsExploration(request: TravelRequest, observation: TravelObservation, token: CancellationToken,
-                          lease: ResourceLease): Boolean =
-        capabilities(request, observation, token, lease) && knownSafeSegment && resourcesCurrent
+                          lease: ResourceLease, operationId: String): Boolean =
+        capabilities(request, observation, token, lease, operationId) && knownSafeSegment && resourcesCurrent
 
     fun admitsOnward(request: TravelRequest, observation: TravelObservation, token: CancellationToken,
-                     lease: ResourceLease): Boolean =
-        admitsExploration(request, observation, token, lease) && roomCoverageComplete && routeModeled
+                     lease: ResourceLease, operationId: String): Boolean =
+        admitsExploration(request, observation, token, lease, operationId) && roomCoverageComplete && routeModeled
 
     fun admitsCached(request: TravelRequest, observation: TravelObservation, token: CancellationToken,
-                     lease: ResourceLease, onward: Boolean): Boolean =
-        (if (onward) admitsOnward(request, observation, token, lease) else admitsExploration(request, observation, token, lease)) &&
+                     lease: ResourceLease, onward: Boolean, operationId: String): Boolean =
+        (if (onward) admitsOnward(request, observation, token, lease, operationId) else admitsExploration(request, observation, token, lease, operationId)) &&
             transitionsPhysicallyVerified && cacheCurrent && context?.let(predictiveCamera::validFor) == true
 }
 
