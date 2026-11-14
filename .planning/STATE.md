@@ -4,8 +4,8 @@ milestone: v0.1.0
 milestone_name: milestone
 status: blocked
 stopped_at: Phase 2 technical gates; 02-02 blocked, 02-03 partial read-only collector verified
-last_updated: "2026-11-14T02:04:27Z"
-last_activity: 2026-11-13 -- Partial loadout collector verified; complete movement/application gates unresolved
+last_updated: "2026-11-14T04:23:58Z"
+last_activity: 2026-11-13 -- Isolated loadout observation bundle prepared; movement completeness remains unresolved
 progress:
   total_phases: 6
   completed_phases: 0
@@ -22,6 +22,16 @@ See: .planning/PROJECT.md (updated 2026-11-12)
 
 **Core value:** Execute reliable, time-efficient dungeon tasks through existing Noamm functionality, without duplicating it or misrepresenting unknown map information, route optimality, or verification.
 **Current focus:** Phase 2 technical checkpoint: 1/10 plans complete. Plan 02-02 lacks a complete finite representative validity/timing proof and runtime targeting validation. Independent 02-03 has tested native settings/read-only capture only; authoritative applied-loadout evidence remains missing. Plans 02-04 onward are blocked. See `02-EXECUTION-CHECKPOINT.md`; no complete travel feature or Phase 2 release is claimed.
+
+**Debug handoff (2026-11-13):** On `codex/phase2-blockers`, source `e46309f24ba9`
+produced `build/loadout-observation/e46309f24ba9/` with uniquely versioned 26.2
+observation JAR, source archive, manifest and exact manual guide. Automated
+loadout/request/regression/build/isolation/metadata checks pass; no install or
+live capture was performed. See `docs/phase2-loadout-test-instructions.md`.
+Movement investigation corrected canonical teleport prediction assumptions but
+did not establish complete mixed-method dynamics/timing or an exact practical
+representation. See `docs/phase2-movement-model-analysis.md` and active debug
+session `.planning/debug/phase2-blockers.md`. All requirements remain binding.
 
 ## Current Position
 
@@ -73,8 +83,8 @@ None. All approved v1 scope remains assigned.
 
 ## Session Continuity
 
-Last session: 2026-11-14T02:04:27Z
-Stopped at: Phase 2 technical gates; 02-02 blocked, 02-03 partial read-only collector verified
+Last session: 2026-11-14T04:23:58Z
+Stopped at: Phase 2 blockers investigated; isolated loadout observation bundle ready; movement proof unresolved
 Resume file: .planning/phases/02-time-optimized-room-travel/02-EXECUTION-CHECKPOINT.md
 
 ## Performance Metrics

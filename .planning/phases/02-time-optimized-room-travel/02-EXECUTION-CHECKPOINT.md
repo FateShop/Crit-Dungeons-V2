@@ -1,7 +1,7 @@
 ---
 phase: 02-time-optimized-room-travel
 status: blocked
-updated: "2026-11-14T02:04:27Z"
+updated: "2026-11-14T04:23:58Z"
 completed-plans: [02-01]
 incomplete-plans: [02-02, 02-03, 02-04, 02-05, 02-06, 02-07, 02-08, 02-09, 02-10]
 ---
@@ -17,7 +17,8 @@ No requirement was silently weakened or marked complete to bypass these gates.
 
 ## Source and ownership
 
-Current source branch: `main`; no new branch was created. Distinct map,
+Original execution source branch: `main`; blocker debug now uses
+`codex/phase2-blockers` (see appended handoff). Distinct map,
 movement, loadout, Clear/Rush and shared-coordinator identities/file ownership
 remain recorded in `docs/implementation-ownership.md`. All work was confined to
 this repository and intended dependencies. The pre-existing untracked Phase 1
@@ -141,3 +142,50 @@ Continue each from its current source/evidence rather than restarting completed
 partial work. Only then dispatch 02-04 and later dependent plans. Update this
 checkpoint and STATE with actual outcomes; no generic approval may stand in for
 mathematical or attributable runtime evidence.
+
+## Blocker debug handoff — 2026-11-13
+
+GSD session: `.planning/debug/phase2-blockers.md`. The user requested resolution
+of movement completeness and an isolated 26.2 loadout observation test build.
+The observation build is prepared; **movement completeness is not resolved**.
+Neither plan's completion count changes. Requirements, production behavior,
+pre-existing config edits and the untracked Phase 1 patterns are preserved.
+
+Distinct researcher `/root/movement_research` and movement implementation owner
+`/root/impl_movement_debug` independently investigated the model. Exact Noamm
+`InstantTransmissionHelper` canonicalizes predicted ordinary AOTV/Wither Impact
+landing coordinates; this corrects an overly broad possible interpretation of
+the earlier report. It does not justify canonicalizing arbitrary actual
+departures, walking/jumping, velocity or server settling. Visibility equivalence
+alone cannot preserve future travel time. The missing deliverable is a complete
+five-method state/transition/timing specification and a practical exact
+representation with a coverage/termination argument. The symbolic alternative
+in `docs/phase2-movement-model-analysis.md` has unresolved premises; it is not a
+certificate or implemented solver. No sampled graph or completeness flag added.
+
+Loadout replacement owner `/root/impl_loadout_debug` found no confirmed collector
+bug requiring production changes. The new guide documents a copied Prism
+instance, exact dependency/hash checks, Noamm **Auto Close On Use** behavior,
+ten manual cases, journal preservation and rollback. A retained GUI baseline
+avoids truncating responses at a new manual/GUI generation fence; truncated
+cases remain explicitly incomplete. Actual success/rejection traces are still
+required before selecting a current-operation acknowledgement predicate.
+
+Source commit: `e46309f24ba94d9d0e9d84e764a21884ab5b2d16`.
+Bundle: `build/loadout-observation/e46309f24ba9/`.
+Artifact: `Crit Addons-0.1.1-dev.loadout-observation+ge46309f24ba9-26.2-cheat.jar`
+(210706 bytes).
+SHA256: `DFD7478865B0B8FDD66F4D31E70BFFE5318D3E70830D6E9EF91E173954DC6EC2`.
+`manifest.json` also records dependency, source-archive and instruction hashes;
+`source.zip` and `MANUAL-TEST.md` accompany the JAR. This distinct development
+version does not overwrite or represent the published v0.1.0 artifact.
+
+`scripts/Build-LoadoutObservation.ps1` reproduces the bundle from committed
+executable source, verifies the exact dependency and JDK 25, and refuses dirty
+source packaging. It does not install, launch, tag or publish anything.
+Observed checks: dirty-source refusal PASS; focused `travel-loadout` PASS (3s),
+`travel-request` PASS (3s); Phase 1 `all` regression, native 26.2 build and fixture
+isolation PASS (4s combined); archive Fabric version/26.2/1.3.5 metadata PASS.
+Configuring the registered 26.3 Gradle project is not a 26.3 build or support claim.
+No target client, live test or loadout trace was observed. No completed feature
+or bug fix was implemented, so this incomplete test artifact has no release/tag.
