@@ -1,7 +1,7 @@
 ---
 phase: 02-time-optimized-room-travel
 status: blocked
-updated: "2026-11-14T04:23:58Z"
+updated: "2026-11-14T09:18:41Z"
 completed-plans: [02-01]
 incomplete-plans: [02-02, 02-03, 02-04, 02-05, 02-06, 02-07, 02-08, 02-09, 02-10]
 ---
@@ -20,6 +20,14 @@ manual capture. It is not a passed loadout test or permission to advance Phase 2
 Investigation/fix plan/evidence: `.planning/debug/map-room-selection.md`.
 Immutable v0.1.0 remains at `4a2692201cdf62be22b5f5f1ad93d3fcbb744a9d`;
 no replacement/force-tag/re-upload is authorized or needed.
+
+Diagnostic candidate `858a639eb49c` is now built/tested/reviewed and installed
+in copied `26.2-loadout-observation` only, prior JAR disabled/preserved. Exact
+version/source/hash/check evidence: `02-01-FIX-01-VERIFICATION.md`; manual next
+trace: `docs/phase2-map-selection-retest.md`. Actual cause/restored selection
+remain unverified. No phase advancement, passed observation, new release/tag
+or original-profile changes. A JDK attach diagnostic crashed the old test JVM;
+probe removed, no retry. Candidate has not been launched by this agent.
 
 Phase 2 has **1/10 plans complete**. Plan 02-01 request/inspection behavior is
 verified; it does not establish complete travel. Plan 02-02 task 1 is blocked

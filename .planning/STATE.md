@@ -4,8 +4,8 @@ milestone: v0.1.0
 milestone_name: milestone
 status: blocked
 stopped_at: Phase 2 technical gates; 02-02 blocked, 02-03 partial read-only collector verified
-last_updated: "2026-11-14T04:23:58Z"
-last_activity: 2026-11-13 -- Isolated loadout observation bundle prepared; movement completeness remains unresolved
+last_updated: "2026-11-14T09:18:41Z"
+last_activity: 2026-11-14 -- Map selection verification FAILED; diagnostic candidate installed in copied profile, actual cause pending
 progress:
   total_phases: 6
   completed_phases: 0
@@ -29,6 +29,16 @@ reopen, also after restart/fresh run. Plan 02-01 request entry is reopened for
 debugging; Plan 02-03 manual observation is BLOCKED, not passed. See
 `.planning/debug/map-room-selection.md`. Phase 2 has not advanced; previous
 automated tests do not establish live room selection success.
+
+**Diagnostic candidate:** `858a639eb49c` built/tested/reviewed and installed in
+copied `26.2-loadout-observation` only, prior observation JAR disabled/preserved.
+Version `0.1.1-dev.map-selection+g858a639eb49c`, SHA256
+`EE1D93911A39E03990B3FF944DA6275953E615B918B7140DF977FCC22A6FE1C2`.
+See `docs/phase2-map-selection-retest.md` and `02-01-FIX-01-VERIFICATION.md`.
+Actual persistent-click cause remains unknown; the next native rejection/delivery
+trace is required. Diagnostic build is not a completed fix or passed observation.
+JDK attach probe crashed the prior test JVM; probe source/generated code removed,
+no retry. No replacement client launch or target retest occurred. v0.1.0 unchanged.
 
 **Debug handoff (2026-11-13):** On `codex/phase2-blockers`, source `e46309f24ba9`
 produced `build/loadout-observation/e46309f24ba9/` with uniquely versioned 26.2
@@ -90,9 +100,9 @@ None. All approved v1 scope remains assigned.
 
 ## Session Continuity
 
-Last session: 2026-11-14T04:23:58Z
-Stopped at: Phase 2 blockers investigated; isolated loadout observation bundle ready; movement proof unresolved
-Resume file: .planning/phases/02-time-optimized-room-travel/02-EXECUTION-CHECKPOINT.md
+Last session: 2026-11-14T09:18:41Z
+Stopped at: Map-selection diagnostic candidate installed; awaiting target rejection/delivery trace; Phase 2/loadout blocked
+Resume file: .planning/debug/map-room-selection.md
 
 ## Performance Metrics
 

@@ -22,7 +22,7 @@ blocks: 02-03 manual loadout observation
 hypothesis: Native rendered hit snapshots or their input/lifecycle/geometry validation reject legitimate clicks; current isolated tests omit runtime adapter boundaries.
 test: Trace exact native render/input coordinate and room-snapshot rules against pinned Noamm and installed artifact, then reproduce using production-backed regression tests.
 expecting: Identify a specific falsifiable rejection mechanism without weakening run/generation, ambiguity, GUI, or capability gates.
-next_action: Finish automated/independent verification of the diagnostic candidate, then obtain the target popup's exact rejection/delivery trace before implementing the actual persistent-click repair.
+next_action: User launches copied 26.2-loadout-observation profile with installed diagnostic candidate and reports first rejection code or bounded native/screen lines. Use that actual branch to implement the persistent-click repair; do not advance Phase 2.
 
 ## Evidence
 
@@ -40,6 +40,11 @@ next_action: Finish automated/independent verification of the diagnostic candida
 - Native selection outcomes now use the same guarded typed production path. Rejection code is pinned above scrollable corrective text; bounded screen logs correlate with root-owned raw native left-press serials. No guard is weakened and no movement/loadout admission granted.
 - Windows game capture failed with FrameArrived timeout, then window-capture timeout. An isolated read-only client-thread probe was attempted through JDK attach against verified copied-instance process 37172; loadAgent failed Premature EOF and no runtime report was obtained.
 - The target JVM exited during that attempt. Its hs_err_pid37172.log records EXCEPTION_ACCESS_VIOLATION in jvm.dll on Attach Listener at 01:08:02 Eastern. This is a new probe-related JVM crash, separate from the original room-selection failure. Probe source removed; no further attach/retry permitted in this session. The user was informed; no game mod or class redefinition occurred via the failed probe.
+- Generated probe class/JAR/manifest removed from build output too; original target crash report retained. No attach retry.
+- Independent review /root/map_debug_research PASS with limits: no original guard/admission changes; bounded privacy-preserving logs; native delivery and persistent cause remain unverified.
+- Packaged committed source 858a639eb49c20feb387d563b7a6769753df2f91: map-layout PASS5s, travel-loadout PASS4s, travel-request PASS4s, all regression/native26.2 build/fixture isolation PASS13s; metadata and JAR/source/manual hashes PASS.
+- Diagnostic bundle build/map-selection/858a639eb49c/; candidate SHA256 EE1D93911A39E03990B3FF944DA6275953E615B918B7140DF977FCC22A6FE1C2, size220237. Installed in copied 26.2-loadout-observation mods only; exact old observation JAR retained disabled. No client launch/retest, no original-instance changes, no release/tag.
+- Remote immutable v0.1.0 tag rechecked unchanged at 4a2692201cdf62be22b5f5f1ad93d3fcbb744a9d. Unrelated config/PATTERNS preserved.
 
 ## Eliminated
 
@@ -60,4 +65,4 @@ next_action: Finish automated/independent verification of the diagnostic candida
 
 root_cause: Persistent click failure unknown. Confirmed diagnostic defect is silent consumption of adapter/dispatcher/enqueue rejections.
 fix: Diagnostic stage of 02-01-FIX-01 implemented; actual persistent-click repair remains pending target evidence. No completed fix claim.
-verification: Focused diagnostic regression RED then GREEN; native build/review pending. Live room selection failed; loadout observation remains blocked.
+verification: Diagnostic RED -> GREEN, targeted/regression/native build/isolation/hash checks and independent review pass. Original live room selection is FAIL / awaiting target trace; loadout observation remains blocked. Plan02-01-FIX-01 Task2 incomplete.
