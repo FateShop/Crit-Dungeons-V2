@@ -42,3 +42,18 @@ coordinator handoff; Gradle runs and Git index/commit operations are serialized.
 No owner may absorb another feature's implementation. Unrelated edits and the
 untracked Phase 1 `01-PATTERNS.md` are preserved. Secrets and Blood Camp receive
 their separate implementation agents before their later-phase production edits.
+
+## Phase 2 blocker debug ownership — 2026-11-13
+
+GSD session: `.planning/debug/phase2-blockers.md`; branch
+`codex/phase2-blockers`. Existing domain agents are unavailable in this chat.
+
+| Actual owner | Exclusive responsibility |
+| --- | --- |
+| `/root/movement_research` | Independent movement model analysis in `docs/phase2-movement-model-analysis.md`; no production implementation |
+| `/root/impl_movement_debug` | Replacement movement implementation owner; `docs/phase2-movement-model.md` and movement-only source/tests if justified; distinct from both movement researchers |
+| `/root/impl_loadout_debug` | Replacement loadout implementation owner; existing `crit/loadout/**`, `TravelLoadouts.kt`, loadout tests and `docs/phase2-loadout-test-instructions.md`; distinct from `/root/phase2_research` |
+| `/root` | Shared coordinator/build packaging owner for this debug session, integration verification, source manifest, tracker/checkpoint/session updates; no feature-domain implementation |
+
+Git index/commit and Gradle operations remain serialized through `/root`.
+Existing `.planning/config.json` and untracked Phase 1 patterns remain untouched.
