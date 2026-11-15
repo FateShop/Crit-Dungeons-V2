@@ -66,7 +66,8 @@ object ClientControlAdapter {
             val mc = Minecraft.getInstance()
             val windowMatches = window == mc.window.handle()
             val before = coordinator.state
-            val result = keyboardInput.observe(windowMatches, code, action)
+            // Capture the actual screen before vanilla handles Escape and dismisses it.
+            val result = keyboardInput.observe(windowMatches, code, action, mc.gui.screen() is DungeonMapScreen)
             if (result.escapePress) clearTravelInspection()
             if (result.accepted) updateManual()
             if (origin != null && escapeDiagnosticCount < 64) {

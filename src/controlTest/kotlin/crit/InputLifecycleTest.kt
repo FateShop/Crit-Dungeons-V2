@@ -6,6 +6,7 @@ import com.github.noamm9.untitled.crit.control.SessionKeyboardInput
 import com.github.noamm9.untitled.crit.control.PauseReason
 
 fun runInputLifecycle() {
+    testPopupEscapePreservesWork()
     testForeignWindowEscape()
     val input = ManualInputState()
     check(!input.paused(0))
@@ -26,6 +27,25 @@ fun runInputLifecycle() {
     check(input.paused(100))
     input.button(0, 0)
     check(!input.paused(100))
+}
+
+private fun testPopupEscapePreservesWork() {
+    val input = ManualInputState()
+    val session = SessionCoordinator()
+    session.observeRun(10)
+    val active = ProbeTask("popup-active")
+    val queued = ProbeTask("popup-queued")
+    session.enqueue(10, active)
+    session.enqueue(10, queued)
+    session.pause(10, PauseReason.GUI, true)
+    val keyboard = SessionKeyboardInput(input, session)
+    val before = session.state
+    val result = keyboard.observe(true, 256, 1, mapPopupOpen = true)
+    check(result.popupClosePress && !result.escapePress && !result.stoppedTransition && session.state == before) {
+        "Popup Escape must dismiss only and preserve active/FIFO/run state: $result state=${session.state}"
+    }
+    check(session.state.activeTaskId == active.taskId && session.state.pendingTaskIds == listOf(queued.taskId))
+    check(active.cancelled == 0 && queued.cancelled == 0 && session.currentToken() == null)
 }
 
 private fun testForeignWindowEscape() {
@@ -64,7 +84,7 @@ private fun testForeignWindowEscape() {
     }
     val escape = keyboard.observe(true, 256, 1)
     check(escape.accepted && escape.escapePress && escape.stoppedTransition) {
-        "Real Minecraft-window Escape must still cancel while the popup is open"
+        "Real Minecraft-window Escape must still cancel in another GUI"
     }
     check(session.state.stoppedRunEpoch == 1L && session.state.activeTaskId == null && session.state.pendingTaskIds.isEmpty())
     check(active.cancelled == 1 && pending.cancelled == 1 && session.currentToken() == null)
