@@ -10,6 +10,12 @@ incomplete-plans: [02-02, 02-03, 02-04, 02-05, 02-06, 02-07, 02-08, 02-09, 02-10
 
 ## Active verification regression — 2026-11-14
 
+**User clarification (2026-11-15):** Escape was pressed between accepted Dip
+and first STOPPED_RUN. The observed retained latch follows approved emergency
+policy; M reopen must not rearm it. The foreign-window admission fix below is a
+separate proven defect, not the asserted cause of that retest. Fresh-run M-only
+reopen acceptance remains pending; do not close blocker or pass loadout tests.
+
 **2026-11-15 follow-up:** Diagnostic retest confirms same-epoch STOPPED_RUN
 after initially accepted Dip, with native/screen delivery and matching generation.
 FIX02 audits the M-close/stop chain and reproduces a missing native-window guard

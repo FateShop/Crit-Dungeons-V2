@@ -19,12 +19,14 @@ blocks: 02-03 manual loadout observation
 
 ## Current Focus
 
-hypothesis: Missing native-window admission permits an ignored foreign-window Escape to stop Crit; that defect is reproduced/fixed, but actual user callback provenance remains unobserved.
-test: New candidate filters the native source and records Escape-only/actual stop/popup transition evidence. User verifies actual M-close/reopen behavior and genuine Escape in a fresh dungeon.
-expecting: Attribute any remaining stop and verify corrected room selection in-game while preserving real emergency/fatal/lifecycle policy.
-next_action: After closing copied client, install prepared candidate1287838a0fdd in copied profile, run fresh F7 M reopen/Esc-last cases, return stop-source lines. Keep blocker and loadout/Phase2 unpassed.
+hypothesis: User's intervening real Escape caused the intended same-run emergency stop. M does not rearm that stop. Separate foreign-window admission defect is fixed but was not established as this retest's cause.
+test: Fresh dungeon, queue a known room, use only M to close/reopen and queue another FIFO request; test Escape only last. New candidate optionally adds source provenance and unrelated input-source correction.
+expecting: Verify ordinary M-only reopen works without a prior emergency stop; retain real Escape and all same-run stop protections.
+next_action: Obtain fresh-run M-only in-game acceptance. Do not mark blocker resolved or loadout/Phase2 passed before that result; no stopped-run bypass.
 
 ## Evidence
+
+- User clarified via the exact between-success-and-first-STOPPED_RUN question: "Escape was also pressed". This supplies the missing actual input and explains the retained epoch1 stopped latch through the audited emergency path. M-close is not evidenced as causing a stop. Foreign-window input defect remains independently valid but is not claimed as the actual cause of this user's retest.
 
 - 2026-11-15 user target retest: first click accepted "Queued travel: Dip · Active request"; M close/reopen then STOPPED_RUN. Native and screen callbacks delivered; earlier NO_ROOM had stopped=false; later STOPPED_RUN stopped=true, same epoch1, matching frame/current generations; GUI/MANUAL pauses present. Live blocker remains FAILED, not resolved.
 - Read-only actual latest.log confirms ACCEPTED at 00:10:26 generation11; NO_ROOM at 00:10:33/35 generation11, then STOPPED_RUN at 00:10:38 generation16, epoch1 throughout. Later generation17/21/22 remain stopped. No raw keys/stop source were logged in that candidate.
@@ -74,6 +76,6 @@ next_action: After closing copied client, install prepared candidate1287838a0fdd
 
 ## Resolution
 
-root_cause: Actual stop source is fresh Escape through production keyboard observation, with foreign-window origin still unproven. Proven missing native-window admission let an event vanilla discards stop Crit; M-close/lifecycle do not themselves set the same-epoch latch in audited paths.
-fix: FIX02 filters original native window before held-key/stop mutation and records bounded stop/popup provenance; FIX01 retains typed click rejection feedback. No STOPPED_RUN bypass. In-game correction still pending.
-verification: Meaningful foreign-window RED->GREEN plus targeted/regression/native build/isolation/hash checks and independent review pass. Original live room selection remains FAIL / human_needed; loadout observation and Phase2 remain blocked.
+root_cause: User confirms Escape between successful click and first STOPPED_RUN. That invokes the approved emergency stop, clears work and retains the stopped same-run latch. M-close/reopen does not rearm it. No actual M-induced false stop is established.
+fix: Preserve emergency policy and retest fresh run using only M. Independent FIX02 input-source bug corrected by validating original native window before held-key/stop mutation, with bounded provenance. No STOPPED_RUN bypass or M rearm added.
+verification: Automated correction/review PASS. Fresh-run M-only acceptance still human_needed; blocker intentionally open under user's explicit instruction. Loadout observation and Phase2 remain unpassed.

@@ -13,6 +13,13 @@ date: 2026-11-15
 not a stale frame or lost mouse callback. First Dip click succeeds; after M
 close/reopen, epoch1 remains stopped with matching frame/current generation.
 
+**Subsequent user clarification:** Asked specifically whether Escape occurred
+between the successful Dip click and the first STOPPED_RUN, the user answered
+"Escape was also pressed". That explains the observed latch through the intended
+emergency path. M-close/reopen is not an authorized rearm and is not evidenced
+as the stop trigger. The remaining acceptance is a fresh-run **M-only** reopen
+test, with Escape deliberately last. Per user instruction, blocker remains open.
+
 Source audit proves lifecycle termination cannot produce that same-epoch
 retained stop. M-close's audited native/Noamm path does not synthesize Escape.
 The only current production stop caller is fresh Escape through raw keyboard
@@ -26,7 +33,8 @@ before that guard and discarded window identity. A foreign-window Escape could
 therefore stop Crit even when vanilla ignored it. That defect is reproduced,
 then repaired by admitting the original window before held-key/stop mutation.
 
-The observed user's event being foreign-window remains unproven. The candidate
+The foreign-window defect is separate from the confirmed intervening Escape;
+it is not claimed as the actual cause of this user's retest. The candidate
 adds bounded Escape-only input provenance, actual RAW_ESCAPE/FATAL transition
 records and matching M-popup before/after records to determine the real source
 without guessing or suppressing genuine Escape. No stop clearing/rearming policy
@@ -68,6 +76,7 @@ edits preserved. No new requirement completion or Phase2 advancement.
 
 Manual guide: `docs/phase2-map-selection-retest.md`. In a fresh F7 run, queue a
 known room and M-close/reopen repeatedly, queue another without losing the first.
+Do not press Escape anywhere between the initial queue and those M-only checks.
 If stopped, retain Crit map toggle / Crit escape input / Crit run stop records
 and click outcome. Test genuine Esc last; it must stop and refuse same-run passive
 rearm. A fresh dungeon must not inherit work. The blocker remains open until

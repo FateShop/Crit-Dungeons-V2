@@ -5,7 +5,7 @@ milestone_name: milestone
 status: blocked
 stopped_at: Phase 2 technical gates; 02-02 blocked, 02-03 partial read-only collector verified
 last_updated: "2026-11-15T05:22:22Z"
-last_activity: 2026-11-15 -- STOPPED_RUN narrowed to Escape path; native-window fix candidate prepared, in-game verification pending
+last_activity: 2026-11-15 -- User confirms intervening Escape explains stop; fresh-run M-only acceptance pending
 progress:
   total_phases: 6
   completed_phases: 0
@@ -34,6 +34,13 @@ passes tests/build/isolation/review; prepared in `build/map-selection/1287838a0f
 Not installed/launched because copied test client was running. In-game verification
 and actual source attribution remain pending; blocker NOT resolved. See
 `02-01-FIX-02-PLAN.md` / `02-01-FIX-02-VERIFICATION.md` in Phase2 and active debug.
+
+**Clarification:** User subsequently confirmed Escape was pressed between the
+successful click and first STOPPED_RUN. The actual observed stop is explained
+by approved emergency behavior; M reopen does not rearm the run. The proven
+foreign-window bug is separate and is not claimed as that retest's cause.
+Keep the blocker open until a fresh-run M-only reopen/FIFO test succeeds, with
+Escape tested last. No requirement/policy change, phase advance or loadout PASS.
 
 **Verification failure (2026-11-14):** User's authenticated F7 Alpha test of
 observation build `e46309f24ba9` found silent room-click rejection after popup
@@ -113,7 +120,7 @@ None. All approved v1 scope remains assigned.
 ## Session Continuity
 
 Last session: 2026-11-15T05:22:22Z
-Stopped at: Native-window stop fix candidate prepared; actual source and in-game M/Esc verification pending; Phase2/loadout blocked
+Stopped at: Intervening Escape confirmed; fresh-run M-only acceptance pending; separate input-source candidate prepared
 Resume file: .planning/debug/map-room-selection.md
 
 ## Performance Metrics

@@ -1,5 +1,11 @@
 # Map room-selection blocker: targeted diagnostic retest
 
+User clarified that Escape occurred between the successful click and first
+STOPPED_RUN. That intentionally stops the current run; M does not rearm it.
+For the next acceptance test enter a fresh dungeon, use **only M** between
+room clicks, and test Escape last. The foreign-window input fix described below
+is independently valid; it is not claimed to explain that confirmed Escape.
+
 Status: **FAILED live verification; STOPPED_RUN source pending.** The 2026-11-15
 candidate fixes a demonstrated missing native-window admission check: Crit's
 keyboard HEAD hook previously stopped on a foreign-window Escape that vanilla
