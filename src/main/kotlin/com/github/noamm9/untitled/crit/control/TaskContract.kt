@@ -10,6 +10,8 @@ interface TaskContract {
     val taskId: String
     val ownerId: String
     val requiresLoadout: Boolean get() = false
+    /** Actual active routing job (including calculation/pauses), not merely an enabled mode. */
+    val isRouteWork: Boolean get() = false
     fun preserve()
     fun cancel()
     fun revalidate(actual: ActualState): Boolean

@@ -34,6 +34,12 @@ class SessionCoordinator {
     fun emergencyStop(epoch: Long) = stop(epoch)
     fun fatalStop(epoch: Long) = stop(epoch)
 
+    /** Active route identity is independent of GUI/manual pauses, leases and effect readiness. */
+    fun hasActiveRouteWork(): Boolean {
+        val epoch = state.runEpoch ?: return false
+        return state.stoppedRunEpoch != epoch && tasks.firstOrNull()?.isRouteWork == true
+    }
+
     private fun stop(epoch: Long) {
         if (state.runEpoch != epoch || state.stoppedRunEpoch == epoch) return
         state = state.copy(stoppedRunEpoch = epoch)

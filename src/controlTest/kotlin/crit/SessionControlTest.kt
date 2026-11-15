@@ -2,7 +2,7 @@ package crit
 
 import com.github.noamm9.untitled.crit.control.*
 
-internal class ProbeTask(override val taskId: String) : TaskContract {
+internal class ProbeTask(override val taskId: String, override val isRouteWork: Boolean = false) : TaskContract {
     override val ownerId = "fixture"
     var preserved = 0
     var cancelled = 0

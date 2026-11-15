@@ -6,6 +6,7 @@ import com.github.noamm9.untitled.crit.control.SessionKeyboardInput
 import com.github.noamm9.untitled.crit.control.PauseReason
 
 fun runInputLifecycle() {
+    testIdleEscapeDoesNotStop()
     testPopupEscapePreservesWork()
     testForeignWindowEscape()
     val input = ManualInputState()
@@ -27,6 +28,19 @@ fun runInputLifecycle() {
     check(input.paused(100))
     input.button(0, 0)
     check(!input.paused(100))
+}
+
+private fun testIdleEscapeDoesNotStop() {
+    val input = ManualInputState()
+    val session = SessionCoordinator()
+    session.select("enabled-without-route")
+    session.observeRun(50)
+    val before = session.state
+    val keyboard = SessionKeyboardInput(input, session)
+    val idle = keyboard.observe(true, 256, 1)
+    check(!idle.escapePress && !idle.stoppedTransition && session.state == before) {
+        "Gameplay Escape with no active route must not stop or latch an idle run: $idle state=${session.state}"
+    }
 }
 
 private fun testPopupEscapePreservesWork() {
