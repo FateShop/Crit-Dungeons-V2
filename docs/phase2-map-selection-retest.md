@@ -1,8 +1,12 @@
 # Map room-selection blocker: targeted diagnostic retest
 
-Status: **FAILED live verification; persistent cause pending.** This candidate
-makes rejection reasons and native/screen event delivery observable. It does not
-claim to restore clicking, complete Phase 2, or pass loadout observation. All
+Status: **FAILED live verification; STOPPED_RUN source pending.** The 2026-11-15
+candidate fixes a demonstrated missing native-window admission check: Crit's
+keyboard HEAD hook previously stopped on a foreign-window Escape that vanilla
+26.2 discards. The user's actual stop has not yet been attributed to such an
+event. New Escape-only stop-source and matching-popup transition logs preserve
+that distinction. It does not claim to restore clicking in-game, complete
+Phase 2, or pass loadout observation. All
 movement/application safety gates stay closed. Do not replace v0.1.0.
 
 ## Candidate and isolated setup
@@ -30,7 +34,8 @@ and Noamm Dungeon Map / Map Enabled / Cheater Map enabled.
 
 1. Launch the copied profile. Enter a fresh F7 dungeon on alpha.hypixel.net,
    before boss entry/run end. Wait for Noamm's actual room map.
-2. Open the popup with **M** (or your configured popup binding). Release the
+2. Start a **fresh dungeon**, since a correctly stopped previous run must not
+   be rearmed by M. Open the popup with **M** (or your configured popup binding). Release the
    key and let the map draw. With no Ctrl/Shift held, left-click the interior
    of one visible known room once.
 3. Record what happens: **Queued travel**, active destination, or the exact
@@ -40,7 +45,9 @@ and Noamm Dungeon Map / Map Enabled / Cheater Map enabled.
 4. Close with **M**, reopen with **M**, release it, then click another visible
    room once. Record whether a new request is accepted behind the first; no
    active request should be replaced. Repeat once more if useful.
-5. If the click is silent, the native-vs-screen trace below is the key evidence.
+5. Keep Esc for the final control test. If STOPPED_RUN returns after M, preserve
+   the new `Crit run stop`, `Crit escape input` and `Crit map toggle` records.
+   If the click is silent, the native-vs-screen trace below is the key evidence.
    If a reason is shown, send its exact text/code. Do not bypass the rejected
    check or treat a diagnostic reason as proof of its underlying cause.
 
@@ -48,13 +55,14 @@ and Noamm Dungeon Map / Map Enabled / Cheater Map enabled.
 
 Find the actual copied instance's Minecraft directory using Prism **Folder**.
 Read that copy's `logs/latest.log`. Capture only lines containing
-`Crit map input` or `Crit map click`; do not send the full log or unrelated chat.
+`Crit map input`, `Crit map click`, `Crit map toggle`, `Crit escape input`, or
+`Crit run stop`; do not send the full log or unrelated chat.
 For example, use the real absolute directory:
 
 ```powershell
 $testMinecraft = 'C:\absolute\copied-instance\minecraft'
-Select-String -LiteralPath (Join-Path $testMinecraft 'logs\latest.log') -Pattern 'Crit map input','Crit map click' |
-    Select-Object -Last 30 -ExpandProperty Line
+Select-String -LiteralPath (Join-Path $testMinecraft 'logs\latest.log') -Pattern 'Crit map input','Crit map click','Crit map toggle','Crit escape input','Crit run stop' |
+    Select-Object -Last 80 -ExpandProperty Line
 ```
 
 Return those lines with the exact on-screen outcome, candidate source/hash,
@@ -68,9 +76,23 @@ number to correlate receipt at the raw callback with the screen decision:
   and its recorded run/generation/view/frame data.
 - Accepted request: verify active/pending FIFO and repeat close/reopen before
   considering the room-selection blocker resolved.
+- `Crit map toggle` before/after records show whether the actual M-close/open
+  changes stopped state. GUI/manual pauses alone do not set STOPPED_RUN.
+- `Crit escape input windowMatch=false accepted=false` is an ignored callback
+  that cannot mutate held keys or stop state after this fix.
+- `Crit run stop source=RAW_ESCAPE` paired with `windowMatch=true` attributes
+  a stop to an accepted Minecraft-window Escape. The bounded class/method
+  origin helps distinguish native versus programmatic call paths; it does not
+  alone prove who generated a key. Never suppress this real emergency path.
+- `Crit run stop source=FATAL` attributes a fatal API stop. Lifecycle termination
+  clears the epoch/work and is distinct from a same-epoch stopped latch.
 
 Native logging is limited to the first 64 popup left presses per process;
-screen logging is bounded too. Keep the first few cases or restart the copied
+screen logging is bounded too. Popup logs cover at most32 transitions, Escape
+logs at most64 presses, and stop logs at most64 actual transitions per process.
+Only Escape and the actual matching popup binding are key-diagnosed; no typed
+text, chat, key sequences, window handles or stack arguments are recorded.
+Keep the first few cases or restart the copied
 profile for fresh bounded evidence. No chat, inventories or credentials belong
 in this report; the log contains only selection/input diagnostics.
 

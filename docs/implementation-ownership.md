@@ -70,3 +70,11 @@ Production edits follow the recorded fix plan; Git/Gradle operations stay serial
 After `/root/impl_map_regression` reached its usage limit mid-task,
 `/root/impl_map_regression_finish` inherited that same exclusive map ownership
 and existing edits; it remains distinct from researchers and other feature owners.
+
+## STOPPED_RUN follow-up — 2026-11-15
+
+Plan `02-01-FIX-02`: `/root/map_debug_research` researches/reviews native window
+admission and the M-close chain. `/root` retains coordinator/input ownership
+including SessionKeyboardInput, keyboard Mixin, adapter and input tests, plus
+packaging/tracking. `/root/impl_map_regression_finish` owns popup binding transition
+diagnostics in DungeonMapPopup.kt. No stop-gate policy or feature ownership transfer.

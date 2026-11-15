@@ -2,7 +2,7 @@
 status: investigating
 trigger: "Phase 2 map room-selection regression: clicking rooms stops working after reopening the popup and remains broken after restart in fresh F7 on Alpha. Blocks Plan 02-03 loadout observation. Record verification failure, diagnose, create the fix plan, implement and verify. Preserve all safety gates and immutable v0.1.0; do not advance Phase 2 or mark observation passed."
 created: 2026-11-14
-updated: 2026-11-14
+updated: 2026-11-15
 phase: 02-time-optimized-room-travel
 plan: 02-01
 blocks: 02-03 manual loadout observation
@@ -19,12 +19,21 @@ blocks: 02-03 manual loadout observation
 
 ## Current Focus
 
-hypothesis: Native rendered hit snapshots or their input/lifecycle/geometry validation reject legitimate clicks; current isolated tests omit runtime adapter boundaries.
-test: Trace exact native render/input coordinate and room-snapshot rules against pinned Noamm and installed artifact, then reproduce using production-backed regression tests.
-expecting: Identify a specific falsifiable rejection mechanism without weakening run/generation, ambiguity, GUI, or capability gates.
-next_action: User launches copied 26.2-loadout-observation profile with installed diagnostic candidate and reports first rejection code or bounded native/screen lines. Use that actual branch to implement the persistent-click repair; do not advance Phase 2.
+hypothesis: A stop writer fires between first accepted selection and popup reopen. Matching epoch/frame generation excludes stale dispatch; lifecycle termination clears epoch rather than setting same-run stopped state.
+test: Audit all stoppedRunEpoch writers and raw Escape/fatal input paths, native GUI closure and Noamm callback semantics. Reproduce the evidenced trigger through production-backed tests; never bypass STOPPED_RUN.
+expecting: Attribute the false stop to a concrete source, preserving real emergency/fatal/lifecycle policy.
+next_action: Continue researcher investigation of M-close/input chain; coordinator implements only evidenced fix and stop-source regression/provenance.
 
 ## Evidence
+
+- 2026-11-15 user target retest: first click accepted "Queued travel: Dip · Active request"; M close/reopen then STOPPED_RUN. Native and screen callbacks delivered; earlier NO_ROOM had stopped=false; later STOPPED_RUN stopped=true, same epoch1, matching frame/current generations; GUI/MANUAL pauses present. Live blocker remains FAILED, not resolved.
+- Read-only actual latest.log confirms ACCEPTED at 00:10:26 generation11; NO_ROOM at 00:10:33/35 generation11, then STOPPED_RUN at 00:10:38 generation16, epoch1 throughout. Later generation17/21/22 remain stopped. No raw keys/stop source were logged in that candidate.
+- Current source has one stoppedRunEpoch assignment in SessionCoordinator.stop, called by emergencyStop/fatalStop. Only production invocation of emergencyStop is ClientControlAdapter.key for fresh Escape press; production fatal() currently has no caller outside the excluded development fixture. Lifecycle terminate clears epoch/stopped; GUI/manual pause fences generation without stopping. Source audit narrows writer, not yet provenance of actual Escape/synthetic input.
+- Exact native26.2 KeyboardHandler.keyPress offsets0-19 compares callback window with Minecraft.getWindow().handle(); mismatch returns19. Crit HEAD hook previously ran before that and discarded window identity, allowing an ignored foreign-window Escape to stop/clear work. This source-admission defect is proven; actual user's callback window remains unobserved.
+- Exact intended Noamm KeyboardMixin forwards original immutable KeyEvent/action. Audited M close -> Gui.setScreen(null), Screen.onClose, restoreToggleStates/resume/grabMouse paths do not synthesize Escape. Intended Noamm archive had no direct keyPress caller beyond Mixin target metadata. Other installed components/user key sources are not inferred absent.
+- Plan02-01-FIX-02 records native window-boundary fix and source attribution. Root owns shared input/coordinator code/tests; distinct map owner adds matching-popup before/after logs. No attach/probe permitted.
+- Meaningful RED committed 5033ec2: actual extracted production keyboard seam + coordinator fails foreign-window Escape regression, accepted=true / stoppedTransition=true / stopped=1 (15s). GREEN rejects before held-key/stop mutation and passes expanded input tests (4s); real Escape/release/dedupe/M-GUI/fatal/fresh-run behavior retained.
+- Independent reviewer /root/map_debug_research PASS with limits: window guard matches vanilla, native signature forwards window/key/action correctly; bounded Escape-only/class-method logs, actual stop source and matching popup transition evidence added without broader keylogging or gate weakening. User's in-game root cause and correction still require verification.
 
 - Existing branch codex/phase2-blockers; unrelated modified .planning/config.json and untracked Phase 1 01-PATTERNS.md must be preserved.
 - Prior phase2-blockers debug session remains open for separate movement/application evidence gaps.

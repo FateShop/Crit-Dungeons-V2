@@ -5,7 +5,8 @@ data class SessionKeyObservation(val accepted: Boolean, val escapePress: Boolean
 /** Production native-input admission and stop path, shared with deterministic regression tests. */
 class SessionKeyboardInput(private val input: ManualInputState, private val coordinator: SessionCoordinator) {
     fun observe(windowMatches: Boolean, code: Int, action: Int): SessionKeyObservation {
-        // RED extraction retains the previous HEAD hook's missing source-window admission.
+        // Mirrors vanilla KeyboardHandler's guard before touching held keys or the stop latch.
+        if (!windowMatches) return SessionKeyObservation(false, false, false)
         val pressed = input.key(code, action)
         val escape = code == 256 && pressed
         val epoch = coordinator.state.runEpoch

@@ -20,6 +20,8 @@ try {
     $shortCommit = $sourceCommit.Substring(0, 12)
     $testVersion = "0.1.1-dev.$Purpose+g$shortCommit"
     $env:JAVA_HOME = $JdkHome
+    & .\gradlew.bat :26.2:controlTest --args=input "-Pmod_version=$testVersion"
+    if ($LASTEXITCODE -ne 0) { throw 'Native-input source/stop regression verification failed.' }
     & .\gradlew.bat :26.2:controlTest --args=map-layout "-Pmod_version=$testVersion"
     if ($LASTEXITCODE -ne 0) { throw 'Map layout/selection verification failed.' }
     & .\gradlew.bat :26.2:controlTest --args=travel-loadout "-Pmod_version=$testVersion"
@@ -57,7 +59,7 @@ try {
         sourceArchiveSha256 = (Get-FileHash -LiteralPath (Join-Path $bundle 'source.zip') -Algorithm SHA256).Hash
         instructionsSha256 = (Get-FileHash -LiteralPath (Join-Path $bundle 'MANUAL-TEST.md') -Algorithm SHA256).Hash
         builtUtc = [DateTime]::UtcNow.ToString('o')
-        checks = @('map-layout', 'travel-loadout', 'travel-request', 'Phase 1 all regression', '26.2 build', 'control fixture isolation', 'Fabric metadata')
+        checks = @('input', 'map-layout', 'travel-loadout', 'travel-request', 'Phase 1 all regression', '26.2 build', 'control fixture isolation', 'Fabric metadata')
         liveTests = 'Not performed; no installation or game launch performed by this script'
     }
     $manifest | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $bundle 'manifest.json') -Encoding UTF8

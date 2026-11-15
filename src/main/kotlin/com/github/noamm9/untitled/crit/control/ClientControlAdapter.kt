@@ -25,6 +25,8 @@ object ClientControlAdapter {
     private var tick = 0L
     private var travelSequence = 0L
     private var mapInputSequence = 0L
+    private var escapeDiagnosticCount = 0
+    private var stopDiagnosticCount = 0
     private val travelTasks = linkedMapOf<String, TravelTask>()
     private var loadoutObservation: Pair<BootstrapContext, String>? = null
     @Volatile private var dependencySha256: String? = null
@@ -56,10 +58,36 @@ object ClientControlAdapter {
         val mc = Minecraft.getInstance()
         if (mc.isSameThread) action() else mc.execute(action)
     }
-    @JvmStatic fun key(window: Long, code: Int, action: Int) = observe {
-        val result = keyboardInput.observe(window == Minecraft.getInstance().window.handle(), code, action)
-        if (result.escapePress) clearTravelInspection()
-        if (result.accepted) updateManual()
+    @JvmStatic fun key(window: Long, code: Int, action: Int) {
+        // Capture only Escape's class/method call path at the original boundary, before marshalling.
+        val origin = if (code == 256 && action == 1) Thread.currentThread().stackTrace.drop(2).take(8)
+            .joinToString("<-") { "${it.className}.${it.methodName}" } else null
+        observe {
+            val mc = Minecraft.getInstance()
+            val windowMatches = window == mc.window.handle()
+            val before = coordinator.state
+            val result = keyboardInput.observe(windowMatches, code, action)
+            if (result.escapePress) clearTravelInspection()
+            if (result.accepted) updateManual()
+            if (origin != null && escapeDiagnosticCount < 64) {
+                escapeDiagnosticCount++
+                NoammAddons.logger.info("Crit escape input serial=$escapeDiagnosticCount action=$action " +
+                    "windowMatch=$windowMatches accepted=${result.accepted} freshPress=${result.escapePress} " +
+                    "epoch=${before.runEpoch} beforeGeneration=${before.executionGeneration} " +
+                    "afterGeneration=${coordinator.state.executionGeneration} beforeStopped=${before.stoppedRunEpoch} " +
+                    "afterStopped=${coordinator.state.stoppedRunEpoch} focused=${mc.isWindowActive} " +
+                    "screen=${mc.gui.screen()?.javaClass?.name ?: "none"} origin=$origin")
+            }
+            if (result.stoppedTransition) logStop("RAW_ESCAPE", before)
+        }
+    }
+    private fun logStop(source: String, before: SessionState) {
+        if (stopDiagnosticCount >= 64) return
+        stopDiagnosticCount++
+        NoammAddons.logger.info("Crit run stop source=$source epoch=${before.runEpoch} " +
+            "beforeGeneration=${before.executionGeneration} afterGeneration=${coordinator.state.executionGeneration} " +
+            "stoppedEpoch=${coordinator.state.stoppedRunEpoch} priorActive=${before.activeTaskId != null} " +
+            "priorQueued=${before.pendingTaskIds.size} screen=${Minecraft.getInstance().gui.screen()?.javaClass?.name ?: "none"}")
     }
     @JvmStatic fun button(code: Int, action: Int) = observe {
         input.button(code, action)
@@ -155,7 +183,10 @@ object ClientControlAdapter {
         if (mc.gui.screen() is DungeonMapScreen) mc.gui.setScreen(null)
     }
     fun fatal(reason: String, correction: String) {
-        coordinator.state.runEpoch?.let(coordinator::fatalStop)
+        val before = coordinator.state
+        before.runEpoch?.let(coordinator::fatalStop)
+        if (before.runEpoch != null && before.stoppedRunEpoch != before.runEpoch &&
+            coordinator.state.stoppedRunEpoch == before.runEpoch) logStop("FATAL", before)
         clearTravelInspection()
         NotificationManager.push("Crit Addons stopped", "$reason. $correction. Current work was cleared.", 5000)
     }
