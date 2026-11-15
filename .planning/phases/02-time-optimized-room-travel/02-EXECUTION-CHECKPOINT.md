@@ -1,7 +1,7 @@
 ---
 phase: 02-time-optimized-room-travel
 status: blocked
-updated: "2026-11-15T05:22:22Z"
+updated: "2026-11-15T07:46:35Z"
 completed-plans: [02-01]
 incomplete-plans: [02-02, 02-03, 02-04, 02-05, 02-06, 02-07, 02-08, 02-09, 02-10]
 ---
@@ -17,6 +17,12 @@ New explicitly approved popup-only Escape close rule is tracked in quick task
 `261115-3in`; it preserves work inside the actual popup and emergency Escape
 elsewhere. New behavior is pending in-game acceptance. No Phase2 advance or
 change to separate movement/application gates. Prior notes below are historical.
+New-policy candidate `208fe65843a5` is prepared under
+`build/popup-escape/208fe65843a5/`, SHA256
+`D30B2E79CCA55DE9BE251CEA2DAE086EF3DDFBB3031AF935DFD57EBD6F70D59C`.
+Targeted/all/native26.2 build/isolation/integrity and independent review PASS;
+not installed/launched/released. New behavior human_needed in quick261115-3in
+VERIFICATION.md; exact manual guide `docs/phase2-popup-escape-retest.md`.
 
 ## Prior verification regression — 2026-11-14 (user-accepted 2026-11-15)
 

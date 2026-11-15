@@ -28,7 +28,9 @@ is cancelled and no other GUI is exempted.
 | Meaningful production input RED | Compiled then failed: popup Escape stopped epoch10 and cleared active/FIFO; 8s; commit ec8b0f3 |
 | Expanded production input GREEN | PASS, 4s |
 | Independent source/contract review | PASS with native/live limits, /root/map_debug_research |
-| Packaged-source input/map/loadout/travel/all/native build/isolation/metadata | Pending |
+| Packaged-source input / map-layout / travel-loadout / travel-request | PASS, 3s each |
+| all regression + native26.2 build + fixture isolation | PASS, 7s combined |
+| Archive version/26.2/1.3.5 metadata; JAR/source/manual hashes | PASS |
 
 Tests use real keyboard policy, ManualInputState and SessionCoordinator. They
 assert retained task IDs/order/cancellation counts; held repeats/duplicate press
@@ -44,7 +46,15 @@ closure/release. New Escape outside must stop; Escape inside another GUI must
 stop. Dismissing a popup in a stopped run never rearms it. Lifecycle clears old
 work. Keep the new behavior pending until user reports these actual results.
 
-Isolated candidate source/hash pending packaging. No installation/launch or JVM
+Isolated source: `208fe65843a5535dc5d78bb311613b984e6e9fac`.
+Bundle: `build/popup-escape/208fe65843a5/`, with source.zip, MANUAL-TEST.md,
+manifest.json and
+`Crit Addons-0.1.1-dev.popup-escape+g208fe65843a5-26.2-cheat.jar` (226546 bytes).
+SHA256: `D30B2E79CCA55DE9BE251CEA2DAE086EF3DDFBB3031AF935DFD57EBD6F70D59C`.
+JAR/source/manual hashes independently rechecked against manifest after packaging.
+No installation/launch or JVM
 attach/probe by this task. Immutable v0.1.0 and separate Phase2 movement/loadout
 evidence gates remain unchanged. No release/tag or completed-feature claim while
 this explicitly requested acceptance remains pending.
+Remote v0.1.0 tag rechecked at unchanged source
+`4a2692201cdf62be22b5f5f1ad93d3fcbb744a9d`; no remote mutation or source replacement.

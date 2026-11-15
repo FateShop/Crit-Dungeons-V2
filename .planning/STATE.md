@@ -3,9 +3,9 @@ gsd_state_version: 1.0
 milestone: v0.1.0
 milestone_name: milestone
 status: blocked
-stopped_at: Phase 2 technical gates; 02-02 blocked, 02-03 partial read-only collector verified
-last_updated: "2026-11-15T05:22:22Z"
-last_activity: 2026-11-15 -- User confirms intervening Escape explains stop; fresh-run M-only acceptance pending
+stopped_at: Popup-only Escape candidate prepared; new-policy in-game acceptance pending; Phase2 technical gates unchanged
+last_updated: "2026-11-15T07:46:35Z"
+last_activity: 2026-11-15 -- Prior map control retest user-passed; popup-only Escape amended, tested and packaged; new acceptance pending
 progress:
   total_phases: 6
   completed_phases: 0
@@ -30,6 +30,12 @@ version or loadout application. New explicitly approved rule: Escape only closes
 the actual Dungeon Map Popup and preserves work; elsewhere it remains emergency.
 Phase1 D-14 / Phase2 D-21 / TASK-02 record this. Quick task `261115-3in` implements
 the narrow rule and isolated candidate; its **new in-game acceptance is pending**.
+Candidate source `208fe65843a5`, version `0.1.1-dev.popup-escape+g208fe65843a5`,
+bundle `build/popup-escape/208fe65843a5/`, SHA256
+`D30B2E79CCA55DE9BE251CEA2DAE086EF3DDFBB3031AF935DFD57EBD6F70D59C`.
+Input/map/loadout/travel/all/native build/isolation/review/integrity PASS.
+Prepared only; not installed, launched or released. Manual guide:
+`docs/phase2-popup-escape-retest.md`.
 Phase2 movement/application gates and requirement completion remain unchanged.
 
 The investigation notes below are historical and superseded for acceptance and
@@ -131,9 +137,9 @@ None. All approved v1 scope remains assigned.
 
 ## Session Continuity
 
-Last session: 2026-11-15T05:22:22Z
-Stopped at: Intervening Escape confirmed; fresh-run M-only acceptance pending; separate input-source candidate prepared
-Resume file: .planning/debug/map-room-selection.md
+Last session: 2026-11-15T07:46:35Z
+Stopped at: Prior control regression accepted; new popup-only Escape candidate prepared, awaiting user acceptance
+Resume file: .planning/quick/261115-3in-popup-only-escape-closes-map-and-preserv/261115-3in-VERIFICATION.md
 
 ## Performance Metrics
 
@@ -143,3 +149,9 @@ Resume file: .planning/debug/map-room-selection.md
 | Phase 01 P06 | 9min | 2 tasks | 7 files |
 | Phase 01 P05 | 6min | 3 tasks | 8 files |
 | Phase 02 P01 | interrupted-session | 3 tasks | 14 files |
+
+## Quick Tasks Awaiting Acceptance
+
+| Task | Date | Implementation / delivery | Acceptance |
+| --- | --- | --- | --- |
+| 261115-3in popup-only Escape | 2026-11-15 | Source208fe65843a5, tests/build/review PASS, isolated candidate prepared | human_needed; new in-game policy not passed |

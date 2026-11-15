@@ -19,7 +19,14 @@ distinct map owner; root owns shared input/tests/docs/build. Planner/reviewer
 identities and file boundaries are in docs/implementation-ownership.md.
 
 Meaningful RED ec8b0f3 (8s), GREEN (4s), independent review PASS. Packaged-source
-verification and candidate source/hash pending. See sibling VERIFICATION.md.
+input/map-layout/loadout/travel-request each PASS (3s); all regression/native26.2
+build/fixture isolation PASS (7s); metadata and archive integrity PASS.
+Source `208fe65843a5535dc5d78bb311613b984e6e9fac`; development version
+`0.1.1-dev.popup-escape+g208fe65843a5`. Bundle `build/popup-escape/208fe65843a5/`.
+JAR226546 bytes; SHA256
+`D30B2E79CCA55DE9BE251CEA2DAE086EF3DDFBB3031AF935DFD57EBD6F70D59C`.
+Source.zip/manifest/manual included; not installed or launched. No new release/tag;
+immutable v0.1.0 remote source rechecked unchanged. See sibling VERIFICATION.md.
 
 The quick task's implementation delivery does not mark new in-game behavior,
 loadout observation, Phase2 or any additional requirement complete. Summary
