@@ -164,8 +164,7 @@ internal class DungeonMapScreen : Screen(Component.literal("Dungeon Map")) {
         val x = p.x + p.padding
         val hint = Component.empty()
             .append(Component.literal(DungeonMapPopup.popupKey.displayName()).withColor(0xa78bfa))
-            .append(": Close map · ")
-            .append(Component.literal("Esc: Stop automation and clear queued work").withColor(0xf87171))
+            .append(" / Esc: Close map (keep work) · Outside map: Esc stops")
         val footer = wrap(Component.literal("Left click: Queue travel"), p.innerWidth, 12) +
             wrap(hint, p.innerWidth, 12) + wrap(unavailable, p.innerWidth, 12)
         val bodyHeight = p.contentHeight(footer.size)

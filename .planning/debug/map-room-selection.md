@@ -1,5 +1,5 @@
 ---
-status: investigating
+status: resolved
 trigger: "Phase 2 map room-selection regression: clicking rooms stops working after reopening the popup and remains broken after restart in fresh F7 on Alpha. Blocks Plan 02-03 loadout observation. Record verification failure, diagnose, create the fix plan, implement and verify. Preserve all safety gates and immutable v0.1.0; do not advance Phase 2 or mark observation passed."
 created: 2026-11-14
 updated: 2026-11-15
@@ -19,10 +19,17 @@ blocks: 02-03 manual loadout observation
 
 ## Current Focus
 
+**Closed by user acceptance, 2026-11-15:** Manual M-close/reopen retained active
+destination/FIFO; old-policy Escape cleared work and set STOPPED_RUN; fresh
+dungeon allowed queueing again. This is user-observed behavior, not an asserted
+artifact version or independent live test. It does not pass loadout application
+or movement gates. The user's subsequent popup-only Escape amendment is separate
+quick task `261115-3in`, with new behavior pending in-game acceptance.
+
 hypothesis: User's intervening real Escape caused the intended same-run emergency stop. M does not rearm that stop. Separate foreign-window admission defect is fixed but was not established as this retest's cause.
 test: Fresh dungeon, queue a known room, use only M to close/reopen and queue another FIFO request; test Escape only last. New candidate optionally adds source provenance and unrelated input-source correction.
 expecting: Verify ordinary M-only reopen works without a prior emergency stop; retain real Escape and all same-run stop protections.
-next_action: Obtain fresh-run M-only in-game acceptance. Do not mark blocker resolved or loadout/Phase2 passed before that result; no stopped-run bypass.
+next_action: Original M/FIFO/old-Escape/fresh-run behavior user-accepted. Track the new popup-close Escape policy and pending acceptance in quick261115-3in, independently of loadout/Phase2 gates.
 
 ## Evidence
 
@@ -78,4 +85,4 @@ next_action: Obtain fresh-run M-only in-game acceptance. Do not mark blocker res
 
 root_cause: User confirms Escape between successful click and first STOPPED_RUN. That invokes the approved emergency stop, clears work and retains the stopped same-run latch. M-close/reopen does not rearm it. No actual M-induced false stop is established.
 fix: Preserve emergency policy and retest fresh run using only M. Independent FIX02 input-source bug corrected by validating original native window before held-key/stop mutation, with bounded provenance. No STOPPED_RUN bypass or M rearm added.
-verification: Automated correction/review PASS. Fresh-run M-only acceptance still human_needed; blocker intentionally open under user's explicit instruction. Loadout observation and Phase2 remain unpassed.
+verification: User explicitly passed prior M/FIFO, old Escape-stop and fresh-dungeon retest on 2026-11-15. Original behavioral blocker resolved; separate new popup-Escape policy acceptance pending quick261115-3in. No loadout/Phase2 PASS.

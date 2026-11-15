@@ -47,9 +47,11 @@ Phase 1 implementation/release was delivered, but authentic UI/dungeon acceptanc
 
 ### Existing control and ownership decisions
 
-- **D-18:** Carry forward Phase 1 D-01–D-13: GUI/manual input pauses and preserves work; resume reevaluates actual state; death waits for revival and revalidation; Esc/fatal stops clear work and prevent same-run passive restart while preserving enabled settings. Lifecycle termination clears work and never carries tasks into another run. Only the approved required-loadout operation may close a conflicting GUI.
+- **D-18 (amended by D-21, 2026-11-15):** Carry forward Phase 1 controls with D-14's popup-only Escape close exception: GUI/manual input pauses and preserves work; resume reevaluates actual state; death waits for revival and revalidation; outside-popup Esc/fatal stops clear work and prevent same-run passive restart while preserving enabled settings. Lifecycle termination clears work and never carries tasks into another run. Only the approved required-loadout operation may close a conflicting GUI.
 - **D-19:** Clicking rooms queues tasks FIFO without replacing active work or closing the popup. The popup remains subject to the established GUI pause rule. An entire automatic run can reserve its place ahead of manual tasks; boss entry clears them all.
 - **D-20:** Keep distinct movement and loadout implementation owners, each separate from its researcher, and the existing coordinator owner for shared contracts. Record identities and file ownership before implementation. No historical custom project inspection/reuse is authorized.
+
+- **D-21 (2026-11-15 user amendment):** Escape while the actual Dungeon Map Popup is open only closes that popup, retaining the active destination, task, FIFO queue and run state. Other GUIs/gameplay retain emergency Escape. Preserve held/release identity through closure so repeat callbacks cannot stop outside before release. An already stopped/fatal run stays stopped; all independent pauses, capability/lease/revalidation and lifecycle gates remain authoritative. This narrowly supersedes D-18's earlier popup cancellation scope and follows Phase 1 D-14. Prior M/FIFO, old Escape STOPPED_RUN and fresh-run behavior were user-accepted; this new behavior remains pending in-game acceptance under quick task `261115-3in`.
 
 ### Agent's discretion and research obligations
 

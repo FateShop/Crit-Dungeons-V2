@@ -78,3 +78,11 @@ admission and the M-close chain. `/root` retains coordinator/input ownership
 including SessionKeyboardInput, keyboard Mixin, adapter and input tests, plus
 packaging/tracking. `/root/impl_map_regression_finish` owns popup binding transition
 diagnostics in DungeonMapPopup.kt. No stop-gate policy or feature ownership transfer.
+
+## Popup-only Escape policy — 2026-11-15
+
+Quick task `261115-3in`: `/root/popup_escape_planner` plans the explicit user
+amendment. `/root` retains shared input/coordinator, tests, current contracts,
+packaging and tracking. Distinct `/root/impl_map_regression_finish` owns popup
+screen hint updates; native dismissal remains unchanged. Independent review
+uses a separate research/review identity. No other feature ownership changes.

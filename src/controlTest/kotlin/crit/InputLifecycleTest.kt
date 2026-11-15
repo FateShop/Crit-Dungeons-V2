@@ -40,12 +40,58 @@ private fun testPopupEscapePreservesWork() {
     session.pause(10, PauseReason.GUI, true)
     val keyboard = SessionKeyboardInput(input, session)
     val before = session.state
+    val foreign = keyboard.observe(false, 256, 1, mapPopupOpen = true)
+    check(!foreign.accepted && !foreign.popupClosePress && session.state == before && !input.paused(0))
     val result = keyboard.observe(true, 256, 1, mapPopupOpen = true)
     check(result.popupClosePress && !result.escapePress && !result.stoppedTransition && session.state == before) {
         "Popup Escape must dismiss only and preserve active/FIFO/run state: $result state=${session.state}"
     }
     check(session.state.activeTaskId == active.taskId && session.state.pendingTaskIds == listOf(queued.taskId))
     check(active.cancelled == 0 && queued.cancelled == 0 && session.currentToken() == null)
+    session.pause(10, PauseReason.MANUAL, input.paused(0))
+    session.pause(10, PauseReason.GUI, false) // Native Screen dismissal, not an early close in the raw hook.
+    session.pause(10, PauseReason.DEATH, true)
+    check(!keyboard.observe(false, 256, 0).accepted)
+    for (action in listOf(2, 1, 2)) {
+        val heldOutside = keyboard.observe(true, 256, action, mapPopupOpen = false)
+        check(!heldOutside.escapePress && !heldOutside.stoppedTransition && !heldOutside.popupClosePress)
+        check(session.state.activeTaskId == active.taskId && session.state.pendingTaskIds == listOf(queued.taskId))
+    }
+    check(session.currentToken() == null && active.cancelled == 0 && queued.cancelled == 0)
+    keyboard.observe(true, 256, 0)
+    session.pause(10, PauseReason.MANUAL, input.paused(0))
+    check(session.currentToken() == null) { "Popup dismissal must not override death pause" }
+    session.pause(10, PauseReason.DEATH, false)
+    check(session.currentToken() == null) { "Popup dismissal must not bypass actual-state revalidation" }
+    check(session.revalidate(ObservedState))
+    check(session.state.activeTaskId == active.taskId && session.state.pendingTaskIds == listOf(queued.taskId))
+    val outside = keyboard.observe(true, 256, 1)
+    check(outside.escapePress && outside.stoppedTransition && !outside.popupClosePress)
+    check(active.cancelled == 1 && queued.cancelled == 1 && session.state.stoppedRunEpoch == 10L)
+    keyboard.observe(true, 256, 0)
+    val stoppedPopup = keyboard.observe(true, 256, 1, mapPopupOpen = true)
+    check(stoppedPopup.popupClosePress && !stoppedPopup.escapePress && session.state.stoppedRunEpoch == 10L)
+    check(!session.enqueue(10, ProbeTask("cannot-rearm")))
+    session.terminate(10)
+    session.observeRun(11)
+    val fatalTask = ProbeTask("fatal-before-popup")
+    session.enqueue(11, fatalTask)
+    session.fatalStop(11)
+    keyboard.observe(true, 256, 0)
+    check(keyboard.observe(true, 256, 1, mapPopupOpen = true).popupClosePress)
+    check(session.state.stoppedRunEpoch == 11L && fatalTask.cancelled == 1)
+    session.terminate(11)
+    session.observeRun(12)
+    val terminalTask = ProbeTask("terminal-after-popup")
+    session.enqueue(12, terminalTask)
+    session.pause(12, PauseReason.GUI, true)
+    keyboard.observe(true, 256, 0)
+    check(keyboard.observe(true, 256, 1, mapPopupOpen = true).popupClosePress)
+    session.terminate(12) // Boss entry/run end/exit/disconnect retain their existing termination path.
+    check(terminalTask.cancelled == 1 && session.state.runEpoch == null && session.state.activeTaskId == null)
+    session.observeRun(13)
+    check(session.state.stoppedRunEpoch == null && session.state.pendingTaskIds.isEmpty())
+    check(!keyboard.observe(true, 256, 2).escapePress)
 }
 
 private fun testForeignWindowEscape() {

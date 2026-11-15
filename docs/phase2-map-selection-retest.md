@@ -1,5 +1,11 @@
 # Map room-selection blocker: targeted diagnostic retest
 
+**Historical procedure, superseded 2026-11-15:** User has passed the M/FIFO,
+old-policy Escape-stop and fresh-run checks below. New approved behavior makes
+Escape close-only inside the actual popup; its separate pending acceptance guide
+is [phase2-popup-escape-retest.md](phase2-popup-escape-retest.md). Earlier source
+diagnosis and old-policy instructions below describe the prior candidates.
+
 User clarified that Escape occurred between the successful click and first
 STOPPED_RUN. That intentionally stops the current run; M does not rearm it.
 For the next acceptance test enter a fresh dungeon, use **only M** between

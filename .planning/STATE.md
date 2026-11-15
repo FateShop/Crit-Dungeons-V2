@@ -23,6 +23,18 @@ See: .planning/PROJECT.md (updated 2026-11-12)
 **Core value:** Execute reliable, time-efficient dungeon tasks through existing Noamm functionality, without duplicating it or misrepresenting unknown map information, route optimality, or verification.
 **Current focus:** Phase 2 technical checkpoint: 1/10 plans complete. Plan 02-02 lacks a complete finite representative validity/timing proof and runtime targeting validation. Independent 02-03 has tested native settings/read-only capture only; authoritative applied-loadout evidence remains missing. Plans 02-04 onward are blocked. See `02-EXECUTION-CHECKPOINT.md`; no complete travel feature or Phase 2 release is claimed.
 
+**Current control amendment (2026-11-15):** User passed the prior M-close/reopen
+destination/FIFO, old Escape-stop and fresh-run tests; original room-selection
+behavioral blocker is closed as user-accepted, without inferring an artifact
+version or loadout application. New explicitly approved rule: Escape only closes
+the actual Dungeon Map Popup and preserves work; elsewhere it remains emergency.
+Phase1 D-14 / Phase2 D-21 / TASK-02 record this. Quick task `261115-3in` implements
+the narrow rule and isolated candidate; its **new in-game acceptance is pending**.
+Phase2 movement/application gates and requirement completion remain unchanged.
+
+The investigation notes below are historical and superseded for acceptance and
+popup-Escape scope by this current amendment.
+
 **STOPPED_RUN follow-up (2026-11-15):** User reproduced accepted Dip then same-
 epoch STOPPED_RUN after M reopen, matching frame/current generation. Audit found
 only raw Escape currently sets that stop in production; M-close does not synthesize

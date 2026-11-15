@@ -8,7 +8,17 @@ incomplete-plans: [02-02, 02-03, 02-04, 02-05, 02-06, 02-07, 02-08, 02-09, 02-10
 
 # Phase 2 execution checkpoint — technical evidence gates
 
-## Active verification regression — 2026-11-14
+## Current control acceptance and amendment — 2026-11-15
+
+User has passed prior M-close/reopen active destination/FIFO, old Escape-stop,
+and fresh-dungeon queueing tests. Original room-selection behavioral blocker
+is closed on that user evidence. No artifact/version or loadout result inferred.
+New explicitly approved popup-only Escape close rule is tracked in quick task
+`261115-3in`; it preserves work inside the actual popup and emergency Escape
+elsewhere. New behavior is pending in-game acceptance. No Phase2 advance or
+change to separate movement/application gates. Prior notes below are historical.
+
+## Prior verification regression — 2026-11-14 (user-accepted 2026-11-15)
 
 **User clarification (2026-11-15):** Escape was pressed between accepted Dip
 and first STOPPED_RUN. The observed retained latch follows approved emergency

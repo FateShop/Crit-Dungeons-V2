@@ -45,7 +45,7 @@ Every completed feature or fix receives its own semantic tag, GitHub Release, co
 
 1. Player opens the configurable default-M popup, sees only actual Noamm-known room identities/layout, and sees discovery updates without fabricated rooms.
 2. Player finds new controls under Crit Addons; missing required Noamm settings produce existing notifications naming the required settings.
-3. In a controlled coordinated task session, Esc clears work without spontaneous restart; GUI/death pauses preserve objectives and resume according to explicitly agreed rules, while ordinary manual movement does not cancel.
+3. In a controlled coordinated task session, Esc outside the Dungeon Map Popup clears work without spontaneous restart; inside that popup it only closes the view and preserves work (2026-11-15 amendment, new acceptance pending). GUI/death pauses preserve objectives and resume according to explicitly agreed rules, while ordinary manual movement does not cancel.
 4. Disconnect, dungeon exit, run end and boss entry clear Crit state; simultaneous resource requests cannot compete for movement, aim, hotbar, GUI or combat, and unrelated Noamm work continues.
 5. The completed map/control feature is installable from its verified v0.1.0 release JAR with source/version evidence and honest validation notes; distinct research/implementation ownership and reuse evidence are reviewable.
 
@@ -160,7 +160,7 @@ Every completed feature or fix receives its own semantic tag, GitHub Release, co
 1. Shift-right queues physical collection of all room secret types and prerequisites through existing Noamm data/interactions; ordinary secret execution waits for a proven optimum rather than executing an approximation.
 2. Player can inspect a finite graph/model and proof of minimum predicted completion time for every valid doorway entry/exit pairing, including all permitted movement methods, resources, interaction/prerequisite costs and room transforms.
 3. Missing relevant geometry/connectivity/targeting is shown explicitly and prevents an optimality claim; permitted physical Etherwarp exploration gathers data, and optimization/verification accounts for the actual changed starting state.
-4. Responsive progress distinguishes exploration, graph construction, evaluated states, missing data, optimization, proof, empirical verification and execution; Esc cancels computation and physical work.
+4. Responsive progress distinguishes exploration, graph construction, evaluated states, missing data, optimization, proof, empirical verification and execution; Esc cancels computation and physical work outside the Dungeon Map Popup, following TASK-02's popup-close exception inside it.
 5. Proven routes physically verify first-use transitions and persist validity/proof context, doorway pairing, costs, sequence, destinations and yaw/pitch; failures change the graph and recalculate, while teammate-collected interactions are skipped without changing route geometry/order.
 
 **Planning gates:** Agree the finite graph boundary, candidate coverage, doorway endpoints, timing assumptions, resource state and proof certificate before implementation. Unknown relevant possibilities cannot be excluded merely to finish search; proof is relative to the declared complete model, not unpredictable server latency.

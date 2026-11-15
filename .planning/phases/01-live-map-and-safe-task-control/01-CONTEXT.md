@@ -17,7 +17,7 @@ Phase 1 owns CORE-02–05, MAP-01–02, TASK-02–05, TASK-07, DIAG-03 and REL-0
 ### Settings versus execution
 
 - **D-01:** Only the player turns an automatic mode off in settings. Esc, fatal errors and lifecycle termination must not programmatically disable that setting. This explicit correction supersedes the user's initial numeric answers that appeared to approve disabling it.
-- **D-02:** Esc stops current automation/calculation and clears queued work. A fatal error stops current automation and clears queued work with the already-required explanation/diagnostics. Neither may immediately restart the still-enabled mode during the same run.
+- **D-02 (amended by D-14, 2026-11-15):** Esc outside the Dungeon Map Popup stops current automation/calculation and clears queued work. Inside the actual popup, D-14's close-only exception applies. A fatal error stops current automation and clears queued work with the already-required explanation/diagnostics. Neither an emergency stop nor a fatal stop may immediately restart the still-enabled mode during the same run.
 - **D-03:** After Esc or a fatal error, an enabled mode automatically starts fresh in the next dungeon run. Deliberately toggling a mode off/on is an explicit restart action; passive validity checks or closing a screen are not restart actions after cancellation.
 - **D-04:** Boss entry, run completion, dungeon exit and disconnect terminate execution, clear queued tasks and preserve the enabled setting. A new valid dungeon starts fresh, never restoring unfinished tasks.
 - **D-05:** Enabled mode selection persists across closing and relaunching Minecraft. Preserve configuration only, not an old execution/queue. No automated boss combat.
@@ -35,6 +35,10 @@ Phase 1 owns CORE-02–05, MAP-01–02, TASK-02–05, TASK-07, DIAG-03 and REL-0
 - **D-11:** Use a centered, medium-sized popup with the game visible around it. Keep Noamm room colors, identities and rendering. The user selected this layout and delegated further cosmetic details.
 - **D-12:** Preserve configurable default M toggle and keep the popup open after commands, as already approved. Do not invent unavailable rooms or imply unimplemented room actions work in Phase 1.
 - **D-13:** Reuse Noamm's existing notification presentation for dependencies and errors; no new notification engine or cosmetic-question rounds. Name the actual feature/setting the player must enable.
+
+### Dated policy amendment — 2026-11-15
+
+- **D-14:** Explicit user change: while the actual Dungeon Map Popup is open, Escape only closes it, preserving the active task, FIFO queue, progress and run state. Outside that popup, including all other GUIs, preserve D-02 emergency cancellation. A held popup-closing Escape and its repeats do not become a new outside emergency until release. Do not clear or rearm an existing emergency/fatal stop. Native dismissal, independent pauses, revalidation, leases and lifecycle termination retain their existing semantics. This supersedes only earlier popup-Escape cancellation wording. Implementation/in-game acceptance is pending in quick task `261115-3in`; the user's preceding M/FIFO/old-Escape/fresh-run test passed under the old policy.
 
 ### Agent's discretion
 

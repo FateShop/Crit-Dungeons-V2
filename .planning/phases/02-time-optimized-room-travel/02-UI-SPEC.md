@@ -93,7 +93,7 @@ Accent reserved for: actual popup binding and keyboard focus only. Do not introd
 | Element | Copy / behavior |
 |---------|-----------------|
 | Primary CTA | **Queue travel**; footer **Left click: Queue travel**. No new Start button. |
-| Exit hint | **{Popup Key}: Close map · Esc: Stop automation and clear queued work** |
+| Exit hint | **{Popup Key} / Esc: Close map (keep work) · Outside map: Esc stops** (2026-11-15 D-21 amendment; acceptance pending) |
 | Phase boundary hint | **Room clearing and secrets are unavailable in this version.** Ctrl-left/Shift-right do not fall through to plain travel. |
 | Accepted queue feedback | **Queued travel: {room} · Position: {pending position}** in popup details after successful coordinator enqueue; pending positions are one-based and exclude the active task. Persistent queue count updates immediately; no toast or popup closure. |
 | Destination label | **Destination: {room}**; when only queued work exists use **Destination: None active**. |
@@ -109,7 +109,7 @@ Accent reserved for: actual popup binding and keyboard focus only. Do not introd
 | Loadout fatal example | **Crit Addons stopped** / **RCM loadout {slot} could not be confirmed. Check that slot in Noamm's /loadout menu. Current work was cleared.** Use **was rejected** only with actual rejection evidence. |
 | Terminal unreachable | **Crit Addons stopped** / **Could not reach {room} after 3 failed recovery attempts without progress. Current work was cleared. Check the blocked route and required movement resources before queuing another travel request. Report saved: {actual location}.** Corrective guidance remains visible if report saving fails; the report clause appears only after a successful write. |
 | Report-write failure | **The diagnostic report could not be saved: {concrete reason}.** Append to the fatal explanation; do not claim a report exists. |
-| Destructive confirmation | **Stop automation and clear queued work**: Esc executes immediately without confirmation in gameplay and popup; preserve enabled settings. No delete-cache, clear-history or queue-reorder action is introduced. |
+| Destructive confirmation | **Stop automation and clear queued work**: Esc executes immediately without confirmation outside the actual Dungeon Map Popup, including other GUIs; preserve enabled settings. Inside the popup, Esc closes only and preserves active/FIFO work under D-21. No delete-cache, clear-history or queue-reorder action is introduced. |
 | Size fallback | **Increase the window size or lower GUI Scale to view the map.** |
 
 No toast, banner or transient status text for ordinary GUI/manual pause/resume. Retain the last substantive activity and its counters while paused; do not label it **Paused** or **Resuming**. Static footer guidance explains the map's GUI pause rule. On normal completion advance the queue; hide idle HUD rather than announce generic success. Never say a click reached/completed a room before actual execution evidence.
@@ -144,7 +144,8 @@ Detailed geometric summary uses **Geometry: incomplete — {missing information}
 | Manual input / death | Preserve work and queue. Do not block player input. Revival/input completion reevaluates actual state before resuming. No ordinary pause/resume messages. |
 | Failed transition | Record actual failure, invalidate/update relevant graph evidence, inspect current state and recalculate before retry; preserve queued work during nonterminal recovery. Newly discovered shortcuts trigger renewed investigation as required by D-06. |
 | Three failed recovery attempts without meaningful progress | Fatal stop, clear work, write complete investigation evidence, existing explanatory notification. Incidental actions or recalculation do not reset no-progress accounting. Never skip an unreachable objective or call it complete. |
-| Esc in any surface | Cancel execution and heavy calculation, clear work and Crit-owned controls immediately; popup closes normally in the same event. No confirmation, no setting change and no passive same-run restart. |
+| Esc in actual Dungeon Map Popup | Close the popup through native screen dismissal; preserve active/FIFO work and inspection. Held repeats remain non-emergency until release. Existing stop/fatal, pauses, revalidation and capability gates remain authoritative. |
+| Esc outside actual Dungeon Map Popup | Cancel execution and heavy calculation, clear work and Crit-owned controls immediately, including in other GUIs. No confirmation, setting change or passive same-run restart. |
 | Boss entry / disconnect / exit / run end | Terminate and clear all run tasks/references, including waiting manual work. No boss combat or carryover. Durable room knowledge remains separate from ephemeral tasks. |
 
 Existing Phase 1 stop/rearm behavior remains binding: enabled settings persist; only deliberate mode off/on or a genuinely new valid run rearms a stopped mode. This contract introduces no extra restart mechanism or manual-task stop-latch policy. Preserve existing task authorization semantics through the coordinator owner. Live map discovery continues during GUI pauses; do not freeze the world or render example data.
