@@ -31,8 +31,11 @@ independent of route-active Escape admission.
 | --- | --- |
 | Production input RED | Compiled then failed idle Escape: stopped epoch50 despite no active route, 5s; commit6fe3b3e |
 | Expanded input GREEN | PASS4s before final inspection assertion |
-| Independent source/contract review | Pending |
-| Packaged-source input/map/request/loadout/all/native26.2 build/isolation/metadata | Pending |
+| Independent source/contract review | PASS with native/live limits, /root/map_debug_research |
+| Packaged-source input (including final inspection assertion) | PASS, 4s |
+| map-layout / travel-loadout / travel-request | PASS, 3s each |
+| all regression + native26.2 build + fixture isolation | PASS, 6s combined |
+| Archive version/26.2/1.3.5 metadata; JAR/source/manual hashes | PASS |
 
 Fixtures execute actual SessionKeyboardInput/ManualInputState/SessionCoordinator
 and TravelTask, with real route marker/FIFO and inspection preservation. They
@@ -44,9 +47,15 @@ actual normal dismissal remain manual checks, not fixture-proven game results.
 
 ## Candidate / manual gate
 
-Separate gui-escape candidate and source/hash manifest pending packaging. Prepare
+Separate source: `a89554633f4bb2434fd535aeee9ced0555e6ea3d`.
+Bundle: `build/gui-escape/a89554633f4b/`, containing source.zip, MANUAL-TEST.md,
+manifest.json and
+`Crit Addons-0.1.1-dev.gui-escape+ga89554633f4b-26.2-cheat.jar` (226894 bytes).
+SHA256: `172AAA72418F63DE899A004404918D5BFACE721AE06A637763F7F2D68355F73B`.
+All bundle hashes rechecked after packaging. Prepared
 only; no installation, launch, JVM attach, original-profile change or release/tag.
-Immutable v0.1.0 remote source must remain unchanged. No Phase2 or loadout PASS.
+Immutable v0.1.0 remote tag rechecked unchanged at
+`4a2692201cdf62be22b5f5f1ad93d3fcbb744a9d`. No Phase2 or loadout PASS.
 Manual cases: docs/phase2-gui-escape-retest.md (idle gameplay, map/inventory/chat,
 held closure, active-calculating/paused gameplay stop, stopped-GUI non-rearm,
 fresh-run reset). Non-user-triggerable unrelated/queued-only fixtures must not be

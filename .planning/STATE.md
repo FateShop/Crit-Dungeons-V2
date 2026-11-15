@@ -3,9 +3,9 @@ gsd_state_version: 1.0
 milestone: v0.1.0
 milestone_name: milestone
 status: blocked
-stopped_at: Popup-only Escape candidate prepared; new-policy in-game acceptance pending; Phase2 technical gates unchanged
-last_updated: "2026-11-15T07:46:35Z"
-last_activity: 2026-11-15 -- Prior map control retest user-passed; popup-only Escape amended, tested and packaged; new acceptance pending
+stopped_at: Any-GUI active-route-only Escape candidate prepared; new-policy acceptance pending; Phase2 gates unchanged
+last_updated: "2026-11-15T08:29:09Z"
+last_activity: 2026-11-15 -- Any-GUI/active-route Escape implemented, tested/reviewed and packaged separately; not live accepted
 progress:
   total_phases: 6
   completed_phases: 0
@@ -30,6 +30,12 @@ confirmed calculating/temporarily paused jobs count. Coordinator-owned route
 classification defaults non-route tasks false; settings/pending-only work do not
 count. Phase1 D-15 / Phase2 D-22 / TASK-02 and quick261115-4f7 track implementation
 and the separate gui-escape candidate. New in-game acceptance remains pending;
+source `a89554633f4b`, version `0.1.1-dev.gui-escape+ga89554633f4b`, bundle
+`build/gui-escape/a89554633f4b/`, SHA256
+`172AAA72418F63DE899A004404918D5BFACE721AE06A637763F7F2D68355F73B`.
+Input/map/request/loadout/all/native26.2 build/isolation/integrity and independent
+review PASS. Prepared only; not installed, launched or released. Exact manual
+guide: `docs/phase2-gui-escape-retest.md`. No new requirement/test/phase PASS;
 popup-only build208fe65843a5 is not matching/passing evidence for this request.
 Phase2 movement/application gates, other safety/lifecycle controls and v0.1.0
 remain unchanged. The following popup-only candidate is historical/superseded.
@@ -148,9 +154,9 @@ None. All approved v1 scope remains assigned.
 
 ## Session Continuity
 
-Last session: 2026-11-15T07:46:35Z
-Stopped at: Prior control regression accepted; new popup-only Escape candidate prepared, awaiting user acceptance
-Resume file: .planning/quick/261115-3in-popup-only-escape-closes-map-and-preserv/261115-3in-VERIFICATION.md
+Last session: 2026-11-15T08:29:09Z
+Stopped at: Any-GUI/active-route-only Escape candidate prepared; awaiting new user acceptance
+Resume file: .planning/quick/261115-4f7-any-gui-escape-preserves-routes-gameplay/261115-4f7-VERIFICATION.md
 
 ## Performance Metrics
 
@@ -165,4 +171,5 @@ Resume file: .planning/quick/261115-3in-popup-only-escape-closes-map-and-preserv
 
 | Task | Date | Implementation / delivery | Acceptance |
 | --- | --- | --- | --- |
-| 261115-3in popup-only Escape | 2026-11-15 | Source208fe65843a5, tests/build/review PASS, isolated candidate prepared | human_needed; new in-game policy not passed |
+| 261115-3in popup-only Escape | 2026-11-15 | Source208fe65843a5, historical narrower candidate | Superseded by4f7; not matching/passing evidence |
+| 261115-4f7 any-GUI / active-route Escape | 2026-11-15 | Sourcea89554633f4b, tests/build/review PASS, separate candidate prepared | human_needed; new behavior not passed in-game |
