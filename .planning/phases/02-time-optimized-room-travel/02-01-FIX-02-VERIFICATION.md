@@ -39,7 +39,10 @@ changes, no new actuators, no capability/unknown-room/GUI/lifecycle bypass.
 | Real production keyboard seam + coordinator RED | Compiled then failed: foreign-window Escape accepted=true, stoppedTransition=true, stopped=1; 15s; commit5033ec2 |
 | Expanded input GREEN | PASS, 4s |
 | Independent researcher review | PASS with actual native/user provenance limits |
-| Packaged-source input/map/travel/loadout/all/native build/isolation/metadata | Pending |
+| Packaged-source input | PASS, 4s |
+| map-layout / travel-loadout / travel-request | PASS, 3s each |
+| all regression + native26.2 build + fixture isolation | PASS, 8s combined |
+| Metadata and JAR/source/manual integrity hashes | PASS |
 
 Regression coverage includes foreign press/release without held-key poisoning,
 actual Minecraft-window Escape while GUI open clearing active/pending work,
@@ -49,10 +52,19 @@ window/key/action; actual event delivery still requires target verification.
 
 ## Delivery and acceptance
 
-Unique source/version/JAR/manifest pending packaging. The copied target instance
-was running during preparation; loaded JARs must not be replaced while running.
+Source: `1287838a0fdd748a4166c218ad86e673b5ba9adc`.
+Bundle: `build/map-selection/1287838a0fdd/`, containing source.zip,
+MANUAL-TEST.md, manifest.json and
+`Crit Addons-0.1.1-dev.map-selection+g1287838a0fdd-26.2-cheat.jar` (226130 bytes).
+JAR SHA256: `3C71B38278A0BC18DEF6A6D80DD20629E453D8850EE7CEEDF59A6A276462585C`.
+
+The copied target instance was still running after the build. The new candidate
+is prepared, **not installed or launched**; its loaded old JAR was not replaced.
 No JVM attach/probe or game control is attempted. Immutable v0.1.0 untouched.
 No completed-fix release/tag until the remaining acceptance gate is satisfied.
+Remote v0.1.0 tag rechecked unchanged at
+`4a2692201cdf62be22b5f5f1ad93d3fcbb744a9d`. Existing unrelated config/PATTERNS
+edits preserved. No new requirement completion or Phase2 advancement.
 
 Manual guide: `docs/phase2-map-selection-retest.md`. In a fresh F7 run, queue a
 known room and M-close/reopen repeatedly, queue another without losing the first.

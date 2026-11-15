@@ -4,8 +4,8 @@ milestone: v0.1.0
 milestone_name: milestone
 status: blocked
 stopped_at: Phase 2 technical gates; 02-02 blocked, 02-03 partial read-only collector verified
-last_updated: "2026-11-14T09:18:41Z"
-last_activity: 2026-11-14 -- Map selection verification FAILED; diagnostic candidate installed in copied profile, actual cause pending
+last_updated: "2026-11-15T05:22:22Z"
+last_activity: 2026-11-15 -- STOPPED_RUN narrowed to Escape path; native-window fix candidate prepared, in-game verification pending
 progress:
   total_phases: 6
   completed_phases: 0
@@ -22,6 +22,18 @@ See: .planning/PROJECT.md (updated 2026-11-12)
 
 **Core value:** Execute reliable, time-efficient dungeon tasks through existing Noamm functionality, without duplicating it or misrepresenting unknown map information, route optimality, or verification.
 **Current focus:** Phase 2 technical checkpoint: 1/10 plans complete. Plan 02-02 lacks a complete finite representative validity/timing proof and runtime targeting validation. Independent 02-03 has tested native settings/read-only capture only; authoritative applied-loadout evidence remains missing. Plans 02-04 onward are blocked. See `02-EXECUTION-CHECKPOINT.md`; no complete travel feature or Phase 2 release is claimed.
+
+**STOPPED_RUN follow-up (2026-11-15):** User reproduced accepted Dip then same-
+epoch STOPPED_RUN after M reopen, matching frame/current generation. Audit found
+only raw Escape currently sets that stop in production; M-close does not synthesize
+Escape and lifecycle termination clears epoch. Reproduced/fixed a separate concrete
+source-admission defect: HEAD hook ignored native window identity before vanilla's
+window guard. Actual user's event being foreign-window remains unproven. Candidate
+`1287838a0fdd` preserves real Esc and every stop gate, adds bounded source/popup logs,
+passes tests/build/isolation/review; prepared in `build/map-selection/1287838a0fdd/`.
+Not installed/launched because copied test client was running. In-game verification
+and actual source attribution remain pending; blocker NOT resolved. See
+`02-01-FIX-02-PLAN.md` / `02-01-FIX-02-VERIFICATION.md` in Phase2 and active debug.
 
 **Verification failure (2026-11-14):** User's authenticated F7 Alpha test of
 observation build `e46309f24ba9` found silent room-click rejection after popup
@@ -100,8 +112,8 @@ None. All approved v1 scope remains assigned.
 
 ## Session Continuity
 
-Last session: 2026-11-14T09:18:41Z
-Stopped at: Map-selection diagnostic candidate installed; awaiting target rejection/delivery trace; Phase 2/loadout blocked
+Last session: 2026-11-15T05:22:22Z
+Stopped at: Native-window stop fix candidate prepared; actual source and in-game M/Esc verification pending; Phase2/loadout blocked
 Resume file: .planning/debug/map-room-selection.md
 
 ## Performance Metrics

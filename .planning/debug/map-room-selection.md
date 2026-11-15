@@ -19,10 +19,10 @@ blocks: 02-03 manual loadout observation
 
 ## Current Focus
 
-hypothesis: A stop writer fires between first accepted selection and popup reopen. Matching epoch/frame generation excludes stale dispatch; lifecycle termination clears epoch rather than setting same-run stopped state.
-test: Audit all stoppedRunEpoch writers and raw Escape/fatal input paths, native GUI closure and Noamm callback semantics. Reproduce the evidenced trigger through production-backed tests; never bypass STOPPED_RUN.
-expecting: Attribute the false stop to a concrete source, preserving real emergency/fatal/lifecycle policy.
-next_action: Continue researcher investigation of M-close/input chain; coordinator implements only evidenced fix and stop-source regression/provenance.
+hypothesis: Missing native-window admission permits an ignored foreign-window Escape to stop Crit; that defect is reproduced/fixed, but actual user callback provenance remains unobserved.
+test: New candidate filters the native source and records Escape-only/actual stop/popup transition evidence. User verifies actual M-close/reopen behavior and genuine Escape in a fresh dungeon.
+expecting: Attribute any remaining stop and verify corrected room selection in-game while preserving real emergency/fatal/lifecycle policy.
+next_action: After closing copied client, install prepared candidate1287838a0fdd in copied profile, run fresh F7 M reopen/Esc-last cases, return stop-source lines. Keep blocker and loadout/Phase2 unpassed.
 
 ## Evidence
 
@@ -34,6 +34,8 @@ next_action: Continue researcher investigation of M-close/input chain; coordinat
 - Plan02-01-FIX-02 records native window-boundary fix and source attribution. Root owns shared input/coordinator code/tests; distinct map owner adds matching-popup before/after logs. No attach/probe permitted.
 - Meaningful RED committed 5033ec2: actual extracted production keyboard seam + coordinator fails foreign-window Escape regression, accepted=true / stoppedTransition=true / stopped=1 (15s). GREEN rejects before held-key/stop mutation and passes expanded input tests (4s); real Escape/release/dedupe/M-GUI/fatal/fresh-run behavior retained.
 - Independent reviewer /root/map_debug_research PASS with limits: window guard matches vanilla, native signature forwards window/key/action correctly; bounded Escape-only/class-method logs, actual stop source and matching popup transition evidence added without broader keylogging or gate weakening. User's in-game root cause and correction still require verification.
+- Packaged source1287838a0fdd748a4166c218ad86e673b5ba9adc: input PASS4s; map-layout/travel-loadout/travel-request PASS3s each; all/native26.2 build/fixture isolation PASS8s; archive metadata and JAR/source/manual hashes PASS. JAR226130 bytes, SHA2563C71B38278A0BC18DEF6A6D80DD20629E453D8850EE7CEEDF59A6A276462585C.
+- Bundle build/map-selection/1287838a0fdd/ prepared, not installed/launched because copied client still running. Current loaded diagnostic JAR untouched. v0.1.0 remote tag rechecked unchanged. No attach, no release/tag, no blocker resolution or phase advancement.
 
 - Existing branch codex/phase2-blockers; unrelated modified .planning/config.json and untracked Phase 1 01-PATTERNS.md must be preserved.
 - Prior phase2-blockers debug session remains open for separate movement/application evidence gaps.
@@ -72,6 +74,6 @@ next_action: Continue researcher investigation of M-close/input chain; coordinat
 
 ## Resolution
 
-root_cause: Persistent click failure unknown. Confirmed diagnostic defect is silent consumption of adapter/dispatcher/enqueue rejections.
-fix: Diagnostic stage of 02-01-FIX-01 implemented; actual persistent-click repair remains pending target evidence. No completed fix claim.
-verification: Diagnostic RED -> GREEN, targeted/regression/native build/isolation/hash checks and independent review pass. Original live room selection is FAIL / awaiting target trace; loadout observation remains blocked. Plan02-01-FIX-01 Task2 incomplete.
+root_cause: Actual stop source is fresh Escape through production keyboard observation, with foreign-window origin still unproven. Proven missing native-window admission let an event vanilla discards stop Crit; M-close/lifecycle do not themselves set the same-epoch latch in audited paths.
+fix: FIX02 filters original native window before held-key/stop mutation and records bounded stop/popup provenance; FIX01 retains typed click rejection feedback. No STOPPED_RUN bypass. In-game correction still pending.
+verification: Meaningful foreign-window RED->GREEN plus targeted/regression/native build/isolation/hash checks and independent review pass. Original live room selection remains FAIL / human_needed; loadout observation and Phase2 remain blocked.

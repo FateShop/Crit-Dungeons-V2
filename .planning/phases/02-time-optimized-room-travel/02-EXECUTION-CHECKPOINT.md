@@ -1,7 +1,7 @@
 ---
 phase: 02-time-optimized-room-travel
 status: blocked
-updated: "2026-11-14T09:18:41Z"
+updated: "2026-11-15T05:22:22Z"
 completed-plans: [02-01]
 incomplete-plans: [02-02, 02-03, 02-04, 02-05, 02-06, 02-07, 02-08, 02-09, 02-10]
 ---
@@ -9,6 +9,16 @@ incomplete-plans: [02-02, 02-03, 02-04, 02-05, 02-06, 02-07, 02-08, 02-09, 02-10
 # Phase 2 execution checkpoint — technical evidence gates
 
 ## Active verification regression — 2026-11-14
+
+**2026-11-15 follow-up:** Diagnostic retest confirms same-epoch STOPPED_RUN
+after initially accepted Dip, with native/screen delivery and matching generation.
+FIX02 audits the M-close/stop chain and reproduces a missing native-window guard
+letting foreign Escape stop Crit before vanilla discards it. That source bug is
+fixed/tested, but actual user's callback origin remains unproven; real Escape and
+STOPPED_RUN are enforced. Candidate `1287838a0fdd` is built/reviewed with all checks
+passing, not installed while copied client runs. See `02-01-FIX-02-VERIFICATION.md`
+and `docs/phase2-map-selection-retest.md`. Blocker remains open until actual
+corrected in-game behavior is verified; no loadout acceptance or Phase2 advance.
 
 **FAIL / BLOCKED (user-reported target-runtime verification).** The isolated
 26.2 observation build initially queued one room, then plain room clicks stopped
