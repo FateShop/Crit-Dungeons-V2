@@ -12,6 +12,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class MixinCritKeyboard {
     @Inject(method = "keyPress", at = @At("HEAD"))
     private void critObserveKey(long window, int action, KeyEvent event, CallbackInfo ci) {
-        ClientControlAdapter.key(event.key(), action);
+        ClientControlAdapter.key(window, event.key(), action);
     }
 }

@@ -21,6 +21,7 @@ object ClientControlAdapter {
     val lifecycle = LifecycleAdapter(coordinator)
     private val tickListeners = mutableSetOf<() -> Unit>()
     private val input = ManualInputState()
+    private val keyboardInput = SessionKeyboardInput(input, coordinator)
     private var tick = 0L
     private var travelSequence = 0L
     private var mapInputSequence = 0L
@@ -55,13 +56,10 @@ object ClientControlAdapter {
         val mc = Minecraft.getInstance()
         if (mc.isSameThread) action() else mc.execute(action)
     }
-    @JvmStatic fun key(code: Int, action: Int) = observe {
-        val pressed = input.key(code, action)
-        if (code == 256 && pressed) {
-            coordinator.state.runEpoch?.let(coordinator::emergencyStop)
-            clearTravelInspection()
-        }
-        updateManual()
+    @JvmStatic fun key(window: Long, code: Int, action: Int) = observe {
+        val result = keyboardInput.observe(window == Minecraft.getInstance().window.handle(), code, action)
+        if (result.escapePress) clearTravelInspection()
+        if (result.accepted) updateManual()
     }
     @JvmStatic fun button(code: Int, action: Int) = observe {
         input.button(code, action)
