@@ -27,7 +27,7 @@ The detailed acceptance contract is PROJECT.md plus the three preserved user inp
 ### Task control and lifecycle
 
 - [ ] **TASK-01**: Manual tasks execute FIFO without interrupting an active task; tasks queued during automatic modes wait behind the entire automatic run.
-- [ ] **TASK-02**: While the actual Dungeon Map Popup is open, Esc only closes it and preserves the active task, FIFO queue and run state. Outside that popup, Esc cancels current execution/calculation and clears queued tasks without an unexpected restart. A held popup-closing Escape does not become an emergency stop before release. Ordinary manual movement does not cancel automation. (User amendment 2026-11-15; new behavior pending in-game acceptance.)
+- [ ] **TASK-02**: While any GUI is open when Esc is pressed, it only dismisses that GUI normally and preserves active/queued route work. With no GUI open, a fresh Esc emergency-stops and clears route work only if an actual active route job exists, including one calculating or temporarily paused. Idle/enabled-only sessions, unrelated active work and routes queued behind unrelated work do not trigger an automation stop. Held Escape cannot become a new stop before release, including when a route activates during that hold. Existing stop/fatal latches are not rearmed; ordinary manual movement does not cancel automation. (Superseding 2026-11-15 user amendment D-15/D-22; new behavior pending in-game acceptance, popup-only build does not match.)
 - [ ] **TASK-03**: Opening a GUI pauses movement/combat while preserving work; closing it resumes, except the loadout coordinator may close conflicting screens for a required switch.
 - [ ] **TASK-04**: Death suspends and preserves work; revival reevaluates state, replans from the actual position and resumes.
 - [ ] **TASK-05**: Disconnect, dungeon exit, run end and boss entry terminate automation, clear tasks and reset state without carrying work to another run.
@@ -51,7 +51,7 @@ The detailed acceptance contract is PROJECT.md plus the three preserved user inp
 - [ ] **SEC-02**: Optimizer proves minimum predicted completion time over a documented finite graph/model covering all permitted movement methods, interactions, resources and prerequisites; approximate results are never claimed or executed as proven optimal task routes.
 - [ ] **SEC-03**: Every valid doorway entry/exit combination receives an optimal room route usable by broader traversal, with room-relative transforms and orientation handling.
 - [ ] **SEC-04**: Exploration may physically Etherwarp to gather missing geometry/connectivity/targeting data during calculation; unresolved relevant movement possibilities prevent optimality claims.
-- [ ] **SEC-05**: Player sees exploration, graph construction, evaluated states, optimization, verification and missing-information progress while the client remains responsive and Esc follows TASK-02's popup-close/outside-cancellation policy.
+- [ ] **SEC-05**: Player sees exploration, graph construction, evaluated states, optimization, verification and missing-information progress while the client remains responsive and Esc follows TASK-02's any-GUI close and no-GUI active-route-only cancellation policy.
 - [ ] **SEC-06**: Proven routes undergo first-use physical movement verification; persist proof/validity context, doorway pairing, costs, sequence, destinations, aiming/yaw/pitch and verified transitions for later reuse.
 - [ ] **SEC-07**: Teammate-collected secrets skip their interactions while preserving the original route geometry and objective order.
 

@@ -86,3 +86,14 @@ amendment. `/root` retains shared input/coordinator, tests, current contracts,
 packaging and tracking. Distinct `/root/impl_map_regression_finish` owns popup
 screen hint updates; native dismissal remains unchanged. Independent review
 uses a separate research/review identity. No other feature ownership changes.
+
+## Any-GUI / active-route Escape policy — 2026-11-15
+
+Quick task `261115-4f7` supersedes popup-only quick261115-3in. Planner
+`/root/gui_escape_planner` owns only its plan. `/root` retains shared
+TaskContract/SessionCoordinator/input, regression fixtures, policy docs and
+build/tracking. Distinct movement implementation owner `/root/impl_route_marker`
+owns only TravelTask's route-work declaration and its existing request test
+assertion; distinct map owner `/root/impl_map_regression_finish` owns popup
+footer copy. Neither implementation owner is its researcher. A separate
+research/review identity reviews the final policy. Git/Gradle stay serialized.

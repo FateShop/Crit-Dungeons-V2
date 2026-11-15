@@ -67,15 +67,16 @@ object ClientControlAdapter {
             val windowMatches = window == mc.window.handle()
             val before = coordinator.state
             // Capture the actual screen before vanilla handles Escape and dismisses it.
-            val mapPopupOpen = mc.gui.screen() is DungeonMapScreen
-            val result = keyboardInput.observe(windowMatches, code, action, mapPopupOpen)
+            val guiOpen = mc.gui.screen() != null
+            val routeRunning = coordinator.hasActiveRouteWork()
+            val result = keyboardInput.observe(windowMatches, code, action, guiOpen)
             if (result.escapePress) clearTravelInspection()
             if (result.accepted) updateManual()
             if (origin != null && escapeDiagnosticCount < 64) {
                 escapeDiagnosticCount++
                 NoammAddons.logger.info("Crit escape input serial=$escapeDiagnosticCount action=$action " +
                     "windowMatch=$windowMatches accepted=${result.accepted} emergencyPress=${result.escapePress} " +
-                    "mapPopupOpen=$mapPopupOpen popupClosePress=${result.popupClosePress} " +
+                    "guiOpen=$guiOpen routeRunning=$routeRunning guiClosePress=${result.guiClosePress} " +
                     "epoch=${before.runEpoch} beforeGeneration=${before.executionGeneration} " +
                     "afterGeneration=${coordinator.state.executionGeneration} beforeStopped=${before.stoppedRunEpoch} " +
                     "afterStopped=${coordinator.state.stoppedRunEpoch} focused=${mc.isWindowActive} " +

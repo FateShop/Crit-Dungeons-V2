@@ -90,7 +90,7 @@ Accent reserved for: the actual popup-key token and focus indication; never room
 |---------|-----------------|
 | Primary action | **Open Dungeon Map** — the purpose of the configurable Popup Key; no additional button is required |
 | Popup title | **Dungeon Map** |
-| Close hint | **{Popup Key} / Esc: Close map (keep work) · Outside map: Esc stops** (2026-11-15 D-14 amendment; acceptance pending) |
+| Close hint | **{Popup Key} / Esc: Close map (keep routes) · Gameplay Esc: Stop active route** (D-15 amendment; new acceptance pending) |
 | Unavailable actions | **Room actions are unavailable in this version.** Static footer; no enabled travel/clear/secret controls |
 | Outside dungeon heading | **No dungeon map** |
 | Outside dungeon body | **Enter a dungeon to view Noamm's available map information.** |
@@ -101,10 +101,10 @@ Accent reserved for: the actual popup-key token and focus indication; never room
 | Missing prerequisites toast body | **Enable {disabled prerequisite list} in Noamm's Dungeon Map settings, then open the map again.** List actual disabled names among **Dungeon Map**, **Map Enabled**, **Cheater Map**; when Dungeon Map itself is disabled say **Enable Dungeon Map in Noamm, then open the map again.** Do not change those settings automatically. |
 | Fatal error toast title | **Crit Addons stopped** |
 | Fatal error toast body | **{Concrete reason}. {Actionable correction}. Current work was cleared.** Add an actual diagnostic report location only when one was successfully written. |
-| Destructive confirmation | **Stop automation and clear queued work**: Esc acts immediately outside the actual Dungeon Map Popup, including other GUIs. Inside that popup it closes only and preserves work under D-14. No confirmation modal and no persistent mode-setting change. |
+| Destructive confirmation | **Stop active route and clear queued routes**: a fresh Esc acts only when no GUI is open and an actual route job is active (including calculation/pause). Any GUI uses normal Escape dismissal preserving routes; idle/unrelated work does not trigger an automation stop. No confirmation or persistent setting change. |
 | Size fallback | **Increase the window size or lower GUI Scale to view the map.** |
 
-Do not emit notifications for ordinary manual-input or GUI pause/resume, including opening/closing this popup. Required dependency/fatal notifications remain. Deduplicate held/repeating keys. Under the 2026-11-15 D-14 amendment, label popup Escape as close/preserve and distinguish outside-popup emergency Escape. A held closing key must not become an emergency before release. Do not claim **all rooms discovered**, **optimal**, **verified**, **task complete** or **released** without corresponding evidence. No restart/resume/queue buttons are introduced in this phase.
+Do not emit notifications for ordinary manual-input or GUI pause/resume. Required dependency/fatal notifications remain. Under D-15, label GUI Escape as close/preserve; gameplay Escape stops only active route work. Deduplicate held/repeating keys across closure and route activation until release. Idle Escape does not latch a stop. Do not claim **all rooms discovered**, **optimal**, **verified**, **task complete** or **released** without evidence. No restart/resume/queue buttons are introduced.
 
 ## Interaction and State Contract
 
@@ -115,8 +115,9 @@ Do not emit notifications for ordinary manual-input or GUI pause/resume, includi
 | Opening another GUI | Preserve existing screen/input behavior. Do not hijack typing or a text field with the map hotkey; key matching must distinguish this popup from unrelated GUIs. |
 | Popup open | General GUI pause applies to coordinated movement/combat. The map continues receiving actual Noamm discovery updates. Do not freeze the scanner or multiplayer simulation. |
 | Left / Ctrl-left / Shift-right in Phase 1 | Do not enqueue travel, combat or secrets, invoke LeapMenu teammate behavior or simulate success. Keep popup open. Static unavailable copy explains the release boundary. Later phases retain the approved keep-open-after-dispatch contract. |
-| Esc inside actual Dungeon Map Popup | Normal screen dismissal only; preserve active/FIFO work, inspection and run state. Keep held-key identity until release; do not clear an existing stop or bypass remaining pauses/revalidation. |
-| Esc outside actual Dungeon Map Popup | Coordinator cancels execution/calculation, clears pending work and releases Crit-owned controls. Preserve enabled settings and same-run stopped latch, including other GUIs. |
+| Esc with any GUI open | Native normal dismissal only; preserve active/FIFO route work and inspection. Retain held-key identity; never rearm existing stop/fatal state or bypass pauses/revalidation/lifecycle. |
+| Esc with no GUI and actual active route | Fresh press cancels route execution/calculation and clears queued work/owned controls. Calculating/paused route counts. Preserve enabled settings and same-run stopped latch. |
+| Esc with no GUI and no active route | No automation stop or queue clearing. Native gameplay Escape may open its normal pause menu. Unrelated active work and queued-only routes do not count. |
 | Manual input | Never block the player's input. Temporarily freeze automated movement/combat; preserve work; resume silently after genuine input ends and all other pauses clear, with actual-state reevaluation. Automation-generated input must not trigger this pause. |
 | Death / revival | Preserve work while dead; revival reevaluates/replans and resumes only after all pauses clear. No popup or toast spam for routine transitions. |
 | Esc / fatal stop | Persistent mode choice stays enabled. Same-run passive validity checks and screen closure cannot restart it; deliberate off/on or a genuinely new valid dungeon run can rearm according to D-03. No automatic-mode feature is advertised as implemented in Phase 1. |
@@ -139,7 +140,7 @@ Existing intended Noamm dependency and repository helpers are the reuse boundary
 2. Capture actual popup screenshots on 26.2 at normal and small windows and multiple GUI scales. Confirm centered medium bounds, visible game perimeter, complete returned map bounds, wrapped readable hints and size fallback. Inspect with Noamm extra-map-info setting both on and off.
 3. Compare the popup against Noamm's actual live map: colors, room identities, discovery updates and unknown information must agree. No preview layout outside a run; no old-run information after lifecycle termination. Exercise applicable normal/master floor coverage rather than extrapolating one floor.
 4. Verify disabled prerequisites individually and together, exact names in existing toasts and no key-repeat flooding. Verify fatal explanations and successfully created report links only when applicable.
-5. Test M and popup Escape close/reopen preserving work, held Escape through dismissal, then a fresh Escape outside cancelling/clearing (including another GUI). Also verify independent GUI/manual/death pauses, silent resume, actual-state revalidation, existing-stop non-rearm and fresh-run reset. Confirm unrelated Noamm work survives cancellation. New D-14 behavior remains pending target acceptance; historical release tests retain their original scope.
+5. Test map, inventory and other normal GUI Escape preserving routes; hold Escape through closure/route activation. A fresh gameplay press stops only an actual active route, including calculation/pause; idle gameplay does not latch a stop. Preserve independent pauses/revalidation, fatal/stopped non-rearm, lifecycle reset and unrelated Noamm work. D-15 target acceptance is pending; historical release tests keep their original scope.
 6. Test inactive room-action combinations leave popup open and never execute/claim later capabilities. Verify Esc remains responsive and frame/client-thread constraints are respected during discovery updates.
 
 UI-SPEC approval validates the contract only. No implementation, build, installation, screenshot or live dungeon evidence is created by this document; phase/release verification remains pending. No release/tag is required for this planning artifact. Later Blood deadlines versus GUI/manual pauses, impossible timing/no-LOS secret feasibility and Auto Clear post-camp decisions remain explicitly unresolved for their affected phases.

@@ -23,7 +23,18 @@ See: .planning/PROJECT.md (updated 2026-11-12)
 **Core value:** Execute reliable, time-efficient dungeon tasks through existing Noamm functionality, without duplicating it or misrepresenting unknown map information, route optimality, or verification.
 **Current focus:** Phase 2 technical checkpoint: 1/10 plans complete. Plan 02-02 lacks a complete finite representative validity/timing proof and runtime targeting validation. Independent 02-03 has tested native settings/read-only capture only; authoritative applied-loadout evidence remains missing. Plans 02-04 onward are blocked. See `02-EXECUTION-CHECKPOINT.md`; no complete travel feature or Phase 2 release is claimed.
 
-**Current control amendment (2026-11-15):** User passed the prior M-close/reopen
+**Current any-GUI amendment (2026-11-15):** User supersedes popup-only behavior:
+Escape normally dismisses any open GUI and preserves active/queued routes.
+With no GUI, it emergency-stops only an actual active route job. User explicitly
+confirmed calculating/temporarily paused jobs count. Coordinator-owned route
+classification defaults non-route tasks false; settings/pending-only work do not
+count. Phase1 D-15 / Phase2 D-22 / TASK-02 and quick261115-4f7 track implementation
+and the separate gui-escape candidate. New in-game acceptance remains pending;
+popup-only build208fe65843a5 is not matching/passing evidence for this request.
+Phase2 movement/application gates, other safety/lifecycle controls and v0.1.0
+remain unchanged. The following popup-only candidate is historical/superseded.
+
+**Superseded popup-only amendment (2026-11-15):** User passed the prior M-close/reopen
 destination/FIFO, old Escape-stop and fresh-run tests; original room-selection
 behavioral blocker is closed as user-accepted, without inferring an artifact
 version or loadout application. New explicitly approved rule: Escape only closes

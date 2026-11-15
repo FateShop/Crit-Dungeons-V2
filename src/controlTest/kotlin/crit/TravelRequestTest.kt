@@ -35,6 +35,9 @@ fun runTravelRequest() {
     check(click(150.0)?.pendingPosition == 1)
     check(coordinator.state.activeTaskId == active && coordinator.state.pendingTaskIds == listOf(tasks[1].taskId))
     check(coordinator.currentToken() == null) { "Open popup must preserve the normal GUI pause" }
+    check(tasks.first().isRouteWork && coordinator.hasActiveRouteWork()) {
+        "A real active TravelTask counts as route work while its GUI pause blocks effect tokens"
+    }
     check(MapContract.press(PopupSurface.MAP, false) == PopupRequest.NONE)
 
     check(click(control = true) == null)
@@ -73,6 +76,7 @@ fun runTravelRequest() {
     check(activeTask.snapshot?.observation?.pose == revived.pose)
     check(activeTask.inspect(observation, TravelGateSnapshot(null)) == null)
     coordinator.terminate(12) // Same lifecycle termination used for boss entry/run end.
+    check(!coordinator.hasActiveRouteWork()) { "Terminated travel must not remain active route work" }
     check(tasks.all { it.snapshot == null })
     check(activeTask.inspect(revived, TravelGateSnapshot(null)) == null)
     check(click() == null && accepted == 2)

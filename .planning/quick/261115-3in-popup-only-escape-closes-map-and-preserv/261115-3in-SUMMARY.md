@@ -1,11 +1,16 @@
 ---
 task: 261115-3in
 status: incomplete
-acceptance: human_needed
+acceptance: superseded
 date: 2026-11-15
 ---
 
 # Popup-only Escape amendment
+
+Superseded by explicit any-GUI/active-route-only amendment quick261115-4f7.
+This popup-only implementation/build is not a match or passing evidence for
+the new request. Historical test/build results below remain accurate for its
+older scope; no new in-game acceptance is inferred.
 
 User-approved policy captured in Phase1 D-14, Phase2 D-21, TASK-02 and current
 project/roadmap/UI contracts. Prior M/FIFO/old-Escape/fresh-run test user-passed;

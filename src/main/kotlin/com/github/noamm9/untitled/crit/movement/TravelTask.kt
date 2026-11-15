@@ -7,6 +7,7 @@ import com.github.noamm9.untitled.crit.control.TaskContract
 class TravelTask(val request: TravelRequest) : TaskContract {
     override val taskId = request.requestId
     override val ownerId = "crit.movement"
+    override val isRouteWork = true
     private var cancelled = false
     private var latestGeneration = request.generation
     var snapshot: TravelStatusSnapshot? = null

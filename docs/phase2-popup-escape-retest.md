@@ -1,5 +1,11 @@
 # Popup Escape close-only acceptance test
 
+**Superseded; not a match for the current request.** This guide/build208fe65843a5
+protects only Dungeon Map Popup and still stops in other GUIs or idle gameplay.
+It has not passed the later any-GUI/active-route policy. Use the separate
+[any-GUI acceptance guide](phase2-gui-escape-retest.md) and its distinct gui-escape
+candidate. Old evidence below is historical and remains separate.
+
 Status: **NEW BEHAVIOR PENDING IN-GAME ACCEPTANCE** (user amendment 2026-11-15).
 Earlier user retest already passed M-close/reopen destination/FIFO preservation,
 old-policy Escape STOPPED_RUN and fresh-dungeon queueing. That is separate from

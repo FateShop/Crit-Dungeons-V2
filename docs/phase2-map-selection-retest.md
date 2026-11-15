@@ -1,9 +1,10 @@
 # Map room-selection blocker: targeted diagnostic retest
 
 **Historical procedure, superseded 2026-11-15:** User has passed the M/FIFO,
-old-policy Escape-stop and fresh-run checks below. New approved behavior makes
-Escape close-only inside the actual popup; its separate pending acceptance guide
-is [phase2-popup-escape-retest.md](phase2-popup-escape-retest.md). Earlier source
+old-policy Escape-stop and fresh-run checks below. Latest approved behavior makes
+Escape close-only in any GUI and emergency only for active routing with no GUI;
+its separate pending guide is [phase2-gui-escape-retest.md](phase2-gui-escape-retest.md).
+The earlier popup-only candidate is not matching evidence. Earlier source
 diagnosis and old-policy instructions below describe the prior candidates.
 
 User clarified that Escape occurred between the successful click and first

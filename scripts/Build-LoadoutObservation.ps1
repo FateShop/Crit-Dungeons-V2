@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('loadout-observation', 'map-selection', 'popup-escape')][string]$Purpose = 'loadout-observation',
+    [ValidateSet('loadout-observation', 'map-selection', 'popup-escape', 'gui-escape')][string]$Purpose = 'loadout-observation',
     [string]$JdkHome = "$env:APPDATA\PrismLauncher\java\java-runtime-epsilon",
     [string]$DependencyPath = "$env:APPDATA\PrismLauncher\instances\26.2\minecraft\mods\NoammAddons-1.3.5-26.2-cheat.jar"
 )
@@ -13,7 +13,7 @@ try {
     $expectedDependency = '6212888DDCE467FB0DA81BC3DF9E285C39867FC8AA9547BB4976EEC911F3F6FD'
     if ((Get-FileHash -LiteralPath $DependencyPath -Algorithm SHA256).Hash -ne $expectedDependency) { throw 'Exact Noamm 1.3.5 cheat dependency mismatch.' }
     # A development artifact must be attributable to committed executable source.
-    $sourceChanges = @(git status --porcelain -- src build.gradle.kts settings.gradle.kts stonecutter.gradle.kts gradle.properties versions gradle scripts docs/phase2-loadout-test-instructions.md docs/phase2-map-selection-retest.md docs/phase2-popup-escape-retest.md)
+    $sourceChanges = @(git status --porcelain -- src build.gradle.kts settings.gradle.kts stonecutter.gradle.kts gradle.properties versions gradle scripts docs/phase2-loadout-test-instructions.md docs/phase2-map-selection-retest.md docs/phase2-popup-escape-retest.md docs/phase2-gui-escape-retest.md)
     if ($LASTEXITCODE -ne 0 -or $sourceChanges.Count -gt 0) { throw 'Commit executable source/build scripts before packaging; planning-only edits may remain.' }
     $sourceCommit = (git rev-parse HEAD).Trim()
     if ($LASTEXITCODE -ne 0) { throw 'Cannot identify source commit.' }
@@ -44,6 +44,7 @@ try {
     $packagedJar = Join-Path $bundle (Split-Path $artifact -Leaf)
     Copy-Item -LiteralPath $artifact -Destination $packagedJar
     $manualGuide = switch ($Purpose) {
+        'gui-escape' { 'docs\phase2-gui-escape-retest.md' }
         'popup-escape' { 'docs\phase2-popup-escape-retest.md' }
         'map-selection' { 'docs\phase2-map-selection-retest.md' }
         default { 'docs\phase2-loadout-test-instructions.md' }

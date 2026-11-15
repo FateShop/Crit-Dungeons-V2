@@ -1,10 +1,14 @@
 ---
 task: 261115-3in
-status: human_needed
+status: superseded
 date: 2026-11-15
 ---
 
 # Popup-only Escape verification
+
+Superseded by quick261115-4f7. This verifies only the historical popup-only
+scope, not the requested any-GUI/active-route-only policy. No test pass for
+that new behavior is claimed by this artifact.
 
 The user explicitly passed the preceding M-close/reopen active-destination/FIFO,
 old-policy Escape-stop and fresh-dungeon tests. Original room-selection behavioral

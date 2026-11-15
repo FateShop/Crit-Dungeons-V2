@@ -8,7 +8,18 @@ incomplete-plans: [02-02, 02-03, 02-04, 02-05, 02-06, 02-07, 02-08, 02-09, 02-10
 
 # Phase 2 execution checkpoint — technical evidence gates
 
-## Current control acceptance and amendment — 2026-11-15
+## Current any-GUI / active-route amendment — 2026-11-15
+
+Quick261115-4f7 supersedes popup-only policy: any actual GUI at Escape means
+native normal dismissal preserving routes; no-GUI fresh Escape stops only an
+actual active routing job, including calculation/temporary pause as explicitly
+confirmed by user. Idle/enabled-only/unrelated active tasks with pending routes
+do not trigger an Escape stop. Route identity comes from the actual coordinator
+head's declaration, not settings/leases or queue names. D-15/D-22/TASK-02 updated.
+New candidate/tests and in-game acceptance pending. The popup-only build below
+is not a match for this request. No Phase2/loadout PASS or v0.1.0 mutation.
+
+## Prior popup-only acceptance amendment — superseded 2026-11-15
 
 User has passed prior M-close/reopen active destination/FIFO, old Escape-stop,
 and fresh-dungeon queueing tests. Original room-selection behavioral blocker
