@@ -1,0 +1,1 @@
+Built and installed v0.2.0 for Minecraft 26.2 with Noamm 1.3.6 cheat. Eight keyboard/mouse command slots and SkyBlock explosion filtering. Control tests and fixture isolation passed. No in-game test. SHA256 45FE4A455C5276766F7BACEE7522674632F5DBA1D2ECC2EF2CDB5697891C4416.

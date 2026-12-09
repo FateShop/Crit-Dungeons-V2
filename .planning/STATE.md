@@ -173,3 +173,5 @@ Resume file: .planning/quick/261115-4f7-any-gui-escape-preserves-routes-gameplay
 | --- | --- | --- | --- |
 | 261115-3in popup-only Escape | 2026-11-15 | Source208fe65843a5, historical narrower candidate | Superseded by4f7; not matching/passing evidence |
 | 261115-4f7 any-GUI / active-route Escape | 2026-11-15 | Sourcea89554633f4b, tests/build/review PASS, separate candidate prepared | human_needed; new behavior not passed in-game |
+
+Quick task 261208-crit-controls completed. Built and installed v0.2.0 against Noamm 1.3.6 cheat. See quick/261208-crit-controls/SUMMARY.md.
