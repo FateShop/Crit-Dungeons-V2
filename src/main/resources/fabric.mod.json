@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "id": "${mod_id}",
+  "id": "untitled",
   "version": "${version}",
-  "name": "${mod_name}",
-  "description": "Noamm dungeon map viewer and safe shared session controls. Room travel, combat, secrets and automatic runs are unavailable in this version.",
-  "authors": ["FateShop"],
-  "contact": { "sources": "https://github.com/FateShop/Crit-Dungeons-V2", "issues": "https://github.com/FateShop/Crit-Dungeons-V2/issues" },
+  "name": "untitled",
+  "description": "",
+  "authors": [],
+  "contact": {},
   "license": "All-Rights-Reserved",
-  "icon": "assets/${mod_id}/icon.png",
+  "icon": "assets/untitled/icon.png",
   "environment": "client",
   "entrypoints": {
     "client": [
@@ -18,14 +18,13 @@
     ]
   },
   "mixins": [
-    "${mod_id}.mixins.json"
+    "untitled.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=${loader_version}",
-    "fabric-language-kotlin": ">=${fabric_kotlin_version}",
+    "fabric-language-kotlin": ">=${kotlin_loader_version}",
     "fabric-api": "*",
     "noammaddons": "${noammaddons_version}",
-    "java": ">=${java_version}",
     "minecraft": "${minecraft_version}"
   }
 }

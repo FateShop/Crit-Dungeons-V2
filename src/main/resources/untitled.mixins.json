@@ -2,17 +2,17 @@
   "required": true,
   "minVersion": "0.8",
   "package": "com.github.noamm9.untitled.mixins",
-  "compatibilityLevel": "JAVA_${java_version}",
+  "compatibilityLevel": "JAVA_25",
   "mixins": [
     "MixinCategoryType"
   ],
   "client": [
-    "MixinMinecraft",
-    "MixinCategoryPanel",
-    "MixinCritKeyboard",
-    "MixinCritMouse",
-    "MixinCritWindow",
-    "ActionUtilsAccessor"
+    "MasterModeCategoryLabelMixin",
+    "CritImGuiRenderMixin",
+    "PacketGameModeAccessor",
+    "HyperionExplosionMixin",
+    "SpeculativeCameraMixin",
+    "PacketDiagnosticsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

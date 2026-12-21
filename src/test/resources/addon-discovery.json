@@ -1,0 +1,55 @@
+{
+  "features.Feature": [
+    "com.github.noamm9.untitled.features.impl.garden.GardenAssistant",
+    "com.github.noamm9.untitled.features.impl.mastermode.M3FireFreeze",
+    "com.github.noamm9.untitled.features.impl.mastermode.M5LividSpawn",
+    "com.github.noamm9.untitled.features.impl.mastermode.M6TerracottaPhase",
+    "com.github.noamm9.untitled.features.impl.misc.KeybindCommands",
+    "com.github.noamm9.untitled.features.impl.garden.MacroRelaunch",
+    "com.github.noamm9.untitled.features.impl.misc.NoHyperionExplosion",
+    "com.github.noamm9.untitled.features.impl.untitled.CritLoadouts",
+    "com.github.noamm9.untitled.features.impl.untitled.DungeonAutoClear",
+    "com.github.noamm9.untitled.features.impl.untitled.DungeonBloodCamp",
+    "com.github.noamm9.untitled.features.impl.untitled.DungeonBloodClear",
+    "com.github.noamm9.untitled.features.impl.untitled.DungeonClearAll",
+    "com.github.noamm9.untitled.features.impl.untitled.DungeonStartOpener",
+    "com.github.noamm9.untitled.features.impl.untitled.EtherwarpPathFinder",
+    "com.github.noamm9.untitled.features.impl.untitled.ExampleFeature",
+    "com.github.noamm9.untitled.features.impl.untitled.InteractiveDungeonMap",
+    "com.github.noamm9.untitled.features.impl.untitled.RoomConnectivity",
+    "com.github.noamm9.untitled.features.impl.untitled.TaskStatusHud"
+  ],
+  "init.types.ISelfInit": [
+    "com.github.noamm9.untitled.autoclear.AutomationJournal",
+    "com.github.noamm9.untitled.autoclear.AutomationServerGuard",
+    "com.github.noamm9.untitled.autoclear.DungeonClearCombat",
+    "com.github.noamm9.untitled.autoclear.DungeonDoorLeap",
+    "com.github.noamm9.untitled.autoclear.DungeonHealthRecovery",
+    "com.github.noamm9.untitled.autoclear.DungeonImpactMovement",
+    "com.github.noamm9.untitled.autoclear.DungeonRoomLoadouts",
+    "com.github.noamm9.untitled.autoclear.InventoryTools",
+    "com.github.noamm9.untitled.dev.DeveloperControl",
+    "com.github.noamm9.untitled.dev.DeveloperM3Test",
+    "com.github.noamm9.untitled.dev.DeveloperM3Trials",
+    "com.github.noamm9.untitled.dev.DeveloperRestart",
+    "com.github.noamm9.untitled.dungeonmap.AutoSecretRoutes",
+    "com.github.noamm9.untitled.dungeonmap.DungeonRoomTravel",
+    "com.github.noamm9.untitled.dungeonmap.DungeonSecretSweep",
+    "com.github.noamm9.untitled.dungeonmap.SecretRouteExecutor",
+    "com.github.noamm9.untitled.etherwarp.EtherwarpPacketDiagnostics",
+    "com.github.noamm9.untitled.mastermode.MasterModeMessageBridge"
+  ],
+  "init.types.ICommandProvider": [
+    "com.github.noamm9.untitled.commands.CritCommands"
+  ],
+  "init.types.ICustomMenu": [],
+  "mixins": [
+    "MixinCategoryType",
+    "MasterModeCategoryLabelMixin",
+    "CritImGuiRenderMixin",
+    "PacketGameModeAccessor",
+    "HyperionExplosionMixin",
+    "SpeculativeCameraMixin",
+    "PacketDiagnosticsMixin"
+  ]
+}

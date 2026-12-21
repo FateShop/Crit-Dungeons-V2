@@ -1,0 +1,1951 @@
+{
+  "visitors": [
+    {
+      "name": "Alchemage",
+      "requirement": "Garden VIII (8) · Alchemage Quest",
+      "island": "CrimsonIsle",
+      "location": "Scarleton Bank",
+      "pos": [
+        -86,
+        118,
+        -771
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Alchemage"
+    },
+    {
+      "name": "Alchemist",
+      "requirement": "Garden X (10) · Talk to the Alchemist",
+      "island": "Hub",
+      "location": "Village",
+      "pos": [
+        91.5,
+        76,
+        -3.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Alchemist"
+    },
+    {
+      "name": "An",
+      "requirement": "Garden X (10) · Talk to An",
+      "island": "CrimsonIsle",
+      "location": "Dragontail",
+      "pos": [
+        -621.5,
+        108,
+        -741.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/An"
+    },
+    {
+      "name": "Andrew",
+      "requirement": "",
+      "island": "DeepCaverns",
+      "location": "Blacksmith",
+      "pos": [
+        15.5,
+        43,
+        -432.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Andrew"
+    },
+    {
+      "name": "Anita",
+      "requirement": "Garden II (2) · Talk to Anita",
+      "island": "Hub",
+      "location": "Farmhouse",
+      "pos": [
+        81.5,
+        72,
+        -89.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Anita"
+    },
+    {
+      "name": "Archaeologist",
+      "requirement": "Garden X (10) · Relic Hunting Quest",
+      "island": "SpiderDen",
+      "location": "Archaeologist's Camp",
+      "pos": [
+        -360.5,
+        111,
+        -290
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Archaeologist"
+    },
+    {
+      "name": "Arthur",
+      "requirement": "Talk to Arthur",
+      "island": "Hub",
+      "location": "Farm",
+      "pos": [
+        53.5,
+        72,
+        -111.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Arthur"
+    },
+    {
+      "name": "Baker",
+      "requirement": "Mayor Finnegan's Blooming Business perk · Export 3,000 Fine Flour",
+      "island": "Hub",
+      "location": "Village",
+      "pos": [
+        -37.5,
+        69,
+        16.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Baker"
+    },
+    {
+      "name": "Banker Broadjaw",
+      "requirement": "Garden VII (7) · Talk to Banker Broadjaw",
+      "island": "DwarvenMines",
+      "location": "Dwarven Village",
+      "pos": [
+        13.5,
+        201,
+        -148.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Banker_Broadjaw"
+    },
+    {
+      "name": "Bartender",
+      "requirement": "Talk to the Bartender",
+      "island": "Hub",
+      "location": "Combat Settlement",
+      "pos": [
+        -40.5,
+        69,
+        -72.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Bartender"
+    },
+    {
+      "name": "Bednom",
+      "requirement": "Garden VIII (8) · Talk to Bednom",
+      "island": "DwarvenMines",
+      "location": "Dwarven Village",
+      "pos": [
+        -30,
+        213.843,
+        -89
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Bednom"
+    },
+    {
+      "name": "Beth",
+      "requirement": "Talk to Beth",
+      "island": "TheBarn",
+      "location": "Desert Settlement",
+      "pos": [
+        163.5,
+        77,
+        -359
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Beth"
+    },
+    {
+      "name": "Bruuh",
+      "requirement": "Garden X (10) · Pay Bruuh",
+      "island": "CrimsonIsle",
+      "location": "Dragontail",
+      "pos": [
+        -635.5,
+        124,
+        -688.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Bruuh"
+    },
+    {
+      "name": "Carpenter",
+      "requirement": "Garden VII (7)",
+      "island": "Hub",
+      "location": "Foraging Camp",
+      "pos": [
+        -137.5,
+        74,
+        -41.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Carpenter"
+    },
+    {
+      "name": "Carrot King Avatar",
+      "requirement": "Consume a Poignant Carrot Bait",
+      "island": "Garden",
+      "location": "The Garden",
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Carrot_King_Avatar"
+    },
+    {
+      "name": "Chantelle",
+      "requirement": "Garden XI (11) · Talk to Chantelle · Only visits during the Carnival[a]",
+      "island": "Hub",
+      "location": "Carnival",
+      "pos": [
+        -83.5,
+        71,
+        11.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Chantelle"
+    },
+    {
+      "name": "Chief Scorn",
+      "requirement": "Garden XIII (13) · Reach 12,000 ⚒️ Barbarian Reputation",
+      "island": "CrimsonIsle",
+      "location": "Chief's Hut",
+      "pos": [
+        -580.5,
+        115.5,
+        -687.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Chief_Scorn"
+    },
+    {
+      "name": "Chunk",
+      "requirement": "Garden VII (7) · Talk to Chunk",
+      "island": "CrystalHollows",
+      "location": "Precursor Remnants",
+      "pos": [
+        797.5,
+        128.5,
+        708.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Chunk"
+    },
+    {
+      "name": "Clerk Seraphine",
+      "requirement": "Garden V (5) · Talk to Clerk Seraphine",
+      "island": "Hub",
+      "location": "Community Center",
+      "pos": [
+        -1.5,
+        79,
+        10.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Clerk_Seraphine"
+    },
+    {
+      "name": "Cold Enjoyer",
+      "requirement": "Garden VIII (8) · Talk to Cold Enjoyer",
+      "island": "DwarvenMines",
+      "location": "Dwarven Base Camp",
+      "pos": [
+        -15.25,
+        136.781,
+        217.25
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Cold_Enjoyer"
+    },
+    {
+      "name": "Combat Merchant",
+      "requirement": "Garden III (3) · Talk to the Combat Merchant",
+      "island": "Hub",
+      "location": "Thaumaturgist",
+      "pos": [
+        -49.5,
+        69,
+        -66.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Combat_Merchant"
+    },
+    {
+      "name": "Dalbrek",
+      "requirement": "Talk to Dalbrek",
+      "island": "DwarvenMines",
+      "location": "Grand Library",
+      "pos": [
+        191,
+        216,
+        154
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Dalbrek"
+    },
+    {
+      "name": "Duke",
+      "requirement": "",
+      "island": "DeepCaverns",
+      "location": "Rock Petting Zoo",
+      "pos": [
+        -15.5,
+        40,
+        -424.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Duke"
+    },
+    {
+      "name": "Dulin",
+      "requirement": "Garden XI (11) · Talk to Dulin",
+      "island": "DwarvenMines",
+      "location": "Hanging Court",
+      "pos": [
+        80.25,
+        187.3,
+        127.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Dulin"
+    },
+    {
+      "name": "Duncan",
+      "requirement": "Garden VIII (8) · Talk to Duncan",
+      "island": "Catacombs",
+      "location": "The Catacombs",
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Duncan"
+    },
+    {
+      "name": "Dusk",
+      "requirement": "Garden VI (6) · Talk to Dusk",
+      "island": "Hub",
+      "location": "Blacksmith",
+      "pos": [
+        20.5,
+        63,
+        -135.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Dusk"
+    },
+    {
+      "name": "Elle",
+      "requirement": "Garden X (10) · Kuudra Basic Tier Completion",
+      "island": "CrimsonIsle",
+      "location": "Stronghold",
+      "pos": [
+        -364.5,
+        80,
+        -476.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Elle"
+    },
+    {
+      "name": "Emissary Carlton",
+      "requirement": "Garden VIII (8) · Talk to Emissary Carlton",
+      "island": "DwarvenMines",
+      "location": "Rampart's Quarry",
+      "pos": [
+        -72.5,
+        153,
+        -10.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Emissary_Carlton"
+    },
+    {
+      "name": "Emissary Ceanna",
+      "requirement": "Garden III (3) · Talk to Emissary Ceanna",
+      "island": "DwarvenMines",
+      "location": "Cliffside Veins",
+      "pos": [
+        42.5,
+        134.5,
+        22.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Emissary_Ceanna"
+    },
+    {
+      "name": "Emissary Fraiser",
+      "requirement": "Garden VI (6) · Talk to Emissary Fraiser",
+      "island": "DwarvenMines",
+      "location": "Upper Mines",
+      "pos": [
+        -132.5,
+        174,
+        -50.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Emissary_Fraiser"
+    },
+    {
+      "name": "Emissary Sisko",
+      "requirement": "Garden IX (9) · Talk to Emissary Sisko",
+      "island": "CrystalHollows",
+      "location": "Crystal Nucleus",
+      "pos": [
+        495.5,
+        106,
+        556.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Emissary_Sisko"
+    },
+    {
+      "name": "Emissary Wilson",
+      "requirement": "Garden II (2) · Talk to Emissary Wilson",
+      "island": "DwarvenMines",
+      "location": "Royal Mines",
+      "pos": [
+        171.5,
+        150,
+        31.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Emissary_Wilson"
+    },
+    {
+      "name": "Erihann",
+      "requirement": "Garden XI (11) · Talk to Erihann",
+      "island": "Hub",
+      "location": "Wizard Tower",
+      "pos": [
+        42.5,
+        97,
+        93.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Erihann"
+    },
+    {
+      "name": "Fann",
+      "requirement": "Garden VII (7) · Talk to Fann",
+      "island": "Hub",
+      "location": "Pet Care",
+      "pos": [
+        9.5,
+        73,
+        -62.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Fann"
+    },
+    {
+      "name": "Farm Merchant",
+      "requirement": "Talk to Farm Merchant",
+      "island": "Hub",
+      "location": "Farm",
+      "pos": [
+        63.5,
+        72,
+        -113.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Farm_Merchant"
+    },
+    {
+      "name": "Farmer Jon",
+      "requirement": "Talk to Farmer Jon",
+      "island": "TheBarn",
+      "location": "Mushroom Desert",
+      "pos": [
+        167.5,
+        91,
+        -598.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Farmer_Jon"
+    },
+    {
+      "name": "Farmhand",
+      "requirement": "Garden III (3) · Talk to the Farmhand",
+      "island": "TheBarn",
+      "location": "The Barn",
+      "pos": [
+        144.5,
+        73,
+        -240.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Farmhand"
+    },
+    {
+      "name": "Fear Mongerer",
+      "requirement": "Garden IV (4) · Talk to Fear Mongerer",
+      "island": "Hub",
+      "location": "Village",
+      "pos": [
+        -32.5,
+        69,
+        6.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Fear_Mongerer"
+    },
+    {
+      "name": "Felix",
+      "requirement": "",
+      "island": "DeepCaverns",
+      "location": "Slimehold",
+      "pos": [
+        -19.5,
+        41.25,
+        -405.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Felix"
+    },
+    {
+      "name": "Fisherman Gerald",
+      "requirement": "Garden II (2) Fishing V (5) · Talk to Gerald",
+      "island": "Hub",
+      "location": "Fishing Outpost",
+      "pos": [
+        71.5,
+        67,
+        -32.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Fisherman_Gerald"
+    },
+    {
+      "name": "Fragilis",
+      "requirement": "Garden VII (7) · Talk to Fragilis",
+      "island": "DwarvenMines",
+      "location": "Dwarven Mines",
+      "pos": [
+        88,
+        199,
+        -108
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Fragilis"
+    },
+    {
+      "name": "Friendly Hiker",
+      "requirement": "Talk to Friendly Hiker",
+      "island": "TheBarn",
+      "location": "Desert Settlement",
+      "pos": [
+        181.5,
+        77,
+        -381
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Friendly_Hiker"
+    },
+    {
+      "name": "Frozen Alex",
+      "requirement": "Garden XII (12) · Unlock 5 Perks from the Ice Essence Shop · Only visits during the Season of Jerry",
+      "island": "JerryWorkshop",
+      "location": "Jerry Pond",
+      "pos": [
+        -43,
+        84,
+        -1
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Frozen_Alex"
+    },
+    {
+      "name": "Gary",
+      "requirement": "Garden IX (9) · Talk to Gary",
+      "island": "JerryWorkshop",
+      "location": "Gary's Shack",
+      "pos": [
+        53.5,
+        103,
+        56.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Gary"
+    },
+    {
+      "name": "Gemma",
+      "requirement": "Garden XII (12) · Unlock 5 Perks from the Diamond Essence Shop",
+      "island": "CrystalHollows",
+      "location": "Crystal Nucleus",
+      "pos": [
+        475.5,
+        106,
+        513.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Gemma"
+    },
+    {
+      "name": "Geonathan Greatforge",
+      "requirement": "Talk to Geonathan Greatforge",
+      "island": "CrystalHollows",
+      "location": "Crystal Nucleus",
+      "pos": [
+        530.5,
+        106,
+        556.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Geonathan_Greatforge"
+    },
+    {
+      "name": "Ghost of Armorsmith",
+      "requirement": "Garden XI (11) · Talk to Weaponsmith · Only visits during Spooky Festival",
+      "island": "Hub",
+      "location": "Combat Settlement",
+      "pos": [
+        -59.5,
+        69,
+        -83.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Ghost_of_Armorsmith"
+    },
+    {
+      "name": "Ghost of Baking Specialist",
+      "requirement": "Garden VII (7) · Talk to Baker · Only visits during Spooky Festival",
+      "island": "Hub",
+      "location": "Communal Stew",
+      "pos": [
+        81.5,
+        72,
+        -84.25
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Ghost_of_Baking_Specialist"
+    },
+    {
+      "name": "Ghost of Game Agent",
+      "requirement": "Garden XI (11) · Visit Jerry's Workshop · Only visits during Spooky Festival",
+      "island": "Hub",
+      "location": "Wizard Tower",
+      "pos": [
+        44,
+        87,
+        98
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Ghost_of_Game_Agent"
+    },
+    {
+      "name": "Ghost of Goon",
+      "requirement": "Garden XI (11) · Visit Dante's Memorial · Only visits during Spooky Festival",
+      "island": "Hub",
+      "location": "Graveyard",
+      "pos": [
+        -85.5,
+        76,
+        -152.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Ghost_of_Goon"
+    },
+    {
+      "name": "Ghost of Warren",
+      "requirement": "Garden XI (11) · Participate in Stonks Auction · Only visits during Spooky Festival",
+      "island": "Hub",
+      "location": "Bazaar Alley",
+      "pos": [
+        -40.5,
+        72,
+        -24.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Ghost_of_Warren"
+    },
+    {
+      "name": "Gimley",
+      "requirement": "Talk to Gimley",
+      "island": "DwarvenMines",
+      "location": "Dwarven Tavern",
+      "pos": [
+        29.5,
+        202.281,
+        -151.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Gimley"
+    },
+    {
+      "name": "Gold Forger",
+      "requirement": "Garden II (2) · Talk to Gold Forger",
+      "island": "GoldMine",
+      "location": "Gold Mine",
+      "pos": [
+        33.5,
+        89,
+        -318.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Gold_Forger"
+    },
+    {
+      "name": "Grandma Wolf",
+      "requirement": "Talk to Grandma Wolf",
+      "island": "SpiderDen",
+      "location": "Grandma's House",
+      "pos": [
+        -281.5,
+        122,
+        -190.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Grandma_Wolf"
+    },
+    {
+      "name": "Guy",
+      "requirement": "Garden IX (9) · Talk to Guy",
+      "island": "DeepCaverns",
+      "location": "Slimehold",
+      "pos": [
+        -7.5,
+        41,
+        -410.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Guy"
+    },
+    {
+      "name": "Gwendolyn",
+      "requirement": "Talk to Gwendolyn",
+      "island": "DwarvenMines",
+      "location": "Dwarven Mines",
+      "pos": [
+        88.5,
+        198,
+        -98.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Gwendolyn"
+    },
+    {
+      "name": "Hendrik",
+      "requirement": "Garden IX (9) · Talk to Hendrik · Only visits during the Season of Jerry",
+      "island": "JerryWorkshop",
+      "location": "Hot Springs",
+      "pos": [
+        16.5,
+        62,
+        -30.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Hendrik"
+    },
+    {
+      "name": "Hoppity",
+      "requirement": "Garden VIII (8) · Talk to Hoppity · Chocolate Factory III · Only visits during the Hoppity's Hunt",
+      "island": "Hub",
+      "location": "Mountain",
+      "pos": [
+        23.5,
+        76,
+        117.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Hoppity"
+    },
+    {
+      "name": "Hornum",
+      "requirement": "Talk to Hornum",
+      "island": "DwarvenMines",
+      "location": "Dwarven Tavern",
+      "pos": [
+        35.5,
+        202.281,
+        -148.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Hornum"
+    },
+    {
+      "name": "Hungry Hiker",
+      "requirement": "Save this Hiker",
+      "island": "TheBarn",
+      "location": "Mushroom Gorge",
+      "pos": [
+        269.5,
+        48,
+        -480.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Hungry_Hiker"
+    },
+    {
+      "name": "Iron Forger",
+      "requirement": "Garden II (2) · Talk to Iron Forger",
+      "island": "GoldMine",
+      "location": "Iron Mine",
+      "pos": [
+        -58.5,
+        83,
+        -316.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Iron_Forger"
+    },
+    {
+      "name": "Jack",
+      "requirement": "",
+      "island": "DeepCaverns",
+      "location": "Slimehold",
+      "pos": [
+        -2.5,
+        42,
+        -437.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Jack"
+    },
+    {
+      "name": "Jacob",
+      "requirement": "Talk to Jacob",
+      "island": "Hub",
+      "location": "Farmhouse",
+      "pos": [
+        82.5,
+        72,
+        -96.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Jacob"
+    },
+    {
+      "name": "Jacobus",
+      "requirement": "Garden V (5) · Talk to Jacobus",
+      "island": "Hub",
+      "location": "Thaumaturgist",
+      "pos": [
+        -49.5,
+        70,
+        -60.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Jacobus"
+    },
+    {
+      "name": "Jamie",
+      "requirement": "",
+      "island": "DeepCaverns",
+      "location": "Slimehold",
+      "pos": [
+        -1.5,
+        41,
+        -418.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Jamie"
+    },
+    {
+      "name": "Jeff",
+      "requirement": "Garden IV (4) · Use the Garden Chip",
+      "island": "Garden",
+      "location": "The Garden",
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Jeff"
+    },
+    {
+      "name": "Jerry",
+      "requirement": "",
+      "island": "Home",
+      "location": "Private Island",
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Jerry"
+    },
+    {
+      "name": "Jotraeline Greatforge",
+      "requirement": "Talk to Jotraeline Greatforge",
+      "island": "DwarvenMines",
+      "location": "Forge Basin",
+      "pos": [
+        -6.5,
+        145,
+        -18.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Jotraeline_Greatforge"
+    },
+    {
+      "name": "Lazy Miner",
+      "requirement": "Garden VIII (8) · Talk to the Lazy Miner",
+      "island": "Hub",
+      "location": "Mining District",
+      "pos": [
+        3.5,
+        62,
+        -119.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Lazy_Miner"
+    },
+    {
+      "name": "Leo",
+      "requirement": "",
+      "island": "DeepCaverns",
+      "location": "Slimehold",
+      "pos": [
+        -37.5,
+        43,
+        -406
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Leo"
+    },
+    {
+      "name": "Liam",
+      "requirement": "",
+      "island": "DeepCaverns",
+      "location": "Slimehold",
+      "pos": [
+        -36.5,
+        42,
+        -410.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Liam"
+    },
+    {
+      "name": "Librarian",
+      "requirement": "Garden V (5) · Talk to the Librarian",
+      "island": "Hub",
+      "location": "Library",
+      "pos": [
+        -68.5,
+        70,
+        -79.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Librarian"
+    },
+    {
+      "name": "Lift Operator",
+      "requirement": "Reach the Lapis Quarry",
+      "island": "DeepCaverns",
+      "location": "Lapis Quarry",
+      "pos": [
+        -28.5,
+        111,
+        -427.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Lift_Operator"
+    },
+    {
+      "name": "Ludleth",
+      "requirement": "Garden XV (15) · Serve 100 unique visitors",
+      "island": "Hub",
+      "location": "Farm",
+      "pos": [
+        81.5,
+        59,
+        -112.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Ludleth"
+    },
+    {
+      "name": "Lumber Jack",
+      "requirement": "Garden IX (9) · Give Lumber Jack Oak Logs",
+      "island": "Hub",
+      "location": "Foraging Camp",
+      "pos": [
+        -123.5,
+        73,
+        -29.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Lumber_Jack"
+    },
+    {
+      "name": "Lumina",
+      "requirement": "Garden IV (4) · Talk to Lumina",
+      "island": "DwarvenMines",
+      "location": "Dwarven Mines",
+      "pos": [
+        77.5,
+        199,
+        -110.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Lumina"
+    },
+    {
+      "name": "Lynn",
+      "requirement": "",
+      "island": "DeepCaverns",
+      "location": "Slimehold",
+      "pos": [
+        -4.5,
+        42,
+        -432.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Lynn"
+    },
+    {
+      "name": "Madame Eleanor Q. Goldsworth III",
+      "requirement": "Garden II (2) · Talk to Madame Eleanor Q. Goldsworth III",
+      "island": "Hub",
+      "location": "Museum",
+      "pos": [
+        33.5,
+        73,
+        11.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Madame_Eleanor_Q._Goldsworth_III"
+    },
+    {
+      "name": "Maeve",
+      "requirement": "Garden XII (12)",
+      "island": "Garden",
+      "location": "The Garden",
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Maeve"
+    },
+    {
+      "name": "Marco",
+      "requirement": "Garden XII (12) · Marco the Artist Quest",
+      "island": "Hub",
+      "location": "Flower House",
+      "pos": [
+        96.5,
+        75,
+        38.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Marco"
+    },
+    {
+      "name": "Marigold",
+      "requirement": "Garden XII (12) · Unlock 5 Perks from the Gold Essence Shop",
+      "island": "DwarvenMines",
+      "location": "Royal Mines",
+      "pos": [
+        181.5,
+        150,
+        60.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Marigold"
+    },
+    {
+      "name": "Mason",
+      "requirement": "Talk to Mason",
+      "island": "TheBarn",
+      "location": "Desert Settlement",
+      "pos": [
+        177.5,
+        77,
+        -356
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Mason"
+    },
+    {
+      "name": "Master Tactician Funk",
+      "requirement": "Garden IX (9) · Talk to Master Tactician Funk",
+      "island": "Park",
+      "location": "Savanna Woodland",
+      "pos": [
+        -452.5,
+        110,
+        29.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Master_Tactician_Funk"
+    },
+    {
+      "name": "Mayor Aatrox",
+      "requirement": "Garden III (3) · Only visits when elected as Mayor of SkyBlock!",
+      "island": "Hub",
+      "location": "Community Center",
+      "pos": [
+        6.5,
+        79,
+        19.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Aatrox"
+    },
+    {
+      "name": "Mayor Cole",
+      "requirement": "Garden III (3) · Only visits when elected as Mayor of SkyBlock!",
+      "island": "GoldMine",
+      "location": "Cole's Home",
+      "pos": [
+        -15.5,
+        79,
+        -278.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Cole"
+    },
+    {
+      "name": "Mayor Diana",
+      "requirement": "Garden III (3) · Only visits when elected as Mayor of SkyBlock!",
+      "island": "Hub",
+      "location": "Community Center",
+      "pos": [
+        6.5,
+        79,
+        19.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Diana"
+    },
+    {
+      "name": "Mayor Diaz",
+      "requirement": "Garden III (3) · Only visits when elected as Mayor of SkyBlock!",
+      "island": "Hub",
+      "location": "Community Center",
+      "pos": [
+        6.5,
+        79,
+        19.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Diaz"
+    },
+    {
+      "name": "Mayor Finnegan",
+      "requirement": "Garden III (3) · Only visits when elected as Mayor of SkyBlock!",
+      "island": "Hub",
+      "location": "Community Center",
+      "pos": [
+        6.5,
+        79,
+        19.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Finnegan"
+    },
+    {
+      "name": "Mayor Foxy",
+      "requirement": "Garden III (3) · Only visits when elected as Mayor of SkyBlock!",
+      "island": "Hub",
+      "location": "Community Center",
+      "pos": [
+        6.5,
+        79,
+        19.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Foxy"
+    },
+    {
+      "name": "Mayor Marina",
+      "requirement": "Garden III (3) · Only visits when elected as Mayor of SkyBlock!",
+      "island": "Hub",
+      "location": "Community Center",
+      "pos": [
+        6.5,
+        79,
+        19.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Marina"
+    },
+    {
+      "name": "Mayor Paul",
+      "requirement": "Garden III (3) · Only visits when elected as Mayor of SkyBlock!",
+      "island": "Hub",
+      "location": "Community Center",
+      "pos": [
+        6.5,
+        79,
+        19.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Paul"
+    },
+    {
+      "name": "Moby",
+      "requirement": "Garden IX (9) · Talk to Moby",
+      "island": "TheBarn",
+      "location": "Glowing Mushroom Cave",
+      "pos": [
+        206,
+        43,
+        -500
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Moby"
+    },
+    {
+      "name": "Odawa",
+      "requirement": "Talk to Odawa",
+      "island": "CrystalHollows",
+      "location": "Jungle",
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Odawa"
+    },
+    {
+      "name": "Odger",
+      "requirement": "Talk to Odger",
+      "island": "CrimsonIsle",
+      "location": "Odger's Hut",
+      "pos": [
+        -373.5,
+        207,
+        -810.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Odger"
+    },
+    {
+      "name": "Old Man Garry",
+      "requirement": "Garden VIII (8) · Talk to Old Man Garry",
+      "island": "DwarvenMines",
+      "location": "Dwarven Village",
+      "pos": [
+        5.375,
+        200,
+        -109.218
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Old_Man_Garry"
+    },
+    {
+      "name": "Old Shaman Nyko",
+      "requirement": "Garden II (2) · Talk to Old Shaman Nyko",
+      "island": "Park",
+      "location": "Howling Cave",
+      "pos": [
+        -370.5,
+        84,
+        -64.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Old_Shaman_Nyko"
+    },
+    {
+      "name": "Ophelia",
+      "requirement": "Garden V (5) · Talk to Ophelia",
+      "island": "Hub",
+      "location": "Catacombs Entrance",
+      "pos": [
+        -93.5,
+        31,
+        -121.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Ophelia"
+    },
+    {
+      "name": "Oringo",
+      "requirement": "Talk to Oringo",
+      "island": "Hub",
+      "location": "Village",
+      "pos": [
+        -34.5,
+        69,
+        5.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Oringo"
+    },
+    {
+      "name": "Pearl Dealer",
+      "requirement": "Garden X (10) · Talk to Pearl Dealer",
+      "island": "End",
+      "location": "The End",
+      "pos": [
+        -504.5,
+        101,
+        -284.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Pearl_Dealer"
+    },
+    {
+      "name": "Pest Wrangler",
+      "requirement": "Mayor Finnegan's Blooming Business perk",
+      "island": "Garden",
+      "location": "The Garden",
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Pest_Wrangler"
+    },
+    {
+      "name": "Pest Wrangler?",
+      "requirement": "Mayor Finnegan's Blooming Business perk",
+      "island": "Garden",
+      "location": "The Garden",
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Pest_Wrangler%3F"
+    },
+    {
+      "name": "Pesthunter Phillip",
+      "requirement": "Garden V (5) · Complete Phillip's Quest",
+      "island": "Garden",
+      "location": "The Garden",
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Pesthunter_Phillip"
+    },
+    {
+      "name": "Pesthunter Pamela",
+      "requirement": "Garden V (5) · Complete Pamela's Quest",
+      "island": "Garden",
+      "location": "The Garden",
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Pesthunter_Pamela"
+    },
+    {
+      "name": "Pete",
+      "requirement": "Garden VII (7) · Listen to the Bear Story",
+      "island": "CrystalHollows",
+      "location": "Crystal Hollows",
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Pete"
+    },
+    {
+      "name": "Plumber Joe",
+      "requirement": "Garden VII (7) · Talk to Plumber Joe",
+      "island": "Hub",
+      "location": "Fishing Outpost",
+      "pos": [
+        127.5,
+        69,
+        -62.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Plumber_Joe"
+    },
+    {
+      "name": "Puzzler",
+      "requirement": "Garden II (2) · Talk to Puzzler",
+      "island": "DwarvenMines",
+      "location": "Dwarven Mines",
+      "pos": [
+        181.5,
+        196,
+        135.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Puzzler"
+    },
+    {
+      "name": "Queen Mismyla",
+      "requirement": "Garden II (2) · Talk to Queen Mismyla",
+      "island": "DwarvenMines",
+      "location": "Royal Palace",
+      "pos": [
+        126.5,
+        195,
+        195.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Queen_Mismyla"
+    },
+    {
+      "name": "Queen Nyx",
+      "requirement": "Garden XIII (13) · Reach 12,000 ቾ Mage Reputation",
+      "island": "CrimsonIsle",
+      "location": "Throne Room",
+      "pos": [
+        -117.5,
+        105,
+        -754.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Queen_Nyx"
+    },
+    {
+      "name": "Ravenous Rhino",
+      "requirement": "Mayor Finnegan's Blooming Business perk · Serve 50 unique visitors",
+      "island": "Garden",
+      "location": "The Garden",
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Ravenous_Rhino"
+    },
+    {
+      "name": "Resident Neighbor",
+      "requirement": "Talk to Resident Neighbor",
+      "island": "DwarvenMines",
+      "location": "Royal Quarters",
+      "pos": [
+        92,
+        202,
+        277
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Royal_Residents"
+    },
+    {
+      "name": "Resident Snooty",
+      "requirement": "Talk to Resident Snooty",
+      "island": "DwarvenMines",
+      "location": "Royal Quarters",
+      "pos": [
+        92,
+        202,
+        277
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Royal_Residents"
+    },
+    {
+      "name": "Rhys",
+      "requirement": "Garden IV (4) · Talk to Rhys",
+      "island": "DeepCaverns",
+      "location": "Diamond Reserve",
+      "pos": [
+        -39.5,
+        12,
+        -409.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Rhys"
+    },
+    {
+      "name": "Romero",
+      "requirement": "Garden XII (12) · Love's Trial Quest",
+      "island": "Park",
+      "location": "Savanna Woodland",
+      "pos": [
+        -456.5,
+        100,
+        30.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Romero"
+    },
+    {
+      "name": "Royal Resident",
+      "requirement": "Garden VII (7) · Recieve the Royal Resident's Cake",
+      "island": "DwarvenMines",
+      "location": "Barracks of Heroes",
+      "pos": [
+        63,
+        204,
+        200
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Royal_Resident"
+    },
+    {
+      "name": "Rusty",
+      "requirement": "Talk to Rusty",
+      "island": "GoldMine",
+      "location": "Rusty's Closet",
+      "pos": [
+        -3.5,
+        76,
+        -272.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Rusty"
+    },
+    {
+      "name": "Ryan",
+      "requirement": "Garden VI (6) · Complete Trial of Fire XX",
+      "island": "Park",
+      "location": "Trials of Fire",
+      "pos": [
+        -364.5,
+        102.5,
+        -90.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Ryan"
+    },
+    {
+      "name": "Ryu",
+      "requirement": "",
+      "island": "DeepCaverns",
+      "location": "Slimehold",
+      "pos": [
+        -21.5,
+        41,
+        -414.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Ryu"
+    },
+    {
+      "name": "Sargwyn",
+      "requirement": "Talk to Sargwyn",
+      "island": "DwarvenMines",
+      "location": "Dwarven Tavern",
+      "pos": [
+        37.5,
+        202.281,
+        -150.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Sargwyn"
+    },
+    {
+      "name": "Sam",
+      "requirement": "Garden XV (15)",
+      "island": "Home",
+      "location": "Private Island",
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Sam"
+    },
+    {
+      "name": "Scout Scardius",
+      "requirement": "Garden VIII (8) · Talk to Scout Scardius",
+      "island": "DwarvenMines",
+      "location": "Dwarven Base Camp",
+      "pos": [
+        -16.5,
+        121,
+        232.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Scout_Scardius"
+    },
+    {
+      "name": "Seymour",
+      "requirement": "Garden IV (4) · Talk to Seymour",
+      "island": "Hub",
+      "location": "Fashion Shop",
+      "pos": [
+        29,
+        66,
+        -40
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Seymour"
+    },
+    {
+      "name": "Shaggy",
+      "requirement": "Talk to Shaggy",
+      "island": "SpiderDen",
+      "location": "Grandma's House",
+      "pos": [
+        -278.5,
+        121,
+        -182.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Shaggy"
+    },
+    {
+      "name": "Sherry",
+      "requirement": "Garden IX (9) · Talk to Sherry",
+      "island": "JerryWorkshop",
+      "location": "Sherry's Showroom",
+      "pos": [
+        6.5,
+        76,
+        95.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Sherry"
+    },
+    {
+      "name": "Shifty",
+      "requirement": "Garden VI (6) · Talk to Shifty",
+      "island": "Hub",
+      "location": "Wilderness",
+      "pos": [
+        114.5,
+        73,
+        175
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Shifty"
+    },
+    {
+      "name": "Sirius",
+      "requirement": "Talk to Sirius",
+      "island": "Hub",
+      "location": "Wilderness",
+      "pos": [
+        91.5,
+        75,
+        176.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Sirius"
+    },
+    {
+      "name": "Spaceman",
+      "requirement": "Garden XV (15) · Serve 75 unique visitors · Serve 3,000 visitors",
+      "island": "TheBarn",
+      "location": "The Observatory",
+      "pos": [
+        260.5,
+        182,
+        -565.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Spaceman"
+    },
+    {
+      "name": "Spider Tamer",
+      "requirement": "Garden XII (12) · Unlock 5 Perks from the Spider Essence Shop",
+      "island": "SpiderDen",
+      "location": "Arachne's Sanctuary",
+      "pos": [
+        -298.5,
+        62,
+        -194.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Spider_Tamer"
+    },
+    {
+      "name": "St. Jerry",
+      "requirement": "Garden X (10) · Talk to St. Jerry · Only visits during the Season of Jerry",
+      "island": "JerryWorkshop",
+      "location": "Jerry's Workshop",
+      "pos": [
+        -22.5,
+        76,
+        92.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/St._Jerry"
+    },
+    {
+      "name": "Stella",
+      "requirement": "",
+      "island": "DeepCaverns",
+      "location": "Slimehold",
+      "pos": [
+        -44.5,
+        43,
+        -404.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Stella"
+    },
+    {
+      "name": "Tal Ker",
+      "requirement": "Garden XI (11) · Listen to everything Tal Ker has to say",
+      "island": "DwarvenMines",
+      "location": "Grand Library",
+      "pos": [
+        193.5,
+        196,
+        205.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Tal_Ker"
+    },
+    {
+      "name": "Tammy",
+      "requirement": "Garden VII (7) · Talk to Tammy",
+      "island": "TheBarn",
+      "location": "Trapper's Den",
+      "pos": [
+        284.5,
+        104,
+        -544.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Tammy"
+    },
+    {
+      "name": "Tarwen",
+      "requirement": "Talk to Tarwen",
+      "island": "DwarvenMines",
+      "location": "Dwarven Tavern",
+      "pos": [
+        33.5,
+        202.281,
+        -139.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Tarwen"
+    },
+    {
+      "name": "Taylor",
+      "requirement": "Garden XIV (14) · Talk to TaylorServe 75 unique visitorsObtain a DIAMOND medal in every crop in Jacob's Farming Contests",
+      "island": "Hub",
+      "location": "Taylor's Shop",
+      "pos": [
+        37.5,
+        74,
+        -39.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Taylor"
+    },
+    {
+      "name": "Terry",
+      "requirement": "Garden VI (6) · Talk to Terry",
+      "island": "JerryWorkshop",
+      "location": "Terry's Shack",
+      "pos": [
+        -92.5,
+        78,
+        25.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Terry"
+    },
+    {
+      "name": "Tia the Fairy",
+      "requirement": "Talk to the Fairy",
+      "island": "Hub",
+      "location": "Wilderness",
+      "pos": [
+        119.5,
+        65,
+        147.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Tia_the_Fairy"
+    },
+    {
+      "name": "Tom",
+      "requirement": "",
+      "island": "DeepCaverns",
+      "location": "Slimehold",
+      "pos": [
+        5.5,
+        42,
+        -428.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Tom"
+    },
+    {
+      "name": "Tomioka",
+      "requirement": "Garden X (10)\"Rough Deal\" Achievement",
+      "island": "Catacombs",
+      "location": "The Catacombs",
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Tomioka"
+    },
+    {
+      "name": "Trevor",
+      "requirement": "Talk to Trevor",
+      "island": "TheBarn",
+      "location": "Trapper's Den",
+      "pos": [
+        281.5,
+        104,
+        -542.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Trevor"
+    },
+    {
+      "name": "Trinity",
+      "requirement": "Garden X (10) · Talk to Trinity",
+      "island": "Catacombs",
+      "location": "The Catacombs",
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Trinity"
+    },
+    {
+      "name": "Tyashoi Alchemist",
+      "requirement": "Garden IV (4) · Talk to Tyashoi Alchemist · Only visits during The Great Spook",
+      "island": "Hub",
+      "location": "Farm",
+      "pos": [
+        70.5,
+        71,
+        -85.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Tyashoi_Alchemist"
+    },
+    {
+      "name": "Tyzzo",
+      "requirement": "Garden XII (12) · Unlock 5 Perks from the Dragon Essence Shop",
+      "island": "End",
+      "location": "Void Slate",
+      "pos": [
+        -597,
+        5,
+        -272
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Tyzzo"
+    },
+    {
+      "name": "Vargul",
+      "requirement": "Garden VI (6) · Talk to Vargul · Only visits during The Great Spook",
+      "island": "Hub",
+      "location": "Ruins",
+      "pos": [
+        -117.5,
+        68,
+        103.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Vargul"
+    },
+    {
+      "name": "Vex",
+      "requirement": "",
+      "island": "DeepCaverns",
+      "location": "Slimehold",
+      "pos": [
+        -3.5,
+        41,
+        -416.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Vex"
+    },
+    {
+      "name": "Vincent",
+      "requirement": "Garden XIV (14) · Donate a Dye",
+      "island": "Hub",
+      "location": "Artist's Abode",
+      "pos": [
+        79.5,
+        74,
+        53.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Vincent"
+    },
+    {
+      "name": "Vinyl Collector",
+      "requirement": "Mayor Finnegan's Blooming Business perk",
+      "island": "Garden",
+      "location": "The Garden",
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Vinyl_Collector"
+    },
+    {
+      "name": "Weaponsmith",
+      "requirement": "Garden III (3) · Talk to the Weaponsmith",
+      "island": "Hub",
+      "location": "Combat Settlement",
+      "pos": [
+        -50.5,
+        69,
+        -85.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Weaponsmith"
+    },
+    {
+      "name": "Wizard",
+      "requirement": "Garden III (3) · Talk to Wizard",
+      "island": "Hub",
+      "location": "Wizard Tower",
+      "pos": [
+        48.5,
+        119,
+        99.5
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Wizard"
+    },
+    {
+      "name": "Xalx",
+      "requirement": "Garden V (5) · Talk to Xalx",
+      "island": "CrystalHollows",
+      "location": "Goblin Holdout",
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Xalx"
+    },
+    {
+      "name": "Zog",
+      "requirement": "Garden VII (7) · Talk to Zog",
+      "island": "Hub",
+      "location": "Pet Care",
+      "pos": [
+        10,
+        69,
+        -71
+      ],
+      "source": "https://hypixelskyblock.minecraft.wiki/w/Zog"
+    }
+  ],
+  "mutations": [
+    {
+      "name": "Ashwreath",
+      "size": 1,
+      "surface": "Soul Sand",
+      "rule": "2 Nether Wart / 2 Fire"
+    },
+    {
+      "name": "Choconut",
+      "size": 1,
+      "surface": "Farmland",
+      "rule": "2 Cocoa Beans"
+    },
+    {
+      "name": "Dustgrain",
+      "size": 1,
+      "surface": "Farmland",
+      "rule": "2 Wheat"
+    },
+    {
+      "name": "Gloomgourd",
+      "size": 1,
+      "surface": "Farmland",
+      "rule": "1 Pumpkin / 1 Melon"
+    },
+    {
+      "name": "Lonelily",
+      "size": 1,
+      "surface": "Farmland, Dirt",
+      "rule": "0 adjacent crops"
+    },
+    {
+      "name": "Scourroot",
+      "size": 1,
+      "surface": "Farmland",
+      "rule": "1 Potato / 1 Carrot"
+    },
+    {
+      "name": "Shadevine",
+      "size": 1,
+      "surface": "Farmland",
+      "rule": "1 Cactus / 1 Sugar Cane"
+    },
+    {
+      "name": "Veilshroom",
+      "size": 1,
+      "surface": "Mycelium",
+      "rule": "1 Red Mushroom / 1 Brown Mushroom"
+    },
+    {
+      "name": "Witherbloom",
+      "size": 1,
+      "surface": "Soul Sand",
+      "rule": "4 Dead Plant"
+    },
+    {
+      "name": "Chocoberry",
+      "size": 1,
+      "surface": "Farmland",
+      "rule": "6 Choconut / 2 Gloomgourd"
+    },
+    {
+      "name": "Cindershade",
+      "size": 1,
+      "surface": "Soul Sand",
+      "rule": "4 Ashwreath / 4x Witherbloom"
+    },
+    {
+      "name": "Coalroot",
+      "size": 1,
+      "surface": "Farmland",
+      "rule": "5 Ashwreath / 3 Scourroot"
+    },
+    {
+      "name": "Creambloom",
+      "size": 1,
+      "surface": "Farmland",
+      "rule": "8 Choconut"
+    },
+    {
+      "name": "Duskbloom",
+      "size": 1,
+      "surface": "Farmland",
+      "rule": "2 Moonflower / 2 Shadevine / 2 Sunflower / 2 Dustgrain"
+    },
+    {
+      "name": "Thornshade",
+      "size": 1,
+      "surface": "Farmland",
+      "rule": "4 Wild Rose / 4 Veilshroom"
+    },
+    {
+      "name": "Blastberry",
+      "size": 1,
+      "surface": "Sand",
+      "rule": "5 Chocoberry / 3 Ashwreath"
+    },
+    {
+      "name": "Cheesebite",
+      "size": 1,
+      "surface": "Farmland",
+      "rule": "4 Creambloom / 4 Fermento"
+    },
+    {
+      "name": "Chloronite",
+      "size": 1,
+      "surface": "Farmland",
+      "rule": "6 Coalroot / 2 Thornshade"
+    },
+    {
+      "name": "Do-not-eat-shroom",
+      "size": 1,
+      "surface": "Farmland",
+      "rule": "4 Veilshroom / 4 Scourroot"
+    },
+    {
+      "name": "Fleshtrap",
+      "size": 1,
+      "surface": "Farmland",
+      "rule": "4 Cindershade / 4 Lonelily"
+    },
+    {
+      "name": "Magic Jellybean",
+      "size": 1,
+      "surface": "Sand",
+      "rule": "5 Sugar Cane / 3 Duskbloom"
+    },
+    {
+      "name": "Noctilume",
+      "size": 2,
+      "surface": "Farmland",
+      "rule": "6 Duskbloom / 6 Lonelily"
+    },
+    {
+      "name": "Snoozling",
+      "size": 3,
+      "surface": "Farmland",
+      "rule": "4 Creambloom / 3 Dustgrain / 3 Witherbloom / 3 Duskbloom / 3 Thornshade"
+    },
+    {
+      "name": "Soggybud",
+      "size": 1,
+      "surface": "Farmland",
+      "rule": "2 Melon / 2 Gloomgourd"
+    },
+    {
+      "name": "Turtlellini",
+      "size": 1,
+      "surface": "Farmland",
+      "rule": "4 Soggybud / 4 Choconut"
+    },
+    {
+      "name": "Chorus Fruit",
+      "size": 1,
+      "surface": "End Stone",
+      "rule": "5 Chloronite / 3 Magic Jellybean"
+    },
+    {
+      "name": "PlantBoy Advance",
+      "size": 2,
+      "surface": "Farmland",
+      "rule": "6 Snoozling / 6 Thunderling"
+    },
+    {
+      "name": "Puffercloud",
+      "size": 1,
+      "surface": "Farmland",
+      "rule": "2 Snoozling / 6 Do-not-eat-shroom"
+    },
+    {
+      "name": "Shellfruit",
+      "size": 1,
+      "surface": "Farmland",
+      "rule": "Explode a Turtlellini with a Blastberry."
+    },
+    {
+      "name": "Startlevine",
+      "size": 1,
+      "surface": "Farmland",
+      "rule": "4 Blastberry / 4 Cheesebite"
+    },
+    {
+      "name": "Stoplight Petal",
+      "size": 1,
+      "surface": "Farmland",
+      "rule": "4 Snoozling / 4 Noctilume"
+    },
+    {
+      "name": "Thunderling",
+      "size": 1,
+      "surface": "Farmland",
+      "rule": "5 Soggybud / 3 Noctilume"
+    },
+    {
+      "name": "Zombud",
+      "size": 1,
+      "surface": "Soul Sand",
+      "rule": "4 Dead Plant / 2 Cindershade / 2 Fleshtrap"
+    },
+    {
+      "name": "All-in Aloe",
+      "size": 1,
+      "surface": "Sand",
+      "rule": "6 Magic Jellybean / 2 PlantBoy Advance"
+    },
+    {
+      "name": "Devourer",
+      "size": 1,
+      "surface": "Farmland",
+      "rule": "4 Puffercloud / 4 Zombud"
+    },
+    {
+      "name": "Glasscorn",
+      "size": 2,
+      "surface": "Sand",
+      "rule": "6 Startlevine / 6 Chloronite"
+    },
+    {
+      "name": "Godseed",
+      "size": 3,
+      "surface": "Farmland",
+      "rule": "All positive crop effects"
+    },
+    {
+      "name": "Jerryflower",
+      "size": 1,
+      "surface": "Farmland",
+      "rule": "Grow the Jerryseed"
+    },
+    {
+      "name": "Phantomleaf",
+      "size": 1,
+      "surface": "Soul Sand",
+      "rule": "4 Chorus Fruit / 4 Shellfruit"
+    },
+    {
+      "name": "Timestalk",
+      "size": 1,
+      "surface": "End Stone",
+      "rule": "4 Stoplight Petal / 2 Chorus Fruit / 2 Shellfruit"
+    }
+  ],
+  "roster": "https://hypixelskyblock.minecraft.wiki/w/Visitors",
+  "recipes": "https://hypixelskyblock.minecraft.wiki/w/Mutations"
+}

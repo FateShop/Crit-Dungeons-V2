@@ -1,22 +1,48 @@
-# Gradle and Kotlin
+# gradle
+
 .gradle/
-.kotlin/
 build/
+out/
+classes/
 
-# Local IDE files
+# eclipse
+
+*.launch
+
+# idea
+
 .idea/
-.vscode/
 *.iml
-/out/
+*.ipr
+*.iws
 
-# Minecraft runtime data
+# vscode
+
+.settings/
+.vscode/
+bin/
+.classpath
+.project
+
+# macos
+
+*.DS_Store
+
+# fabric
+
 run/
 
-# JVM diagnostics
+# java
+
 hs_err_*.log
 replay_*.log
 *.hprof
 *.jfr
 
-# OS metadata
-.DS_Store
+.kotlin/
+/.kotlin
+/.kotlin
+*.salive
+/logs
+# Machine-local GSD installation
+/.codex/

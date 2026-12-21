@@ -18,7 +18,7 @@ import java.util.Arrays;
 
 /**
     Mixins to add a category to the config gui
-    String enumName = "CRITADDONS";
+    String enumName = "UNTITLED";
  */
 @Mixin(CategoryType.class)
 public class MixinCategoryType {
@@ -33,22 +33,18 @@ public class MixinCategoryType {
             unsafeField.setAccessible(true);
             Unsafe unsafe = (Unsafe) unsafeField.get(null);
 
-            String enumName = "CRITADDONS";
             ArrayList<CategoryType> valuesList = new ArrayList<>(Arrays.asList($VALUES));
-            int newOrdinal = valuesList.size();
-
-            CategoryType newCategory = (CategoryType) unsafe.allocateInstance(CategoryType.class);
-
             Field nameField = Enum.class.getDeclaredField("name");
             Field ordinalField = Enum.class.getDeclaredField("ordinal");
-
             long nameOffset = unsafe.objectFieldOffset(nameField);
             long ordinalOffset = unsafe.objectFieldOffset(ordinalField);
-
-            unsafe.putObject(newCategory, nameOffset, enumName);
-            unsafe.putInt(newCategory, ordinalOffset, newOrdinal);
-
-            valuesList.add(newCategory);
+            for (String enumName : new String[]{"UNTITLED", "MASTERMODE", "GARDEN"}) {
+                if (valuesList.stream().anyMatch(value -> value.name().equals(enumName))) continue;
+                CategoryType newCategory = (CategoryType) unsafe.allocateInstance(CategoryType.class);
+                unsafe.putObject(newCategory, nameOffset, enumName);
+                unsafe.putInt(newCategory, ordinalOffset, valuesList.size());
+                valuesList.add(newCategory);
+            }
             CategoryType[] newValuesArray = valuesList.toArray(new CategoryType[0]);
 
             $VALUES = newValuesArray;
