@@ -43,24 +43,43 @@ object GardenAssistant : Feature(
     private val max by ToggleSetting("Max Upgrades Only",false)
     private val hud by ToggleSetting("Garden text HUD",false).section("HUD")
     private val size by SliderSetting("Text size",85,50,150,5," %")
+    private val npcHud by ToggleSetting("NPC checklist HUD",false)
+    private val upgradeHud by ToggleSetting("Next Upgrade HUD",false)
+    private val plantHud by ToggleSetting("Greenhouse HUD",false)
     private var scan=BookScan()
-    private var rows=emptyList<String>()
+    private var destinations=emptyList<Visitor>()
+    private val panels=Array(4) { emptyList<String>() }
     private fun book(title:String)=title.contains("visitor",true) && title.contains("logbook",true)
-    private val panel=hudElement(name="Garden Overview",centered={false}) { ctx:net.minecraft.client.gui.GuiGraphicsExtractor, example:Boolean ->
-        val lines=when {
-            example -> listOf("Here Garden · Next Hub","Locked + ? unscanned","Hub 3+2?  Park 1","Farming Fortune · Next level","Earthworm → 3 · 12,000c")
-            !hud.value || !LocationUtils.inSkyblock || mc.gui.screen()!=null -> emptyList()
-            progress==null -> listOf(message)
-            else -> rows
-        }
-        val factor=size.value.toFloat()/100f
-        val pose=ctx.pose()
-        pose.pushMatrix()
-        pose.scale(factor,factor)
-        lines.forEachIndexed { i,row -> ctx.drawString(row,0,i*11,if(i==0 || row.startsWith(goals[goalIndex()])) Color(128,236,189) else Color.WHITE) }
-        pose.popMatrix()
-        (lines.maxOfOrNull { it.width() } ?: 0)*factor to lines.size*11*factor
-    } defaults { x=8f;y=32f;scale=1f }
+    private fun panel(id:String,index:Int,left:Float,top:Float,sample:List<String>,enabled:()->Boolean)=
+        hudElement(name=id,centered={false}) { ctx:net.minecraft.client.gui.GuiGraphicsExtractor, example:Boolean ->
+            val lines=when {
+                example -> sample
+                !enabled() || !LocationUtils.inSkyblock || mc.gui.screen()!=null -> emptyList()
+                progress==null -> if(index==listOf(hud.value,npcHud.value,upgradeHud.value,plantHud.value).indexOf(true)) listOf(message) else emptyList()
+                else -> panels[index]
+            }
+            val width=lines.maxOfOrNull { it.width().toFloat() } ?: 0f
+            val factor=minOf(hudFactor(size.value.toFloat(),if(index<2) 173 else 137,lines.size),150f/width.coerceAtLeast(1f))
+            val pose=ctx.pose()
+            pose.pushMatrix()
+            pose.scale(factor,factor)
+            lines.forEachIndexed { i,row ->
+                val color=when {
+                    i==0 -> Color(128,236,189)
+                    row.startsWith("Verify") || "unknown" in row -> Color.CYAN
+                    row.startsWith("Unlock:") || "locked" in row || row.startsWith("Next:") -> Color.YELLOW
+                    else -> Color.WHITE
+                }
+                ctx.drawString(row,0,i*11,color)
+            }
+            pose.popMatrix()
+            width*factor to lines.size*11*factor
+        } defaults { x=left;y=top;scale=1f }
+
+    private val routePanel=panel("Garden Overview",0,5f,4f,listOf("Here: Garden","Next: Hub","Hub · 3 locked","Park · 1 unknown")) { hud.value }
+    private val npcPanel=panel("Garden NPCs",1,164f,4f,listOf("Hub · NPCs","Verify: Erihann","Garden XI · Talk to Erihann")) { npcHud.value }
+    private val costPanel=panel("Garden Upgrades",2,5f,140f,listOf("Pest Farming · Max","Earthworm → 10 · 12,000c")) { upgradeHud.value }
+    private val cropPanel=panel("Garden Planting",3,164f,140f,listOf("Plot 1 · PB Wheat","Wheat ×100")) { plantHud.value }
     fun goalIndex()=goal.value
     fun maxOnly()=max.value
     private val gson=Gson()
@@ -84,7 +103,8 @@ object GardenAssistant : Feature(
     private fun switch(id:String?) {
         if(identity==id) return
         if(identity!=null) scan=BookScan()
-        rows=emptyList()
+        destinations=emptyList()
+        panels.fill(emptyList())
         identity=id
         progress=null
         cached=null
@@ -164,8 +184,17 @@ object GardenAssistant : Feature(
                 }
                 if(updated) save()
             }
-            if(hud.value && progress!=null && ticks%12==0)
-                rows=gardenLines(p,LocationUtils.world?.name ?: "?",goalIndex(),maxOnly()) { relevant(it,p) }
+            if(progress!=null && ticks%6==0) {
+                val here=LocationUtils.world?.name ?: "?"
+                destinations=targets(p,here,unknown.value).sortedBy {
+                    val xyz=it.pos!!
+                    player.position().distanceToSqr(xyz[0],xyz[1]+1.0,xyz[2])
+                }
+                if(hud.value) panels[0]=gardenLines(p,here) { eligibleVisitor(it,p) }
+                if(npcHud.value) panels[1]=checklist(p,here,destinations)
+                if(upgradeHud.value) panels[2]=upgradeLines(p,goalIndex(),maxOnly())
+                if(plantHud.value) panels[3]=plantingLines(p,plan(p))
+            }
             val screen=mc.gui.screen() ?: return@register
             val title=clean(screen.title.string)
             if(!Regex("visitor|desk|greenhouse|mutat|analy|attribute|shard",RegexOption.IGNORE_CASE).containsMatchIn(title)) return@register
@@ -188,13 +217,14 @@ object GardenAssistant : Feature(
             val ctx=event.ctx
             var nearest:Vec3?=null
             var distance=Double.MAX_VALUE
-            for(v in catalog.visitors) {
+            for(v in destinations) {
                 val xyz=v.pos ?: continue
-                if(v.island!=island || !relevant(v,p)) continue
+                if(v.island!=island || (p.visitors[v.name]?:Status.UNKNOWN)>Status.LOCKED) continue
+                val confirmed=p.visitors[v.name]==Status.LOCKED
                 val pos=Vec3(xyz[0],xyz[1]+1.0,xyz[2])
                 val d=pos.distanceTo(player.position())
                 if(d<distance) { nearest=pos; distance=d }
-                if(pins.value) ctx.renderString(v.name+" · "+d.toInt()+"m",pos.add(0.0,1.3,0.0),Color.YELLOW,.85f)
+                if(pins.value) ctx.renderString((if(confirmed) "Unlock " else "Verify? ")+v.name+" · "+d.toInt()+"m",pos.add(0.0,1.3,0.0),if(confirmed) Color.YELLOW else Color.CYAN,.85f)
             }
             if(line.value && nearest!=null) {
                 val forward=camera.forwardVector()
@@ -213,11 +243,5 @@ object GardenAssistant : Feature(
                 if(labels.value) ctx.renderString(kind,Vec3.atCenterOf(block).add(0.0,.75,0.0),color,.35f)
             }
         }
-    }
-    private fun relevant(v:Visitor,p:Progress):Boolean {
-        val status=p.visitors[v.name] ?: Status.UNKNOWN
-        val level=Regex("""Garden [IVX]+ \((\d+)\)""").find(v.requirement)?.groupValues?.get(1)?.toIntOrNull()
-        return (status==Status.LOCKED || unknown.value && status==Status.UNKNOWN) &&
-            (p.gardenLevel==0 || level==null || p.gardenLevel>=level) && v.requirement.isNotBlank()
     }
 }

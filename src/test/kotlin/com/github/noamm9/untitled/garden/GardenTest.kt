@@ -3,6 +3,22 @@ package com.github.noamm9.untitled.garden
 import java.time.Instant
 
 fun main() {
+    val partial=Progress()
+    val hub=targets(partial,"Hub",false)
+    check(hub.size>1 && partial.visitors.isEmpty())
+    check(partial.scan("Visitors’ Logbook","[LOCKED] "+hub.first().name,listOf("Offers Accepted: 0")))
+    check(targets(partial,"Hub",false)==hub.take(1))
+    check(targets(partial,"Hub",true).size==hub.size)
+    partial.visitors[hub.first().name]=Status.NEVER_ACCEPTED
+    check(hub.first() !in targets(partial,"Hub",false))
+    val lines=gardenLines(partial,"Hub") { true }
+    check(lines.first()=="Here: Hub" && lines[1].startsWith("Next: Check"))
+    val islands=catalog.visitors.map { it.island }.distinct()
+    check(islands.all { island -> lines.count { it.startsWith("$island · ") }==1 })
+    check(hudFactor(150f,240,30)*330<=201)
+    check(checklist(partial,"Hub",targets(partial,"Hub",false))[1].startsWith("Verify:"))
+    check(plantingLines(partial,Layout(listOf("Wheat","Wheat"),"")).contains("Wheat ×2"))
+    check(upgradeLines(partial,0,true).first()=="Pest Farming · Max")
     val book=BookScan()
     val sample=catalog.visitors.first()
     repeat(3) { book.record("Visitors (1/3)",setOf(sample.name)) }

@@ -43,3 +43,9 @@ Enable Garden text HUD under /na → Garden → Garden Assistant. Drag Garden Ov
 Confirm levels and refresh prices in Next Upgrade. The HUD follows Goal and Max Upgrades Only and shows up to ten cheapest known coin costs. The guide retains non-coin requirements and corrections.
 
 With Garden Assistant enabled, the logbook has its own readout even with the text HUD off. Distinct named visitors are counted once per scan session (resets on world or profile changes). A page number counts as visited when the title gives a fraction and a visitor appears. Unnumbered menus need manual page checks. Catalog completion requires every catalog name seen and a known status for each. Filters, renamed visitors or server changes can leave unresolved rows.
+
+### Independent panels in 1.3.8
+
+Garden text HUD now controls Garden Overview (route only). Enable NPC checklist HUD, Next Upgrade HUD and Greenhouse HUD separately. Each has its own movable / scalable entry in Noamm's HUD editor. Text size sets the shared baseline with automatic fitting. The old route position may be retained by Noamm. Menus suppress all four panels. The contextual logbook strip remains automatic.
+
+Route lists one island per line. Next prioritizes mapped unlocks on another island, then suggests a verification trip. With no eligible locked NPCs locally, mapped unknowns appear as cyan Verify? markers even with Include unscanned NPCs off. That switch mixes unknowns into confirmed routes. Island waypoints and Nearest visitor line still control world rendering. Check the first three nearby NPCs in the checklist and use Visitor guide for full requirements. Verification targets are suggestions only. Never accepted is already unlocked. /profileid is still required after a world change. The planting panel lists planned cells and known discovery state, without assuming planted blocks.

@@ -10,7 +10,7 @@ val catalog by lazy {
     Recipe::class.java.getResourceAsStream("/garden.json")!!.bufferedReader().use { Gson().fromJson(it,Catalog::class.java) }
 }
 
-fun slotLabel(name:String)=name.trim().removePrefix("🔒 ").removePrefix("Locked: ").removePrefix("✔ ").removePrefix("✖ ").removePrefix("☘ ")
+fun slotLabel(name:String)=name.trim().removePrefix("[LOCKED] ").trimStart { !it.isLetterOrDigit() }.removePrefix("Locked: ").removePrefix("[LOCKED] ").substringBefore(" [").trimEnd()
 fun bookVisitor(label:String)=catalog.visitors.firstOrNull { label.equals(it.name,true) }
     ?: catalog.visitors.filter { label.startsWith(it.name+" (",true) }.maxByOrNull { it.name.length }
 
@@ -41,7 +41,7 @@ class Progress {
     }
 
     fun scan(title:String,name:String,lines:List<String>):Boolean {
-        val lore=lines.joinToString(" ").lowercase()
+        val lore=lines.joinToString(" ").lowercase().replace("’","\u0027")
         val menu=title.lowercase().replace("’","'").replace("'","")
         val label=slotLabel(name)
         if("greenhouse" in menu || "desk" in menu) {
@@ -57,7 +57,7 @@ class Progress {
                 val count=Regex("""(?:offers? accepted|accepted offers?|times accepted|accepted)\s*:?\s*([\d,]+)""").find(lore)?.groupValues?.get(1)?.replace(",","")?.toIntOrNull()
                 val state=when {
                     count!=null && count>0 -> Status.ACCEPTED
-                    Regex("""\blocked\b|not unlocked|haven't unlocked|not yet unlocked|to unlock|unlock requirements""").containsMatchIn(lore) || "🔒" in name -> Status.LOCKED
+                    Regex("""\blocked\b|not unlocked|haven't unlocked|not yet unlocked|to unlock|unlock requirements""").containsMatchIn(lore) || "🔒" in name || Regex("""(?i)\blocked\b""").containsMatchIn(name) || "not yet met" in lore || "haven't met" in lore -> Status.LOCKED
                     count==0 || "never accepted" in lore || "haven't accepted" in lore -> Status.NEVER_ACCEPTED
                     "unlocked" in lore || "has visited" in lore -> Status.UNLOCKED
                     else -> return false
